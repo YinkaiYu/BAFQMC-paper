@@ -119,7 +119,7 @@ processes the measurements, and generates the figure in a new
 `reproducibility/output/full-TIMESTAMP/` directory. Consult the
 [resource guide](reproducibility/RESOURCES.md) before starting a production run.
 
-The default `--scope main` selects the current U1 and Delta scans. The explicit
+The default `--scope main` selects the current U and Delta scans. The explicit
 `--scope supplement` selects seven historical attractive-density points retained
 for provenance; these are no longer part of the manuscript. `--scope all`
 includes both sets. Use `--model number_conserving` or `--model pairing` to

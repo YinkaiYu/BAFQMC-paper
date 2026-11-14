@@ -2,7 +2,7 @@
 
 `python3 reproduce.py` runs the current 15-point BAFQMC/reference calculation
 with the paper's parameters, then generates the processed data and figure.
-The main-text figure comprises eight number-conserving U1 points and seven
+The main-text figure comprises eight number-conserving U points and seven
 paired Delta points. Seven historical attractive-density points remain available
 through `--scope supplement`; `--scope all` selects all 22 archived points.
 The default is one MPI rank, one numerical-library thread, and sequential cases.

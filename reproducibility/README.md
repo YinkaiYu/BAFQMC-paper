@@ -12,12 +12,12 @@ budget, memory, scratch storage, and continuation commands.
 
 | Figure / row | Varying parameter | Fixed parameters | Reference |
 |---|---|---|---|
-| Main Fig. 2(a–d) | U1 = 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2 | mu = -3.5, beta = 4 | Particle-shell ED; analytic free-boson reference at U1 = 0 |
-| Main Fig. 2(e–h) | Delta = 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3 | U1 = 1, mu = -5, beta = 4 | Dense ED with nmax = 3 and ncut = 4 |
-| Historical attractive-density scan | U2 = -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0 | U1 = 1, mu = -7, beta = 1 | Low-density finite-occupation-window reference for U2 < 0 |
+| Main Fig. 2(a–d) | U = 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2 | mu = -3.5, beta = 4 | Particle-shell ED; analytic free-boson reference at U = 0 |
+| Main Fig. 2(e–h) | Delta = 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3 | U = 1, mu = -5, beta = 4 | Dense ED with nmax = 3 and ncut = 4 |
+| Historical attractive-density scan | U2 = -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0 | U = 1, mu = -7, beta = 1 | Low-density finite-occupation-window reference for U2 < 0 |
 
 The stored input and data keys retain the historical solver convention. The
-manuscript uses `U1` for the repulsive relative-density channel. In the archived
+manuscript uses `U` for the repulsive relative-density channel, corresponding to the solver input `U2` with solver `U1=0`. In the archived
 two-channel model, `U2` denotes the attractive total-density channel; its
 coefficient is zero at every current manuscript point. Solver input names,
 stored measurements, error bars, and historical reference selections are preserved.
@@ -30,12 +30,12 @@ Scope and solver selection are independent:
 
 | Selection | Points | Scan |
 |---|---|---|
-| `--scope main` | 15 | U1 and Delta |
-| `--scope main --model number_conserving` | 8 | U1 |
+| `--scope main` | 15 | U and Delta |
+| `--scope main --model number_conserving` | 8 | U |
 | `--scope main --model pairing` | 7 | Delta |
 | `--scope supplement` | 7 | Historical U2 |
-| `--model number_conserving` | 8 | U1 |
-| `--scope all --model number_conserving` | 15 | U1 and historical U2 |
+| `--model number_conserving` | 8 | U |
+| `--scope all --model number_conserving` | 15 | U and historical U2 |
 
 The main-text model satisfies `mu < -3*t - abs(Delta)` at every plotted point.
 As proved in the SM benchmark section, its quadratic propagation and unitary
@@ -68,7 +68,7 @@ from E. No statistical acceptance criterion removes points during reproduction.
 The historical negative-U2 reference uses the original low-density occupation
 window: six completed particle shells, with a configured maximum of eight.
 This is the finite-window comparison encoded by `low_density_cutoff_accepted`
-in the ED records. The U1 = 0 reference in the main-text interaction scan is computed
+in the ED records. The U = 0 reference in the main-text interaction scan is computed
 analytically; its original truncated ED JSON is retained for provenance but is
 not used for that red point. All other reference values are read from the
 archived ED results.
@@ -85,7 +85,7 @@ data/<model>/inputs/<case>/      exact initial input files and ED parameters
 data/<model>/ed/<case>.json      original ED results
 data/<model>/raw/<case>.tar.gz   optional local raw archives, ignored by Git
 analysis.py                     raw-data statistics, references, tables, plot dispatch
-plot_manuscript.py               main U1/Delta grid and historical U2 scan
+plot_manuscript.py               main U/Delta grid and historical U2 scan
 plot_number.py                  original 2 x 4 number-conserving layout
 plot_pairing.py                 original 1 x 4 paired layout
 plot_style.py                   shared original figure style

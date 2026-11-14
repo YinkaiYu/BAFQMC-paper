@@ -73,14 +73,14 @@ For a repulsive channel, $\lambda_\gamma>0$, a real Gaussian field instead coupl
 \end{equation}
 In both channels, the interaction is replaced by a one-body coupling to the real field $\phi_{\gamma\ell}$. At fixed fields, the decoupled interaction factors and $\ee^{-\Delta\tau\hat H_0}$ form the quadratic evolution whose bosonic trace is $W(\phi)$. Integrating this weight over all fields with the product Gaussian measure $P_{\rm HS}(\phi)$ gives the partition function in Eq.~\eqref{eq:Z_afqmc}. Here $\phi$ denotes the complete auxiliary-field configuration.
 
-For the two-flavor model in Eq.~\eqref{eq:benchmark_pairing}, the repulsive relative-density interaction $U_1(\hat n_{b,i}-\hat n_{c,i})^2$, with $U_1\ge0$, is decoupled using a real field $\varphi_{i\ell}$. Equation~\eqref{eq:hs_repulsive} gives
+For the two-flavor model in Eq.~\eqref{eq:benchmark_pairing}, the repulsive relative-density interaction $U(\hat n_{b,i}-\hat n_{c,i})^2$, with $U\ge0$, is decoupled using a real field $\varphi_{i\ell}$. Equation~\eqref{eq:hs_repulsive} gives
 \begin{equation}
-    \ee^{-\Delta\tau U_1(\hat n_{b,i}-\hat n_{c,i})^2}
+    \ee^{-\Delta\tau U(\hat n_{b,i}-\hat n_{c,i})^2}
     =
     \int \frac{\dd\varphi_{i\ell}}{\sqrt{2\pi}}\,
     \ee^{-\varphi_{i\ell}^2/2+\ii\alpha_1\varphi_{i\ell}(\hat n_{b,i}-\hat n_{c,i})},
     \qquad
-    \alpha_1=\sqrt{2\Delta\tau U_1}.
+    \alpha_1=\sqrt{2\Delta\tau U}.
 \label{eq:benchmark_hs_relative}
 \end{equation}
 At fixed fields, the onsite potentials are
@@ -641,7 +641,7 @@ In components,
     \rho,\sigma\in\mathcal I.
     \label{eq:paired_local_block}
 \end{equation}
-A density field rescales each onsite operator, with inverse factors for creation and annihilation. Thus $D_i$ is diagonal in this basis. For a local $U_1$ update $\varphi_{i\ell}\to\varphi_{i\ell}'$ with $\delta\lambda_1=\ii\alpha_1(\varphi_{i\ell}'-\varphi_{i\ell})$,
+A density field rescales each onsite operator, with inverse factors for creation and annihilation. Thus $D_i$ is diagonal in this basis. For a local $U$ update $\varphi_{i\ell}\to\varphi_{i\ell}'$ with $\delta\lambda_1=\ii\alpha_1(\varphi_{i\ell}'-\varphi_{i\ell})$,
 \begin{equation}
     D_i=
     \begin{pmatrix}
@@ -1141,7 +1141,7 @@ We use the triangular lattice with primitive vectors $\bb a_1=(1,0)$ and $\bb a_
     \left(\hat b_i^+\hat b_j+\hat b_j^+\hat b_i
     +\hat c_i^+\hat c_j+\hat c_j^+\hat c_i\right)
     -\sum_i\left(\Delta\hat b_i^+\hat c_i^+ +\Delta^*\hat b_i\hat c_i\right)\\
-    &+U_1\sum_i(\hat n_{b,i}-\hat n_{c,i})^2,
+    &+U\sum_i(\hat n_{b,i}-\hat n_{c,i})^2,
 \end{aligned}
 \label{eq:benchmark_general}
 \end{equation}
@@ -1156,18 +1156,18 @@ For all benchmarks, we measure the density $\rho=\langle\hat N\rangle/N_s$, the 
 \end{align}
 Here $r_i$ is the position of site $i$.
 
-We first consider the number-conserving benchmark, with $\Delta=0$. For each real auxiliary-field configuration, the two flavors experience complex-conjugate potentials, $v_{b,i\ell}=\ii\alpha_1\varphi_{i\ell}$ and $v_{c,i\ell}=\overline{v_{b,i\ell}}$, while their hopping and chemical-potential terms are identical. Every slice is therefore invariant under the antiunitary map $\Theta=\ii\sigma_yK$, which exchanges $b$ and $c$ and satisfies $\Theta^2=-I$. Together with particle-number conservation, this realizes the Kramers class $\{-,-\}$ of Sec.~\ref{app:trs_kramers}. Physically, the fixed-field $b$ and $c$ evolutions are exact complex conjugates. Their configuration weights and equal-time Green functions obey $W_c=\overline{W_b}$ and $G_c=\overline{G_b}$, so the full weight is simply $W=W_bW_c=|W_b|^2\ge0$. We evaluate only the $b$-flavor propagation and reconstruct the $c$-flavor weight factor and Green function by complex conjugation. The repulsive relative-density benchmark in Fig.~\ref{fig:benchmark} uses $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-3.5$, with $U_1$ varied. The BAFQMC results agree with finite-temperature exact diagonalization within statistical errors for all observables.
+We first consider the number-conserving benchmark, with $\Delta=0$. For each real auxiliary-field configuration, the two flavors experience complex-conjugate potentials, $v_{b,i\ell}=\ii\alpha_1\varphi_{i\ell}$ and $v_{c,i\ell}=\overline{v_{b,i\ell}}$, while their hopping and chemical-potential terms are identical. Every slice is therefore invariant under the antiunitary map $\Theta=\ii\sigma_yK$, which exchanges $b$ and $c$ and satisfies $\Theta^2=-I$. Together with particle-number conservation, this realizes the Kramers class $\{-,-\}$ of Sec.~\ref{app:trs_kramers}. Physically, the fixed-field $b$ and $c$ evolutions are exact complex conjugates. Their configuration weights and equal-time Green functions obey $W_c=\overline{W_b}$ and $G_c=\overline{G_b}$, so the full weight is simply $W=W_bW_c=|W_b|^2\ge0$. We evaluate only the $b$-flavor propagation and reconstruct the $c$-flavor weight factor and Green function by complex conjugation. The repulsive relative-density benchmark in Fig.~\ref{fig:benchmark} uses $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-3.5$, with $U$ varied. The BAFQMC results agree with finite-temperature exact diagonalization within statistical errors for all observables.
 
-The paired benchmark in Fig.~\ref{fig:benchmark} uses $U_1=1$, $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-5$, with the pairing amplitude varied. The BAFQMC observables show quantitative agreement with finite-temperature exact diagonalization. Reflection positivity is obtained by reflecting between the two flavors with $\theta(\hat b_i)=\eta\hat c_i$ and $\theta(\hat b_i^+)=\overline\eta\hat c_i^+$, where $\eta=\Delta^*/|\Delta|$ for $\Delta\ne0$ (and $\eta=1$ when $\Delta=0$). The pairing part of each slice is then $\Delta\tau|\Delta|\sum_i[\hat b_i^+\theta(\hat b_i^+)+\hat b_i\theta(\hat b_i)]$. Thus every pair term is a product of a $b$-sector operator and its reflected $c$-sector partner with a non-negative coefficient. The hopping, chemical-potential, and density-field terms remain two conjugate within-sector evolutions, while the cross-flavor block is $F=(\Delta\tau|\Delta|/2)I_{2N_s}\succeq0$. Each slice is therefore reflection positive, and successive slices preserve this structure; the convergent trace is a sum of modulus squares and is non-negative.
+The paired benchmark in Fig.~\ref{fig:benchmark} uses $U=1$, $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-5$, with the pairing amplitude varied. The BAFQMC observables show quantitative agreement with finite-temperature exact diagonalization. Reflection positivity is obtained by reflecting between the two flavors with $\theta(\hat b_i)=\eta\hat c_i$ and $\theta(\hat b_i^+)=\overline\eta\hat c_i^+$, where $\eta=\Delta^*/|\Delta|$ for $\Delta\ne0$ (and $\eta=1$ when $\Delta=0$). The pairing part of each slice is then $\Delta\tau|\Delta|\sum_i[\hat b_i^+\theta(\hat b_i^+)+\hat b_i\theta(\hat b_i)]$. Thus every pair term is a product of a $b$-sector operator and its reflected $c$-sector partner with a non-negative coefficient. The hopping, chemical-potential, and density-field terms remain two conjugate within-sector evolutions, while the cross-flavor block is $F=(\Delta\tau|\Delta|/2)I_{2N_s}\succeq0$. Each slice is therefore reflection positive, and successive slices preserve this structure; the convergent trace is a sum of modulus squares and is non-negative.
 
-For both benchmarks, with $U_1\ge0$ and either $\Delta=0$ or finite pairing, we now prove that the imaginary-time evolution operator has a convergent trace for every auxiliary-field configuration. Let $\hat K_0$ denote the hopping, pairing, and chemical-potential terms in $\hat H-\mu\hat N$. The triangular-lattice dispersion is $\epsilon_{\bb k}=t|1+\ee^{\ii\bb k\cdot\bb a_1}+\ee^{\ii\bb k\cdot\bb a_2}|^2-3t\ge-3t$. Thus $\mu<-3t-|\Delta|$ makes all Bogoliubov energies $\omega_{\bb k}=\sqrt{(\epsilon_{\bb k}-\mu)^2-|\Delta|^2}$ positive. For every $\Delta\tau>0$, summing the quasiparticle occupations gives the finite trace of the positive propagator $T=\ee^{-\Delta\tau\hat K_0}$,
+For both benchmarks, with $U\ge0$ and either $\Delta=0$ or finite pairing, we now prove that the imaginary-time evolution operator has a convergent trace for every auxiliary-field configuration. Let $\hat K_0$ denote the hopping, pairing, and chemical-potential terms in $\hat H-\mu\hat N$. The triangular-lattice dispersion is $\epsilon_{\bb k}=t|1+\ee^{\ii\bb k\cdot\bb a_1}+\ee^{\ii\bb k\cdot\bb a_2}|^2-3t\ge-3t$. Thus $\mu<-3t-|\Delta|$ makes all Bogoliubov energies $\omega_{\bb k}=\sqrt{(\epsilon_{\bb k}-\mu)^2-|\Delta|^2}$ positive. For every $\Delta\tau>0$, summing the quasiparticle occupations gives the finite trace of the positive propagator $T=\ee^{-\Delta\tau\hat K_0}$,
 \begin{equation}
     \Tr T
     =\prod_{\bb k}\frac{\ee^{\Delta\tau(\epsilon_{\bb k}-\mu-\omega_{\bb k})}}
     {(1-\ee^{-\Delta\tau\omega_{\bb k}})^2}<\infty.
     \label{eq:benchmark_free_partition}
 \end{equation}
-For real HS fields, $V_\ell=\exp[\ii\sqrt{2\Delta\tau U_1}\sum_i\varphi_{i\ell}(\hat n_{b,i}-\hat n_{c,i})]$ is unitary. Choose a complete orthonormal many-body eigenbasis $T|a\rangle=t_a|a\rangle$, with $t_a>0$ and $\sum_a t_a=\Tr T$. With $(V_\ell)_{ab}=\langle a|V_\ell|b\rangle$, unitarity implies that each column has unit norm,
+For real HS fields, $V_\ell=\exp[\ii\sqrt{2\Delta\tau U}\sum_i\varphi_{i\ell}(\hat n_{b,i}-\hat n_{c,i})]$ is unitary. Choose a complete orthonormal many-body eigenbasis $T|a\rangle=t_a|a\rangle$, with $t_a>0$ and $\sum_a t_a=\Tr T$. With $(V_\ell)_{ab}=\langle a|V_\ell|b\rangle$, unitarity implies that each column has unit norm,
 \begin{equation}
     \sum_a |(V_\ell)_{ab}|^2
     =\langle b|V_\ell^\hc V_\ell|b\rangle=1,
@@ -1195,7 +1195,7 @@ The trace therefore converges absolutely for every auxiliary-field configuration
 
 With the positivity and finiteness of every configuration established, we now give the simulation parameters and the details of the exact-diagonalization reference. Each parameter point uses $\Delta\tau=0.01$, giving $L_\tau=400$ slices at $\beta=4$. We perform $500$ warmup sweeps, followed by $10^5$ measurement sweeps with one measurement bin per sweep. Statistical errors are standard errors over ten blocks of $10^4$ bins. Local field proposals are uniform shifts in $[-0.75,0.75]$ for number-conserving runs and $[-0.5,0.5]$ for paired runs. We stabilize matrix products every $N_{\rm wrap}=10$ slices using Secs.~\ref{app:stabilization_number} and~\ref{app:stabilization_paired}. The BAFQMC, ED, and benchmark implementations are available in Ref.~\cite{bafqmc_code}.
 
-Finite-temperature ED provides the reference values in Fig.~\ref{fig:benchmark}. We construct the Hamiltonian matrices and diagonalize them with QuSpin~\cite{weinbergBukov2019quspin}, while the finite-temperature sums and observable estimators are implemented in our own wrapper. At $U_1=0$ and $\Delta=0$, we use the exact free-boson result. For the repulsive $U_1$ scan, we diagonalize separately in each total-particle-number sector and include sectors through $N_{\rm tot}=10$; the last-shell contributions to the plotted observables are below $10^{-4}$ relative to their accumulated values. For finite pairing, the ED basis imposes the local cutoffs $n_{b,i},n_{c,i}\le3$ and the total-particle cutoff $N_{\rm tot}\le4$, giving 7297 states at the largest pairing amplitude. At this endpoint, the thermal weight on the total-particle cutoff boundary is $1.1\times10^{-4}$, while that on the local-occupation boundary is below $4\times10^{-14}$.
+Finite-temperature ED provides the reference values in Fig.~\ref{fig:benchmark}. We construct the Hamiltonian matrices and diagonalize them with QuSpin~\cite{weinbergBukov2019quspin}, while the finite-temperature sums and observable estimators are implemented in our own wrapper. At $U=0$ and $\Delta=0$, we use the exact free-boson result. For the repulsive $U$ scan, we diagonalize separately in each total-particle-number sector and include sectors through $N_{\rm tot}=10$; the last-shell contributions to the plotted observables are below $10^{-4}$ relative to their accumulated values. For finite pairing, the ED basis imposes the local cutoffs $n_{b,i},n_{c,i}\le3$ and the total-particle cutoff $N_{\rm tot}\le4$, giving 7297 states at the largest pairing amplitude. At this endpoint, the thermal weight on the total-particle cutoff boundary is $1.1\times10^{-4}$, while that on the local-occupation boundary is below $4\times10^{-14}$.
 
 
 \section{More sign-problem-free models as examples and applications}

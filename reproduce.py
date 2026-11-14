@@ -19,7 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("archived", "plot", "check", "raw", "full", "dqmc", "ed", "analyze", "smoke"), default="full", help="full (default): rerun BAFQMC and ED; plot: draw the stored processed data; smoke: small installation check")
     parser.add_argument("--model", choices=("both", *MODELS), default="both")
-    parser.add_argument("--scope", choices=("all", "main", "supplement"), default="main", help="main (default): current 15-point U1/Delta benchmarks; supplement: seven historical attractive-density points; all: both; intersects --model")
+    parser.add_argument("--scope", choices=("all", "main", "supplement"), default="main", help="main (default): current 15-point U/Delta benchmarks; supplement: seven historical attractive-density points; all: both; intersects --model")
     parser.add_argument("--output", type=Path, help="results directory; default: reproducibility/output/full-TIMESTAMP for production")
     parser.add_argument("--python-ed", default=sys.executable, help="Python interpreter containing QuSpin for fresh ED")
     parser.add_argument("--threads", type=int, default=1, help="threads per numerical-library process (default 1); cases run sequentially, one MPI rank")

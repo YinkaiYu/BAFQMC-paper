@@ -3,7 +3,7 @@
 The archive's ``row`` identifies a row of the original solver-specific figures.
 It remains part of the provenance; ``figure_row`` identifies the current layout.
 The archived solver uses the historical ``U1``/``U2`` labels. The current
-manuscript uses ``U1`` for the repulsive relative-density channel; ``U2``
+manuscript uses ``U`` for the repulsive relative-density channel; ``U2``
 labels the historical attractive total-density scan. The ``supplement`` scope
 preserves that historical scan and its figure coordinates. Neither the solver
 couplings nor the original case order/seeds are rewritten.
@@ -19,7 +19,7 @@ BENCHMARKS = {
         "benchmark": "repulsive_u", "section": "main",
         "figure": "benchmark_combined", "figure_label": "fig:benchmark",
         "figure_row": 0, "panels": "a-d",
-        "scan_parameter": "U1", "solver_parameter": "U2",
+        "scan_parameter": "U", "solver_parameter": "U2",
     },
     ("pairing", 0): {
         "benchmark": "pairing_delta", "section": "main",
