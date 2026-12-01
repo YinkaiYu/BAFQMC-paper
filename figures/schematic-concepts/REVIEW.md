@@ -80,7 +80,7 @@ boxes, or stuck floats. They retained REVTeX's default-font-size and nameref
 label-hook notices and a few underfull paragraphs. Figure generation itself
 completed without warnings.
 
-The separate report `docs/research_reports/2026-09-10_trs_branch_issue/README.md`
+The separate report `research/2026-09-10_trs_branch_issue/README.md`
 records an ongoing issue with analytic continuation of paired Gaussian weights.
 The trace arrows in these concept figures refer to the fixed-field bosonic trace
 in the validity domain of the positivity criterion, not to unrestricted

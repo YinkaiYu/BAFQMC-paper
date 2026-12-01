@@ -6,6 +6,7 @@ Public preprint: https://arxiv.org/abs/2610.31541
 ## Repository And Tools
 
 - Main sources are `main.tex`, `SM.tex`, and `references.bib`; figures are in `figures/`.
+- See `docs/README.md` for repository documentation. Keep dated investigations, reports, and literature audits together in `research/`, with local-only materials in `research/local/`.
 - Research notes and verification code are in `note/`. Read `note/AGENTS.md` when working there.
 - Use `.codex/skills/bafqmc-prl-revision/SKILL.md` for manuscript research and revision.
 - Inspect the current sources and relevant Git history as needed. Historical drafts are references, not a substitute for the current manuscript.
