@@ -9,6 +9,11 @@
 # Local figure previews generated from PDFs
 /figures/*.png
 
+# Local research materials and third-party reference cache
+/research/local/
+/research/**/output/
+/local_reference_pdfs/
+
 # Local assistant/tool state, except project-level Codex/OpenCode configuration/skills
 /.agents/
 /.claude/

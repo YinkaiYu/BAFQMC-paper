@@ -16,7 +16,7 @@ exact calculations. Benchmarks on a two-flavor Bose-Hubbard model on the triangu
 lattice demonstrate agreement with finite-temperature exact diagonalization.
 
 This repository contains the manuscript and Supplemental Material, figures,
-research notes, and the computational package used to reproduce the benchmarks.
+research notes and reports, and the computational package used to reproduce the benchmarks.
 For using and extending the algorithm, visit the dedicated
 [BAFQMC software repository](https://github.com/YinkaiYu/BAFQMC).
 
@@ -28,11 +28,13 @@ For using and extending the algorithm, visit the dedicated
 | Supplemental Material, compiled with the manuscript | [SM.tex](SM.tex) |
 | Bibliography | [references.bib](references.bib) |
 | Publication figures | [figures/](figures/) |
+| Repository documentation | [docs/](docs/README.md) |
 | Benchmark data, inputs, analysis, and plotting | [reproducibility/](reproducibility/README.md) |
 | Number-conserving BAFQMC and reference calculations | [software/number_conserving/](software/number_conserving/README.md) |
 | Paired/Nambu BAFQMC and reference calculations | [software/pairing/](software/pairing/README.md) |
 | Shared numerical routines | [software/common/](software/common/README.md) |
-| Research notes and supporting calculations | [note/](note/) |
+| Research notes and supporting calculations | [note/](note/README.md) |
+| Dated investigations and literature audits | [research/](research/README.md) |
 
 The [`arxiv-v1`](https://github.com/YinkaiYu/BAFQMC-paper/tree/arxiv-v1)
 tag preserves the source corresponding to
@@ -42,9 +44,9 @@ beyond the published preprint.
 
 ## Build the paper
 
-Builds use Linux or WSL with a TeX Live installation providing `latexmk`,
-`pdflatex`, BibTeX, REVTeX 4.2, and the packages used by the manuscript.
-A full TeX Live installation is a convenient option.
+Builds use Linux or WSL with TeX Live. See the
+[manuscript guide](docs/manuscript.md) for dependencies, build outputs, and
+comparison PDFs.
 
 From the repository root on Linux/WSL:
 
@@ -59,17 +61,6 @@ From native Windows PowerShell with WSL installed:
 ```
 
 The resulting `pdf/main.pdf` contains both the main text and Supplemental Material.
-Intermediate files are written to `.build/`.
-
-To generate `pdf/main-diff.pdf` against a Git revision, use the diff script
-with that revision. For example, to compare with arXiv v1:
-
-```bash
-bash scripts/build-diff.sh arxiv-v1
-```
-
-The Windows equivalent is `.\scripts\build-diff.ps1 arxiv-v1`.
-Diff generation additionally requires `latexpand` and `latexdiff`.
 
 ## Reproduce the benchmarks
 
