@@ -4,6 +4,7 @@ OPENBLAS_NUM_THREADS=1 python3 reproducibility/tools/scan_band_edge.py
 Writes the scan table next to this script's data under reproducibility/data/.
 Rows at different chemical potentials share fields; different U use independent seeds.
 """
+import argparse
 import csv
 import os
 from concurrent.futures import ProcessPoolExecutor
@@ -77,7 +78,13 @@ def run(item):
 
 
 if __name__ == "__main__":
-    for d in OFFSETS:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--endpoint", action="store_true",
+                        help="Compare the exact band edge with the closest interior point.")
+    if parser.parse_args().endpoint:
+        OFFSETS = np.array([0., OFFSETS[-1]])
+        TABLE = TABLE.with_name("band_edge_endpoint.csv")
+    for d in OFFSETS[OFFSETS > 0]:
         z=np.exp(-BETA*d)
         free=4/np.expm1(BETA*d)+12/np.expm1(BETA*(3+d))+2/np.expm1(BETA*(9+d))
         a,b,*_=measure(np.linalg.matrix_power(kinetic(SLICES),SLICES)[None,:,:],0.,z)
