@@ -41,9 +41,17 @@ bash scripts/build-diff.sh arxiv-v1
 ```
 
 The result is `pdf/main-diff.pdf`. For routine revisions, use the previous
-substantive content-edit commit as the baseline. Refresh both PDFs after changes
-to manuscript sources, references, or figures, and review the affected passages
-in the compiled document.
+substantive content-edit commit as the baseline, resolved from Git history,
+unless another comparison is requested. Refresh both PDFs after changes to
+manuscript sources, references, or figures, and review the affected passages,
+compiler warnings, and layout. Documentation-only edits need no manuscript build;
+check the changed documents and their links instead.
+
+## Manuscript conventions
+
+Follow the established notation in the surrounding text. The manuscript uses
+`^+` for bosonic creation operators where appropriate, `Eq.~\eqref{...}` for
+equations, `Fig.~\ref{...}` for figures, and `Sec.~\ref{...}` for sections.
 
 ## Supporting material
 

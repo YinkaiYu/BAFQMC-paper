@@ -44,4 +44,24 @@ results, and exploring further research.
 | `local_reference_pdfs/` | Local literature cache, ignored by Git |
 | `.build/`, `pdf/` | Local build products |
 
+## Working across Windows and WSL
+
+Both environments address the same checkout. Use PowerShell for native Windows
+editing and Git, and Linux/WSL for LaTeX builds and scientific verification.
+Use the repository's PowerShell launchers from Windows and the corresponding
+scripts directly from Linux/WSL. For other Linux commands from Windows, use
+`scripts/run-in-wsl.ps1`.
+
+Follow `.gitattributes` and `.editorconfig` to preserve LF text endings. Before
+reporting a clean working tree, run `git status --short --untracked-files=all`
+with both Windows and WSL Git. From PowerShell, the WSL check is:
+
+```powershell
+.\scripts\run-in-wsl.ps1 'git status --short --untracked-files=all'
+```
+
+Report unavailable checks and investigate discrepancies with `git diff` and
+`git ls-files --eol`. Keep build products and temporary review files in ignored
+locations. Avoid changing global Git settings to hide checkout discrepancies.
+
 For agent-assisted work, see [AGENTS.md](../AGENTS.md).

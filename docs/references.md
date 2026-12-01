@@ -1,8 +1,9 @@
 # Literature and references
 
 [`references.bib`](../references.bib) is the manuscript's bibliography. Verify new
-or corrected entries against authoritative publication records and check that each
-cited paper supports the claim at its citation location.
+or corrected entries against authoritative publication records, including authors,
+title, publication details, DOI, and arXiv identifier where applicable. Check
+that each cited paper supports the claim at its citation location.
 
 ## Local PDF library
 
