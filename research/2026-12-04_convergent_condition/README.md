@@ -2,13 +2,14 @@
 
 在有限个玻色模式上，固定逆温 $\beta$、化学势 $\mu$ 和一种 Hubbard–Stratonovich（HS）分解。希望直接从自由哈密顿量与 HS 通道判断，每个允许的场构型 $\phi$ 的实际传播 $\hat G(\phi)$ 是否满足 $\operatorname{Tr}|\hat G(\phi)|<\infty$。这样，沿实场从正权重的零场构型连续打开辅助场时，就可以应用共同的时间反演对称性判据。研究重点是模型级条件的**必要性**。[时间反演判据](../../note/ConvergentBosonicTRS_zh.tex)
 
-## 三份独立参考
+## 四份参考材料
 
 | 来源 | 主要内容 |
 | --- | --- |
 | 01 · GPT 会话一 · [HS 通道与热衰减](references/01_gpt_hs_channels_zh.md) | 从独立实高斯场耦合厄米平方项开始，证明稳定自由项与各非平凡平方项系数非负的充要性。两轨道模型给出超出反厄米通道的精确阈值。结尾讨论固定时间片数时，何种通道可通过降低化学势实现全构型收敛。 |
 | 02 · GPT 会话二 · [收缩半群与度规](references/02_gpt_semigroup_metrics_zh.md) | 对守恒粒子数的通道，要求同一化学势对任意细分时间片都有效，得到共同正定度规的充要条件。另给出含配对时单构型的物理度规判据，以及与 01 相关的可解模型。 |
 | 03 · 魏忠超（Zhong-Chao Wei）· [构想与分析](references/03_wei_semigroup_conjecture_zh.md) · [原始 PDF](references/03_wei_semigroup_conjecture_original.pdf) | 从正权重系综的配分函数出发，追问物理性是否强制每个构型都进入物理收缩半群内部。中文分析区分原稿与通信中的猜想，用例子检验平均粒子数和零测度发散构型的作用。 |
+| 04 · 综合梳理与评析 · [反厄米条件的充要性边界与材料评析](references/04_anti_hermitian_criteria_and_review_zh.md) | 按单通道厄米、全温度一般通道、固定温度一般通道三层厘清反厄米条件的充要性边界并给出初等证明；逐篇核查 01–03 的结论、隐藏前提与证明漏洞，用 $\hat U^\dagger\hat U$ 的 Bogoliubov 对角化修补手稿定理 1，并用线性 HS 反例检验手稿定理 2 与第 2 节猜想。 |
 
 ## 优先研究的问题
 
