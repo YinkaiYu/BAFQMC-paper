@@ -36,6 +36,7 @@ manuscript and notes for the latest formulation of a result.
 | 2026-09-16 | [Main-text readability and notation audit](2026-09-16_readability_notation_audit.md) |
 | 2026-10-08 | [Recent literature audit](2026-10-08-main-recent-literature-audit.html) |
 | 2026-10-12 | [arXiv identifiers in the bibliography](2026-10-12_arxiv_audit/report_arxiv_audit_zh.html) |
+| 2026-12-04 | [Trace convergence for every bosonic auxiliary-field configuration](2026-12-04_convergent_condition/README.md) |
 
 HTML reports can be opened from a local checkout to view their figures and access
 linked local reference PDFs.
