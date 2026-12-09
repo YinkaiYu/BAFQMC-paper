@@ -36,7 +36,7 @@
 | 01 · GPT 会话一 · [HS 通道与热衰减](references/01_gpt_hs_channels_zh.md) | 讨论厄米平方通道充要性、四模排斥模型阈值及固定切片数下的单通道谱条件 |
 | 02 · GPT 会话二 · [收缩半群与度规](references/02_gpt_semigroup_metrics_zh.md) | 讨论任意细分切片下的共同正定度规条件、Nambu 收缩半群不等式与四模配对变形 |
 | 03 · 魏忠超（Zhong-Chao Wei）· [构想与分析](references/03_wei_semigroup_conjecture_zh.md) · [原始 PDF](references/03_wei_semigroup_conjecture_original.pdf) | 探讨从正权重系综 $Z<\infty$ 反推物理收缩半群内部的构想，并分析平均粒子数与零测度奇点 |
-| 04 · Gemini 4 Carbon 讲解会话 · [反厄米条件的充要性边界与材料评析](references/04_gemini_anti_hermitian_criteria_and_review_zh.md) | 按三类设定梳理反厄米条件的充要性边界，并对参考材料 01–03 作逐篇核查与评析 |
+| 04 · Gemini 4 Carbon / Gemini 4 Neon 讲解会话 · [反厄米条件的充要性边界、物理度规与材料评析](references/04_gemini_anti_hermitian_criteria_and_review_zh.md) | 按三类设定梳理反厄米条件的充要性边界，展开物理度规与收缩半群分析，并对参考材料 01–03 作逐篇核查与评析 |
 
 ## 复现验证
 
