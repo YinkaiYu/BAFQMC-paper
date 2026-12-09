@@ -1,235 +1,363 @@
-# 辅助场反厄米条件的充要性边界与现有材料评析
+# 辅助场反厄米条件的充要性边界、物理度规与现有材料评析
 
-来源：Gemini 4 Carbon 讲解会话，2026 年 12 月 4 日
+来源：Gemini 4 Carbon 讲解会话，2026 年 12 月 4 日（2026 年 12 月 9 日重写展开）
 
-在连续辅助场表示中，若从零场到任意目标构型的路径上玻色迹始终绝对收敛，且零场配分函数为正，那么所有时间片共有的一个满足 $\Theta^2=\pm I$ 的物理时间反演对称性（TRS）就足以保证每个构型的采样权重严格为正（见[时间反演判据笔记](../../../note/ConvergentBosonicTRS_zh.tex)）。要把这一原理变成量子蒙特卡洛（QMC）研究中直接可用的模型级判据，必须进一步回答：**什么时候所有辅助场构型的玻色迹都收敛？**
+在连续辅助场表示中，若从零场到任意目标构型的路径上玻色迹始终绝对收敛，且零场配分函数为正，那么所有时间片共有的一个满足 $\Theta^2=\pm I$ 的物理时间反演对称性（TRS）就足以保证每个构型的采样权重严格为正（见[时间反演判据笔记](../../../note/ConvergentBosonicTRS_zh.tex)）。要把这一结果变成量子蒙特卡洛（QMC）研究中直接可用的模型级判据，需要明确回答：**什么时候所有辅助场构型的玻色迹都收敛？**
 
-[补充材料](../../../SM.tex)已经用到一条简洁的充分条件：自由二次型热稳定，且 Hubbard–Stratonovich（HS）变换引入的辅助场项都是反厄米的（对应幺正辅助场传播）。本文首先厘清这条反厄米条件在什么前提下就是**充要条件**、在什么前提下存在超出反厄米的具体物理模型，并给出初等完整的推导；随后逐篇梳理并评析本目录下的[参考 01](01_gpt_hs_channels_zh.md)、[参考 02](02_gpt_semigroup_metrics_zh.md) 以及魏忠超的[手稿原件](03_wei_semigroup_conjecture_original.pdf)与[整理分析稿 03](03_wei_semigroup_conjecture_zh.md)，指明各篇的物理主线、正确结论、隐藏假设与证明漏洞。
+[补充材料](../../../SM.tex)已经给出了一条简洁的充分条件：自由二次型 $\hat H_0$ 热稳定，且 Hubbard–Stratonovich（HS）变换引入的辅助场项全为反厄米算符（对应幺正辅助场传播）。本文以完全自包含、初等展开的方式依次回答四个问题：
 
-全文沿用[时间反演判据笔记](../../../note/ConvergentBosonicTRS_zh.tex)的迹收敛定义：对固定实辅助场构型 $\phi$ 的完整多体演化算符 $\hat U(\phi)=\prod_{\ell=1}^{L}\mathrm{e}^{\hat h_\ell(\phi_\ell)}$，收敛指迹类意义下的绝对收敛 $\operatorname{Tr}|\hat U(\phi)|<\infty$，从而求迹结果有限且不依赖所选多体基底。以下讨论有限个玻色模式（$N<\infty$）、无一次源项的二次型演化。
+1. 在平时使用的标准 HS 分解下，反厄米条件为什么就是**充要条件**（以及 $\hat O_\gamma^\dagger=\hat O_\gamma$ 与“单通道各自厄米”的关系）；
+2. 如果放宽到允许单个通道非厄米、多通道求和才抵消成厄米相互作用，为什么在固定温度下存在超出反厄米的具体物理模型（完整展开计算双轨道 4 模式模型）；
+3. 什么是**物理度规**与**收缩半群**，为什么反厄米条件等价于物理度规收缩半群，以及它与[参考 02](02_gpt_semigroup_metrics_zh.md) 中“保持正定厄米矩阵 $\eta_{\mathrm{sp}}$”条件的精确区别和三个局限；
+4. 对本目录下[参考 01](01_gpt_hs_channels_zh.md)、[参考 02](02_gpt_semigroup_metrics_zh.md) 以及魏忠超[手稿原件](03_wei_semigroup_conjecture_original.pdf)与[分析稿 03](03_wei_semigroup_conjecture_zh.md) 的逐篇评析。
+
+全文考虑有限个玻色模式（$N<\infty$）、无一次源项的二次型演化。对固定实辅助场构型 $\phi$ 的完整多体演化算符 $\hat U(\phi)=\prod_{\ell=1}^{L}\mathrm{e}^{\hat h_\ell(\phi_\ell)}$，“求迹收敛”指迹的绝对收敛 $\operatorname{Tr}|\hat U(\phi)|<\infty$（即 $\hat U(\phi)$ 的多体奇异值之和有限），保证求迹结果有限且与所选基底无关。
 
 ---
 
-## 1. “辅助场项反厄米”何时充要、何时可放宽？
+## 1. 标准单通道厄米 HS 分解：反厄米条件的初等充要证明
 
-反厄米条件是否为全构型迹收敛的必要条件，取决于所允许的 HS 分解范围。区分以下三个层次后，充要性边界清晰明确。
+先明确常规 BAFQMC 的 HS 分解前提。将含化学势和正规排序单体修正的哈密顿量写成自由二次型与若干相互作用通道之和：
 
-| HS 分解与温度范围 | 全构型迹收敛（$\operatorname{Tr}|\hat U(\phi)|<\infty,\ \forall\phi$）的判据 | 反厄米是否必要？ |
-| --- | --- | --- |
-| **层次一：标准单通道厄米 HS 分解**（每个独立实高斯场各自解耦一个厄米相互作用项，如 $\hat H_{\mathrm{int}}=\sum_\gamma\lambda_\gamma\hat O_\gamma^2,\ \hat O_\gamma^\dagger=\hat O_\gamma$），固定任意 $\beta>0,\ L_\tau\ge 1$ | $\operatorname{Tr}\mathrm{e}^{-\beta\hat H_0}<\infty$，且所有非常数通道的辅助场耦合项严格反厄米（即非标量通道 $\lambda_\gamma\ge 0$） | **充要** |
-| **层次二：一般二次型 HS 分解**（允许单通道非厄米、多通道求和后厄米），要求对**所有温度 $\beta>0$** 均收敛 | $\operatorname{Tr}\mathrm{e}^{-\beta\hat H_0}<\infty$，且所有辅助场耦合项的二次型部分反厄米 | **充要** |
-| **层次三：一般二次型 HS 分解**，**固定温度 $\beta>0$** | 存在超出反厄米的收敛模型（见 1.3 节双轨道模型，$\beta\epsilon>\ln r$）；粒子数守恒且允许调节化学势时，充要条件为所有场生成元可由同一基底变换同时化为反厄米矩阵 | **不必要** |
+$$\hat H = \hat H_0 + \sum_\gamma \hat H_{\mathrm{int},\gamma}, \qquad \hat H_0^\dagger = \hat H_0.$$
 
-### 1.1 标准单通道厄米 HS 分解：反厄米条件的初等充要证明
+在每个时间步 $\Delta\tau = \beta/L_\tau$，对每个通道 $\gamma$ 引入一个独立的实高斯辅助场 $\phi_{\ell\gamma}\in(-\infty,+\infty)$：
 
-在实际 QMC 模拟（如[补充材料](../../../SM.tex)第 I 节）中，通常将含化学势及正规排序单体修正的哈密顿量写为 $\hat H=\hat H_0+\sum_\gamma\hat H_{\mathrm{int},\gamma}$，其中自由二次型 $\hat H_0$ 和每个相互作用通道 $\hat H_{\mathrm{int},\gamma}$ 都是**厄米算符**。对每个时间步 $\Delta\tau=\beta/L_\tau$，各通道分别引入独立的实高斯辅助场 $\phi_{\ell\gamma}\in\mathbb{R}$：
+$$\mathrm{e}^{-\Delta\tau\hat H_{\mathrm{int},\gamma}}
+= \int_{-\infty}^{\infty}\frac{\mathrm{d}\phi_{\ell\gamma}}{\sqrt{2\pi}}\,
+  \mathrm{e}^{-\frac12\phi_{\ell\gamma}^2 + \phi_{\ell\gamma}\hat V_\gamma},$$
 
-$$
-\mathrm{e}^{-\Delta\tau\hat H_{\mathrm{int},\gamma}}
-=\int_{-\infty}^{\infty}\frac{\mathrm{d}\phi_{\ell\gamma}}{\sqrt{2\pi}}\,
-\mathrm{e}^{-\frac12\phi_{\ell\gamma}^2+\phi_{\ell\gamma}\hat V_\gamma},
-\qquad \hat H_{\mathrm{int},\gamma}^\dagger=\hat H_{\mathrm{int},\gamma}.
-$$
+其中 $\hat V_\gamma$ 为玻色二次型算符，高斯积分给出 $\hat H_{\mathrm{int},\gamma} = -\frac{1}{2\Delta\tau}\hat V_\gamma^2$。
 
-高斯积分给出 $\hat H_{\mathrm{int},\gamma}=-\frac{1}{2\Delta\tau}\hat V_\gamma^2$。常见写法取厄米二次型 $\hat O_\gamma=\hat O_\gamma^\dagger$ 并令 $\hat H_{\mathrm{int},\gamma}=\lambda_\gamma\hat O_\gamma^2$：排斥通道 $\lambda_\gamma>0$ 给出反厄米的 $\hat V_\gamma=\mathrm{i}\sqrt{2\Delta\tau\lambda_\gamma}\,\hat O_\gamma$，吸引通道 $\lambda_\gamma<0$ 给出厄米的 $\hat V_\gamma=\sqrt{-2\Delta\tau\lambda_\gamma}\,\hat O_\gamma$。
+**这里的核心前提是：每个通道各自解耦一个厄米相互作用项，即 $\hat H_{\mathrm{int},\gamma}^\dagger = \hat H_{\mathrm{int},\gamma}$（等价于 $(\hat V_\gamma^2)^\dagger = \hat V_\gamma^2$）。** 例如常见的平方写法 $\hat H_{\mathrm{int}} = \sum_\gamma \lambda_\gamma \hat O_\gamma^2$（$\lambda_\gamma\in\mathbb{R}$，$\hat O_\gamma^\dagger=\hat O_\gamma$）自动满足这一前提：排斥通道 $\lambda_\gamma>0$ 给出反厄米的 $\hat V_\gamma=\mathrm{i}\sqrt{2\Delta\tau\lambda_\gamma}\,\hat O_\gamma$，吸引通道 $\lambda_\gamma<0$ 给出厄米的 $\hat V_\gamma=\sqrt{-2\Delta\tau\lambda_\gamma}\,\hat O_\gamma$。下面第 1.1 节还将说明，只要假定了单通道相互作用各自厄米，$\hat O_\gamma^\dagger=\hat O_\gamma$（或反厄米）本身就能推出来，无需额外假设。
 
-**定理 1（标准厄米通道 HS 的充要条件）。** 对给定的 $\beta>0$ 和 $L_\tau\ge 1$，上述分解的每个实场构型都满足 $\operatorname{Tr}|\hat U(\phi)|<\infty$，当且仅当：
-1. 自由项热稳定，即 $\operatorname{Tr}\mathrm{e}^{-\beta\hat H_0}<\infty$（粒子数守恒时一体能量矩阵正定；含配对时 Bogoliubov 准粒子激发能全部严格为正）；
-2. 每个非常数通道的辅助场算符严格反厄米，$\hat V_\gamma^\dagger=-\hat V_\gamma$（等价于平方分解中所有非标量通道满足 $\lambda_\gamma\ge 0$）。
+**定理 1（标准单通道厄米 HS 的充要条件）。** 对任意给定的有限逆温 $\beta>0$ 和时间片数 $L_\tau\ge 1$，设每个辅助场通道各自解耦一个厄米相互作用项（$(\hat V_\gamma^2)^\dagger=\hat V_\gamma^2$）。那么所有实辅助场构型都满足 $\operatorname{Tr}|\hat U(\phi)|<\infty$，**当且仅当**：
+1. 自由项热稳定，即 $\operatorname{Tr}\mathrm{e}^{-\beta\hat H_0}<\infty$（粒子数守恒时一体能量矩阵正定；含配对时所有 Bogoliubov 准粒子激发能严格为正）；
+2. 所有非常数通道的辅助场算符严格反厄米，$\hat V_\gamma^\dagger = -\hat V_\gamma$（对平方写法 $\sum_\gamma\lambda_\gamma\hat O_\gamma^2$，即所有非标量通道满足 $\lambda_\gamma\ge 0$）。
 
-**证明。**
+下面分三步完整证明。
 
-**(a) 充分性与零场必要性。** 取全零构型 $\phi=0$，传播算符简化为 $\hat U(0)=\mathrm{e}^{-\beta\hat H_0}$。它为正自伴算符，$\operatorname{Tr}|\hat U(0)|=\operatorname{Tr}\mathrm{e}^{-\beta\hat H_0}<\infty$ 直接给出条件 1 的必要性。反之，条件 1 保证单步自由传播 $T=\mathrm{e}^{-\Delta\tau\hat H_0}$ 为正的迹类算符，本征值 $t_a>0$ 满足 $\sum_a t_a=\operatorname{Tr}T<\infty$ 且最大本征值 $t_{\max}<1$。当所有 $\hat V_\gamma$ 反厄米时，每个时间片的辅助场乘积 $V_\ell(\phi_\ell)$ 都是幺正算符，算符范数 $\|V_\ell(\phi_\ell)\|=1$。利用迹范数不等式 $\|AB\|_1\le\|A\|_1\|B\|$，有
+### 1.1 充分性与零场必要性
 
-$$
-\operatorname{Tr}|\hat U(\phi)|
-=\|T V_1(\phi_1) T V_2(\phi_2)\cdots T V_{L_\tau}(\phi_{L_\tau})\|_1
-\le \|T\|_1\,\|T\|^{L_\tau-1}
-=(\operatorname{Tr}T)\,t_{\max}^{L_\tau-1}<\infty.
-$$
+- **零场必要性**：令所有辅助场取零（$\phi=0$），所有 HS 因子化为 $\mathrm{e}^0=1$，完整传播算符就是 $\hat U(0)=\mathrm{e}^{-\beta\hat H_0}$。它为正自伴算符，$\operatorname{Tr}|\hat U(0)|=\operatorname{Tr}\mathrm{e}^{-\beta\hat H_0}<\infty$ 是全构型收敛的直接必要条件。
+- **充分性**：若 $\operatorname{Tr}\mathrm{e}^{-\beta\hat H_0}<\infty$，则单步自由传播 $T=\mathrm{e}^{-\Delta\tau\hat H_0}$ 在其正交归一能量本征基 $|a\rangle$ 下是对角的，本征值 $t_a>0$ 满足 $\sum_a t_a=\operatorname{Tr}T<\infty$ 且最大本征值 $t_{\max}<1$。当所有非常数 $\hat V_\gamma$ 严格反厄米时（纯虚常数仅贡献模长为 $1$ 的相位），每个时间片的辅助场演化算符 $V_\ell(\phi_\ell)$ 都是幺正算符，矩阵元满足 $|(V_\ell)_{ab}|\le 1$，算符范数 $\|V_\ell(\phi_\ell)\|=1$。利用迹范数不等式 $\|AB\|_1\le\|A\|_1\|B\|$，立刻得到与场构型无关的一致上界：
+  $$\operatorname{Tr}|\hat U(\phi)|
+  = \|T V_1(\phi_1) T V_2(\phi_2)\cdots T V_{L_\tau}(\phi_{L_\tau})\|_1
+  \le \|T\|_1\,\|T\|^{L_\tau-1}
+  = (\operatorname{Tr}T)\,t_{\max}^{L_\tau-1} < \infty.$$
+  在 $|a\rangle$ 基中直接展开求迹同样得到 $|\operatorname{Tr}\hat U(\phi)|\le(\operatorname{Tr}T)^{L_\tau}<\infty$（见[补充材料](../../../SM.tex)式 (S80)）。
 
-这给出与场构型无关的一致迹范数上界（在 $T$ 的本征基中展开同样直接得到 $|\operatorname{Tr}\hat U(\phi)|\le(\operatorname{Tr}T)^{L_\tau}<\infty$，见[补充材料](../../../SM.tex)式 (S80)）。
+### 1.2 第一步必要性：单通道平方 $\hat V^2$ 为厄米 $\Longrightarrow$ 非常数二次型 $\hat V$ 要么严格厄米、要么严格反厄米
 
-**(b) 单通道厄米性排除混合二次型。** 下面说明：只要单通道相互作用 $\hat H_{\mathrm{int},\gamma}=-\frac{1}{2\Delta\tau}\hat V_\gamma^2$ 是厄米的，非常数二次型 $\hat V_\gamma$ 就只能严格厄米或严格反厄米。引入厄米正则坐标 $\hat r=(\hat x_1,\dots,\hat x_N,\hat p_1,\dots,\hat p_N)^\mathsf{T}$，对易关系 $[\hat x_j,\hat p_k]=\mathrm{i}\delta_{jk}$ 允许把二次型的反对称部分化为常数，故可唯一写为
+任取一个非常数二次型通道 $\hat V$，总可以唯一拆成厄米部分和反厄米部分：
 
-$$
-\hat V_\gamma=\frac12\hat r^\mathsf{T}(M_R+\mathrm{i}M_I)\hat r+c,
-$$
+$$\hat V = \hat A + \mathrm{i}\hat B, \qquad
+\hat A = \frac{\hat V + \hat V^\dagger}{2}, \quad
+\hat B = \frac{\hat V - \hat V^\dagger}{2\mathrm{i}},$$
 
-其中 $M_R,M_I$ 为 $2N\times 2N$ 实对称矩阵，$c\in\mathbb{C}$。由于 $\hat r_\mu^\dagger=\hat r_\mu$ 且矩阵对称，直接取伴随得 $\hat V_\gamma^\dagger=\frac12\hat r^\mathsf{T}(M_R-\mathrm{i}M_I)\hat r+\overline{c}$。考察相干态 $|R v\rangle$，其相空间中心取为 $\langle R v|\hat r|R v\rangle=R v$（$v\in\mathbb{R}^{2N}$，$R>0$）。将 $\hat V_\gamma^2$ 化为正规排序时，四次项给出 $\frac14 R^4[v^\mathsf{T}(M_R+\mathrm{i}M_I)v]^2$，由对易子收缩产生的二次项与常数项至多按 $O(R^2)$ 增长。单通道厄米性要求 $(\hat V_\gamma^\dagger)^2=\hat V_\gamma^2$，两端在 $|R v\rangle$ 中取期望、除以 $R^4$ 并令 $R\to\infty$，得到
+其中 $\hat A$ 和 $\hat B$ 都是厄米二次型算符（$\hat A^\dagger=\hat A,\ \hat B^\dagger=\hat B$）。直接将 $\hat V$ 平方：
 
-$$
-\bigl[v^\mathsf{T}(M_R+\mathrm{i}M_I)v\bigr]^2
-=\bigl[v^\mathsf{T}(M_R-\mathrm{i}M_I)v\bigr]^2
+$$\hat V^2 = (\hat A + \mathrm{i}\hat B)^2 = (\hat A^2 - \hat B^2) + \mathrm{i}(\hat A\hat B + \hat B\hat A).$$
+
+括号里的 $\hat A^2-\hat B^2$ 和 $\hat A\hat B+\hat B\hat A$ 都是厄米算符，因此取厄米共轭只改变中间 $\mathrm{i}$ 的符号：
+
+$$(\hat V^2)^\dagger = (\hat A^2 - \hat B^2) - \mathrm{i}(\hat A\hat B + \hat B\hat A).$$
+
+所以单通道厄米性 $(\hat V^2)^\dagger = \hat V^2$ **精确等价于反对易子为零**：
+
+$$\hat A\hat B + \hat B\hat A = 0.$$
+
+用归一化相干态 $|z\rangle$（满足 $\hat a_j|z\rangle = z_j|z\rangle$，$z\in\mathbb{C}^N$）检验上式：
+1. 把 $\hat A,\hat B$ 化为正规排序（$\hat a^\dagger$ 在 $\hat a$ 左侧），它们在 $|z\rangle$ 中的期望值为二次多项式加常数：
+   $$\langle z|\hat A|z\rangle = A_2(z) + c_A, \qquad \langle z|\hat B|z\rangle = B_2(z) + c_B,$$
+   其中 $A_2(z), B_2(z)$ 是关于 $z,z^*$ 的齐次二次函数（例如 $\hat a^\dagger K\hat a + \frac12\hat a^\dagger\Delta(\hat a^\dagger)^\mathsf{T} + \mathrm{h.c.}$ 给出 $z^\dagger K z + \operatorname{Re}(z^\dagger\Delta z^*)$）。
+2. 将 $z$ 放大 $R$ 倍，取相干态 $|R z\rangle$（$R>0$）。将乘积 $\hat A\hat B$ 化为正规排序时，四算符项直接就是正规排序乘积，在 $|R z\rangle$ 中的期望值等于 $R^4 A_2(z)B_2(z)$；移动算符时由对易子 $[\hat a_i,\hat a_j^\dagger]=\delta_{ij}$ 收缩出的剩余项最多含两个算符，在 $|R z\rangle$ 中的期望值至多按 $O(R^2)$ 增长。因此，
+   $$0 = \langle R z|(\hat A\hat B + \hat B\hat A)|R z\rangle = 2R^4 A_2(z)B_2(z) + O(R^2).$$
+   两边除以 $2R^4$ 并令 $R\to\infty$，得到
+   $$A_2(z)\,B_2(z) = 0 \qquad (\forall z\in\mathbb{C}^N).$$
+3. 若 $\hat A$ 的二次部分非零（$A_2\not\equiv 0$），则存在一点 $z_0$ 使 $A_2(z_0)\ne 0$。由连续性，$A_2(z)$ 在 $z_0$ 附近的一小块区域内处处非零，迫使 $B_2(z)$ 在这整块区域内恒为零。一个二次多项式在一整块区域上恒为零，其所有系数必全为零，即 $B_2\equiv 0$——也就是说 $\hat B$ 不含二次项，只能是实常数 $c_B$。
+4. 把 $\hat B = c_B$ 代回 $\hat A\hat B + \hat B\hat A = 0$，得到 $2c_B\hat A = 0$。由于 $\hat A\ne 0$，只能有 $c_B=0$，即 $\hat B=0$，故 $\hat V=\hat A$ **严格厄米**。
+5. 同理，若 $B_2\not\equiv 0$，则迫使 $\hat A=0$，故 $\hat V=\mathrm{i}\hat B$ **严格反厄米**。
+
+这一步同时说明：在“每个通道各自解耦一个厄米相互作用项”的前提下，平方形式中的 $\hat O_\gamma^\dagger=\hat O_\gamma$ 是自动推出的（若推得反厄米，提出一个 $\mathrm{i}$ 并把系数 $\lambda_\gamma$ 变号，仍回到厄米算符的平方）。只有放宽到“允许单个通道非厄米、多通道求和才厄米”时，才会出现既非厄米也非反厄米的通道（见第 2 节）。
+
+### 1.3 第二步必要性：任何非常数厄米通道必产生发散构型
+
+设某个非常数通道的辅助场算符 $\hat V$ 是厄米的（$\hat V^\dagger=\hat V$）。因为各时间片、各通道的实高斯场相互独立且取遍整个实轴，只需构造一个具体构型即可说明全构型收敛失败：
+
+> **构造构型**：把最后一个时间片上这个通道的辅助场设为实数 $\phi$，其余所有辅助场全部设为 $0$。
+
+其余通道的 HS 因子全部变为 $\mathrm{e}^0=1$，所有 $L_\tau$ 个自由因子 $\mathrm{e}^{-\Delta\tau\hat H_0}$ 合并为 $\mathrm{e}^{-\beta\hat H_0}$，于是完整演化算符简化为 $\hat U(\phi) = \mathrm{e}^{-\beta\hat H_0}\mathrm{e}^{\phi\hat V}$。
+
+**情形 A：粒子数守恒（纯矩阵推导）。**
+此时 $\hat H_0 = \hat a^\dagger K_0\hat a$（$K_0$ 为正定厄米矩阵），$\hat V = \hat a^\dagger V\hat a + c$（$V$ 为非零厄米矩阵，实常数 $c$ 只贡献正因子 $\mathrm{e}^{\phi c}$）。完整单粒子传播矩阵为 $\mathcal B(\phi) = \mathrm{e}^{-\beta K_0}\mathrm{e}^{\phi V}$。
+1. 做相似变换将其化为正定厄米矩阵（相似矩阵具有完全相同的本征值）：
+   $$H(\phi) = \mathrm{e}^{\beta K_0/2}\,\mathcal B(\phi)\,\mathrm{e}^{-\beta K_0/2} = \mathrm{e}^{-\beta K_0/2}\mathrm{e}^{\phi V}\mathrm{e}^{-\beta K_0/2}.$$
+   因此 $\mathcal B(\phi)$ 的本征值全为正实数。
+2. 因为 $V$ 是非零厄米矩阵，存在非零实本征值 $\nu\ne 0$ 与单位本征向量 $u$：$Vu=\nu u$。
+3. 厄米矩阵的最大本征值大于等于它在任意非零向量 $w$ 上的期望值：
+   $$\lambda_{\max}\bigl(\mathcal B(\phi)\bigr) = \lambda_{\max}\bigl(H(\phi)\bigr) \ge \frac{w^\dagger H(\phi) w}{w^\dagger w}.$$
+4. 选取 $w = \mathrm{e}^{\beta K_0/2}u$ 代入，分子中的 $\mathrm{e}^{-\beta K_0/2}$ 与 $\mathrm{e}^{\beta K_0/2}$ 恰好对消：
+   $$\lambda_{\max}\bigl(\mathcal B(\phi)\bigr) \ge \frac{u^\dagger\mathrm{e}^{\phi V}u}{u^\dagger\mathrm{e}^{\beta K_0}u} = \frac{\mathrm{e}^{\phi\nu}}{u^\dagger\mathrm{e}^{\beta K_0}u}.$$
+5. 分母 $u^\dagger\mathrm{e}^{\beta K_0}u$ 是与 $\phi$ 无关的正数。选 $\phi$ 的符号使 $\phi\nu>0$ 并增大 $|\phi|$，当 $\mathrm{e}^{\phi\nu} > u^\dagger\mathrm{e}^{\beta K_0}u$ 时，最大本征值严格超过 $1$，不仅占据数求和发散，行列式 $\det[I_N-\mathcal B(\phi)]$ 也会在途中穿过零并变号。
+
+**情形 B：含配对项（把同样的对消技巧搬到多体空间）。**
+零场稳定的 $\hat H_0$ 可用 Bogoliubov 变换对角化为一组独立准粒子谐振子：
+
+$$\hat H_0 = E_0 + \sum_{j=1}^N \epsilon_j\hat b_j^\dagger\hat b_j, \qquad \epsilon_j > 0.$$
+
+若 $\mathrm{e}^{-\beta\hat H_0}\mathrm{e}^{\phi\hat V}$ 迹类收敛，它在 $\hat H_0$ 的正交归一能量本征基 $|m\rangle$ 中的对角元之和必须有限：
+
+$$\sum_m \mathrm{e}^{-\beta E_m}\langle m|\mathrm{e}^{\phi\hat V}|m\rangle
+= \operatorname{Tr}\!\left(\mathrm{e}^{-\beta\hat H_0/2}\mathrm{e}^{\phi\hat V}\mathrm{e}^{-\beta\hat H_0/2}\right).$$
+
+括号内的 $\mathrm{e}^{-\beta\hat H_0/2}\mathrm{e}^{\phi\hat V}\mathrm{e}^{-\beta\hat H_0/2}$ 是正厄米算符，其迹大于等于它在任意非零态 $|\Phi\rangle$ 上的归一化期望：
+
+$$\operatorname{Tr}\!\left(\mathrm{e}^{-\beta\hat H_0/2}\mathrm{e}^{\phi\hat V}\mathrm{e}^{-\beta\hat H_0/2}\right)
+\ge \frac{\langle\Phi|\mathrm{e}^{-\beta\hat H_0/2}\mathrm{e}^{\phi\hat V}\mathrm{e}^{-\beta\hat H_0/2}|\Phi\rangle}{\langle\Phi|\Phi\rangle}.$$
+
+1. 取准粒子的归一化相干态 $|z\rangle$（满足 $\hat b_j|z\rangle=z_j|z\rangle$），并令 $|\Phi\rangle = \mathrm{e}^{\beta\hat H_0/2}|z\rangle$。代入后分子中的 $\mathrm{e}^{-\beta\hat H_0/2}$ 与 $\mathrm{e}^{\beta\hat H_0/2}$ 再次精确对消：
+   $$\operatorname{Tr}\!\left(\mathrm{e}^{-\beta\hat H_0/2}\mathrm{e}^{\phi\hat V}\mathrm{e}^{-\beta\hat H_0/2}\right)
+   \ge \frac{\langle z|\mathrm{e}^{\phi\hat V}|z\rangle}{\langle z|\mathrm{e}^{\beta\hat H_0}|z\rangle}.$$
+2. **算分母**：将单模相干态按占据数展开为 $|z_j\rangle = \mathrm{e}^{-|z_j|^2/2}\sum_{n=0}^{\infty}\frac{z_j^n}{\sqrt{n!}}|n\rangle$，直接求和得
+   $$\langle z|\mathrm{e}^{\beta\hat H_0}|z\rangle
+   = \mathrm{e}^{\beta E_0}\prod_{j=1}^N \left(\mathrm{e}^{-|z_j|^2}\sum_{n=0}^\infty \frac{(\mathrm{e}^{\beta\epsilon_j}|z_j|^2)^n}{n!}\right)
+   = \mathrm{e}^{\beta E_0}\exp\!\left[\sum_{j=1}^N(\mathrm{e}^{\beta\epsilon_j}-1)|z_j|^2\right],$$
+   对任意有限 $z$ 都是有限正数（这也顺便确认了 $|\Phi\rangle$ 具有有限模长）。
+3. **估分子**：$\hat V$ 是厄米算符，按其本征态展开得 $\langle z|\mathrm{e}^{\phi\hat V}|z\rangle = \sum_k p_k\mathrm{e}^{\phi v_k}$（$p_k\ge 0,\ \sum_k p_k=1$）。由实指数函数 $x\mapsto\mathrm{e}^{\phi x}$ 的下凸性，加权平均大于等于平均值的指数：
+   $$\langle z|\mathrm{e}^{\phi\hat V}|z\rangle \ge \exp\!\left(\phi\langle z|\hat V|z\rangle\right).$$
+4. **合在一起**：将非常数二次型 $\hat V$ 用准粒子 $\hat b_j,\hat b_j^\dagger$ 正规排序，写为 $\langle z|\hat V|z\rangle = V_2(z)+c'$，其中齐次二次型 $V_2(z)$ 不恒为零。选定一个固定向量 $w$ 使 $V_2(w)\ne 0$，令 $z=R w$（$R>0$），得到
+   $$\operatorname{Tr}\!\left(\mathrm{e}^{-\beta\hat H_0/2}\mathrm{e}^{\phi\hat V}\mathrm{e}^{-\beta\hat H_0/2}\right)
+   \ge \mathrm{e}^{-\beta E_0+\phi c'}
+   \exp\!\left\{R^2\left[\phi\,V_2(w) - \sum_{j=1}^N(\mathrm{e}^{\beta\epsilon_j}-1)|w_j|^2\right]\right\}.$$
+   选定有限的实数 $\phi$（取适当符号与足够大的绝对值）使方括号内的系数严格为正，再令 $R\to\infty$，右端趋于 $+\infty$。因此该构型的玻色迹必然发散。定理 1 证毕。
+
+结合[时间反演判据笔记](../../../note/ConvergentBosonicTRS_zh.tex)，由此直接得到面向实际模型的完整无符号充分判据：**对标准平方分解 $\hat H=\hat H_0+\sum_\gamma\lambda_\gamma\hat O_\gamma^2$（$\hat H_0,\hat O_\gamma$ 厄米），若（1）$\hat H_0$ 自由/Bogoliubov 激发能全为正，（2）所有非标量通道 $\lambda_\gamma\ge 0$（辅助场项反厄米），（3）存在 $\Theta^2=\pm I$ 的反幺正时间反演使 $\Theta\hat H_0\Theta^{-1}=\hat H_0$ 且每个非零通道满足 $\Theta\hat O_\gamma\Theta^{-1}=-\hat O_\gamma$，则所有辅助场构型的权重均有限且严格为正。**
+
+---
+
+## 2. 放宽单通道厄米性：固定温度下超出反厄米的具体例子
+
+如果不要求每个通道各自的平方 $\hat X_q^2$ 是厄米的，仅要求多个通道求和后的总相互作用 $-\sum_q\hat X_q^2$ 是厄米的，那么在**固定温度 $\beta$** 下，反厄米条件不再是必要条件。下面完整展开[参考 01](01_gpt_hs_channels_zh.md) 第 2 节（及[参考 02](02_gpt_semigroup_metrics_zh.md) 第 4 节）的双轨道 4 模式模型。
+
+### 2.1 模型与四个非反厄米通道
+
+考虑 4 个玻色子模式：轨道 $a$ 有两个分量 $\hat a=\binom{\hat a_1}{\hat a_2}$，轨道 $b$ 有两个分量 $\hat b=\binom{\hat b_1}{\hat b_2}$，总粒子数为 $\hat n_a=\hat a_1^\dagger\hat a_1+\hat a_2^\dagger\hat a_2$，$\hat n_b=\hat b_1^\dagger\hat b_1+\hat b_2^\dagger\hat b_2$。物理哈密顿量是普通的厄米排斥模型：
+
+$$\hat H = (\epsilon + 4g)(\hat n_a + \hat n_b) + 4g\,\hat n_a\hat n_b, \qquad \epsilon>0,\quad g>0.$$
+
+取四个 $2\times 2$ 矩阵：
+
+$$q_0 = I_2 = \begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+q_1 = \mathrm{i}\sigma_x = \begin{pmatrix}0&\mathrm{i}\\\mathrm{i}&0\end{pmatrix},\quad
+q_2 = \mathrm{i}\sigma_y = \begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+q_3 = \mathrm{i}\sigma_z = \begin{pmatrix}\mathrm{i}&0\\0&-\mathrm{i}\end{pmatrix}.$$
+
+把 $\hat L_q = \hat a^\dagger q\hat b$ 四个全部展开写出来：
+
+$$\begin{aligned}
+\hat L_0 &= \hat a_1^\dagger\hat b_1 + \hat a_2^\dagger\hat b_2, &
+\hat L_1 &= \mathrm{i}(\hat a_1^\dagger\hat b_2 + \hat a_2^\dagger\hat b_1), \\
+\hat L_2 &= \hat a_1^\dagger\hat b_2 - \hat a_2^\dagger\hat b_1, &
+\hat L_3 &= \mathrm{i}(\hat a_1^\dagger\hat b_1 - \hat a_2^\dagger\hat b_2).
+\end{aligned}$$
+
+任取实数 $r>1$，定义四个辅助场通道：
+
+$$\hat X_q = r\hat L_q - r^{-1}\hat L_q^\dagger \qquad (q=0,1,2,3).$$
+
+因为 $\hat X_q^\dagger = r\hat L_q^\dagger - r^{-1}\hat L_q$ 而 $-\hat X_q = r^{-1}\hat L_q^\dagger - r\hat L_q$，当 $r>1$ 时 $r\ne r^{-1}$，四个通道都**不是反厄米的**（也不是厄米的）。
+
+### 2.2 直接展开验证：为什么四个非厄米平方之和还原出厄米哈密顿量？
+
+将单个通道平方展开：
+
+$$\hat X_q^2 = r^2\hat L_q^2 + r^{-2}(\hat L_q^\dagger)^2 - \hat L_q\hat L_q^\dagger - \hat L_q^\dagger\hat L_q.$$
+
+单独看某一个 $q$，$r^2\hat L_q^2 + r^{-2}(\hat L_q^\dagger)^2$ 因为系数 $r^2\ne r^{-2}$ 是非厄米的。但对四个 $q$ 求和时（利用玻色对易性 $\hat b_1\hat b_2=\hat b_2\hat b_1$ 和 $\hat a_1^\dagger\hat a_2^\dagger=\hat a_2^\dagger\hat a_1^\dagger$）：
+
+$$\begin{aligned}
+\hat L_0^2 &= (\hat a_1^\dagger\hat b_1)^2 + (\hat a_2^\dagger\hat b_2)^2 + 2\hat a_1^\dagger\hat a_2^\dagger\hat b_1\hat b_2, \\
+\hat L_3^2 &= -(\hat a_1^\dagger\hat b_1)^2 - (\hat a_2^\dagger\hat b_2)^2 + 2\hat a_1^\dagger\hat a_2^\dagger\hat b_1\hat b_2, \\
+\hat L_1^2 &= -(\hat a_1^\dagger\hat b_2)^2 - (\hat a_2^\dagger\hat b_1)^2 - 2\hat a_1^\dagger\hat a_2^\dagger\hat b_1\hat b_2, \\
+\hat L_2^2 &= (\hat a_1^\dagger\hat b_2)^2 + (\hat a_2^\dagger\hat b_1)^2 - 2\hat a_1^\dagger\hat a_2^\dagger\hat b_1\hat b_2.
+\end{aligned}$$
+
+前两行相加得 $+4\hat a_1^\dagger\hat a_2^\dagger\hat b_1\hat b_2$，后两行相加得 $-4\hat a_1^\dagger\hat a_2^\dagger\hat b_1\hat b_2$，四行之和精确为零：
+
+$$\sum_{q=0}^3 \hat L_q^2 = 0, \qquad \sum_{q=0}^3 (\hat L_q^\dagger)^2 = 0.$$
+
+再展开交叉项：
+
+$$\begin{aligned}
+\hat L_0\hat L_0^\dagger &= \hat n_{a1}(\hat n_{b1}+1) + \hat n_{a2}(\hat n_{b2}+1) + \hat a_1^\dagger\hat a_2\hat b_1\hat b_2^\dagger + \hat a_2^\dagger\hat a_1\hat b_2\hat b_1^\dagger, \\
+\hat L_3\hat L_3^\dagger &= \hat n_{a1}(\hat n_{b1}+1) + \hat n_{a2}(\hat n_{b2}+1) - \hat a_1^\dagger\hat a_2\hat b_1\hat b_2^\dagger - \hat a_2^\dagger\hat a_1\hat b_2\hat b_1^\dagger.
+\end{aligned}$$
+
+相加消去非对角项得 $\hat L_0\hat L_0^\dagger + \hat L_3\hat L_3^\dagger = 2\hat n_{a1}(\hat n_{b1}+1) + 2\hat n_{a2}(\hat n_{b2}+1)$；同理 $\hat L_1\hat L_1^\dagger + \hat L_2\hat L_2^\dagger = 2\hat n_{a1}(\hat n_{b2}+1) + 2\hat n_{a2}(\hat n_{b1}+1)$。四项合起来给出 $\sum_q \hat L_q\hat L_q^\dagger = 2\hat n_a(\hat n_b+2)$，互换 $a,b$ 得 $\sum_q\hat L_q^\dagger\hat L_q = 2\hat n_b(\hat n_a+2)$。交叉项中 $r\cdot r^{-1}=1$，于是
+
+$$-\sum_{q=0}^3 \hat X_q^2 = 4\hat n_a\hat n_b + 4(\hat n_a+\hat n_b), \qquad \hat H = \epsilon(\hat n_a+\hat n_b) - g\sum_{q=0}^3 \hat X_q^2.$$
+
+在每个时间片 $\Delta\tau=\beta/L_\tau$ 中，每个平方由独立实高斯场解耦为 $\mathrm{e}^{g\Delta\tau\hat X_q^2} = \int\frac{\mathrm{d}\phi_q}{\sqrt{2\pi}}\mathrm{e}^{-\phi_q^2/2}\mathrm{e}^{\sqrt{2g\Delta\tau}\,\phi_q\hat X_q}$（$\hat X_q$ 守恒总粒子数，在每个固定粒子数的有限维子空间上按幂级数展开即可验证）。同时，在 Kramers 时间反演 $\Theta=\mathrm{i}\sigma_y K$（$\Theta^2=-I$，将两轨道中的分量 $1\mapsto 2,\ 2\mapsto -1$ 并对系数取复共轭）下，逐个检验可见四个 $\hat L_q$ 全部保持不变，故每个辅助场因子都保持同一个 $\Theta$。
+
+### 2.3 精确收敛阈值：$\beta\epsilon > \ln r$
+
+在 4 维单粒子基底 $(\hat a_1,\hat a_2,\hat b_1,\hat b_2)^\mathsf{T}$ 中，$\hat X_q$ 的单粒子矩阵可以借用**同一个**对角矩阵 $S=\operatorname{diag}(r I_2, I_2)$ 写成相似形式：
+
+$$B_q(r) = \begin{pmatrix}0 & r q\\ -r^{-1}q^\dagger & 0\end{pmatrix}
+= \begin{pmatrix}r I_2 & 0\\ 0 & I_2\end{pmatrix}
+  \begin{pmatrix}0 & q\\ -q^\dagger & 0\end{pmatrix}
+  \begin{pmatrix}r^{-1}I_2 & 0\\ 0 & I_2\end{pmatrix}
+= S M_q S^{-1}.$$
+
+中间矩阵 $M_q=\begin{pmatrix}0&q\\-q^\dagger&0\end{pmatrix}$ 严格反厄米（$M_q^\dagger=-M_q$），所以 $\mathrm{e}^{t M_q}$ 是幺正矩阵，从而 $\mathrm{e}^{t B_q(r)} = S\,\mathrm{e}^{t M_q}\,S^{-1}$。把所有时间片的自由衰减 $\mathrm{e}^{-\Delta\tau\epsilon}I_4$ 和所有辅助场因子相乘时，相邻的 $S^{-1}$ 与 $S$ 全部对消，完整单粒子传播矩阵必为
+
+$$\mathcal B(\phi) = \mathrm{e}^{-\beta\epsilon}\,S\,V(\phi)\,S^{-1}, \qquad V(\phi)\text{ 幺正}.$$
+
+- **充分性（$\beta\epsilon > \ln r$）**：对任意单位向量 $v$（$\|v\|=1$），依次乘 $S^{-1}=\operatorname{diag}(r^{-1}I_2,I_2)$ 模长不超过 $1$，乘幺正矩阵 $V(\phi)$ 模长不变，乘 $S=\operatorname{diag}(r I_2,I_2)$ 模长最多放大 $r$ 倍，再乘 $\mathrm{e}^{-\beta\epsilon}$，得到 $\|\mathcal B(\phi)v\| \le r\mathrm{e}^{-\beta\epsilon}$。记 $c=r\mathrm{e}^{-\beta\epsilon}$，当 $\beta\epsilon>\ln r$ 时 $c<1$。在 $m$ 粒子子空间（维数 $\binom{m+3}{3}$）中传播算符范数不超过 $c^m$，故对所有构型一致有
+  $$\operatorname{Tr}|\hat U(\phi)| \le \sum_{m=0}^\infty \binom{m+3}{3}c^m = \frac{1}{(1-c)^4} < \infty.$$
+  例如固定 $\beta\epsilon=\ln 3$ 并取 $r=2$，此时 $c=2/3<1$，辅助场项并非反厄米，但所有构型的迹都收敛且权重严格为正。
+- **必要性（$\beta\epsilon \le \ln r$ 必发散）**：只打开最后一个时间片的 $q_0=I_2$ 通道，选实场使指数系数 $t=\sqrt{2g\Delta\tau}\,\phi_0=\frac{\pi}{2}$，其余场取 $0$。由于 $M_0^2=-I_4$，有 $\mathrm{e}^{\frac{\pi}{2}M_0}=\begin{pmatrix}0&I_2\\-I_2&0\end{pmatrix}$，代回得
+  $$\mathcal B(\phi) = \begin{pmatrix}0 & r\mathrm{e}^{-\beta\epsilon}I_2\\ -r^{-1}\mathrm{e}^{-\beta\epsilon}I_2 & 0\end{pmatrix}.$$
+  它将单粒子态 $b_1$ 精确映成 $c$ 倍的 $a_1$ 态，从而把归一化 $m$ 粒子态 $|0,0,m,0\rangle$ 映成 $c^m|m,0,0,0\rangle$。当 $c\ge 1$（即 $\beta\epsilon\le\ln r$）时，对各粒子数扇区求和 $\sum_{m=0}^\infty c^m=\infty$，多体迹范数发散。
+
+这个模型还顺带揭示了一个关键现象：由于 $\mathcal B(\phi)$ 与 $\mathrm{e}^{-\beta\epsilon}V(\phi)$ 相似，单粒子本征值模长永远等于 $\mathrm{e}^{-\beta\epsilon}<1$，行列式 $\det[I_4-\mathcal B(\phi)]$ 完全不依赖 $r$。在 $\beta\epsilon=\ln 3,\ r=4$ 的交换构型处，单粒子最大奇异值已达 $4/3>1$（多体算符无界、迹发散），形式代入行列式却依然得到有限正数 $100/81$。因此对非正规传播矩阵，仅凭本征值在单位圆内不足以判定多体迹收敛。
+
+---
+
+## 3. 物理度规、收缩半群与 GPT 的正定度规条件
+
+### 3.1 什么是物理度规？为什么它唯一控制多体玻色迹收敛？
+
+把 $N$ 个湮灭算符和 $N$ 个产生算符排成 $2N$ 维 Nambu 列向量 $\hat\chi=(\hat a_1,\dots,\hat a_N,\hat a_1^\dagger,\dots,\hat a_N^\dagger)^\mathsf{T}$。直接写出任意两个分量与其厄米共轭的对易子：$[\hat a_i,\hat a_j^\dagger]=+\delta_{ij}$，$[\hat a_i^\dagger,\hat a_j]=-\delta_{ij}$，其余为零。写成 $2N\times 2N$ 矩阵就是
+
+$$[\hat\chi_\mu, \hat\chi_\nu^\dagger] = \eta_{\mu\nu}, \qquad \eta = \begin{pmatrix}I_N & 0\\ 0 & -I_N\end{pmatrix}.$$
+
+这个厄米矩阵 $\eta$ 满足 $\eta^\dagger=\eta,\ \eta^2=I_{2N}$，称为**物理度规**。物理的幺正 Bogoliubov 变换 $\hat\chi'=T\hat\chi$ 保持上述对易关系，等价于 $T^\dagger\eta T=\eta$。
+
+更重要的是，对任意多体高斯演化 $\hat U$（设其 Nambu 传播矩阵由 $\hat\chi\hat U = \hat U\mathcal M\hat\chi$ 定义），**$\eta = \operatorname{diag}(I_N,-I_N)$ 唯一决定多体玻色迹是否绝对收敛**：
+
+$$\operatorname{Tr}|\hat U| < \infty \quad\Longleftrightarrow\quad \mathcal M^\dagger\eta\mathcal M \prec \eta.$$
+
+**直接证明（利用厄米正算符 $\hat U^\dagger\hat U$）：**
+虽然 $\hat U$ 一般非厄米，但 $\hat\rho = \hat U^\dagger\hat U$ 是厄米正算符。记 $C=\begin{pmatrix}0&I_N\\I_N&0\end{pmatrix}$（满足 $(\hat\chi_\mu)^\dagger=(C\hat\chi)_\mu$），$\Omega=\begin{pmatrix}0&I_N\\-I_N&0\end{pmatrix}$（满足 $[\hat\chi_\mu,\hat\chi_\nu]=\Omega_{\mu\nu}$ 及 $\mathcal M^\mathsf{T}\Omega\mathcal M=\Omega\implies\mathcal M^{-1}=-\Omega\mathcal M^\mathsf{T}\Omega$），直接乘开可见 $\Omega C=\eta,\ C\Omega=-\eta$。对 $\hat\chi\hat U = \hat U\mathcal M\hat\chi$ 两端取厄米共轭：
+
+$$\hat U^\dagger(C\hat\chi) = \overline{\mathcal M}(C\hat\chi)\hat U^\dagger
 \quad\Longrightarrow\quad
-(v^\mathsf{T}M_R v)(v^\mathsf{T}M_I v)=0
-\qquad (\forall v\in\mathbb{R}^{2N}).
-$$
+\hat\chi\hat U^\dagger = \hat U^\dagger(C\overline{\mathcal M}^{-1}C)\hat\chi = \hat U^\dagger(\eta\mathcal M^\dagger\eta)\hat\chi,$$
 
-若 $M_R\ne 0$，存在 $v_0\in\mathbb{R}^{2N}$ 使 $v_0^\mathsf{T}M_R v_0\ne 0$。由连续性，$v^\mathsf{T}M_R v$ 在 $v_0$ 的某个开邻域内处处非零，迫使 $v^\mathsf{T}M_I v$ 在该开邻域内恒为零；对 $v$ 求二阶偏导即得 $M_I=0$。再比较 $\hat V_\gamma^2-(\hat V_\gamma^\dagger)^2=0$ 的 $O(R^2)$ 项：当 $M_I=0,\ M_R\ne 0$ 时得出 $c\in\mathbb{R}$，即 $\hat V_\gamma^\dagger=+\hat V_\gamma$；当 $M_R=0,\ M_I\ne 0$ 时得出 $c\in\mathrm{i}\mathbb{R}$，即 $\hat V_\gamma^\dagger=-\hat V_\gamma$。
+从而
 
-**(c) 任何非常数厄米通道必产生发散构型。** 设某通道满足 $\hat V_\gamma^\dagger=+\hat V_\gamma$ 且二次型部分 $M_R\ne 0$。只打开最后一个时间片的该通道场值 $\phi\in\mathbb{R}$，其余所有辅助场置零，完整传播化为 $\hat U(\phi)=\mathrm{e}^{-\beta\hat H_0}\mathrm{e}^{\phi\hat V_\gamma}$。
-- **粒子数守恒情形（直接看到行列式极点与变号）**：此时 $\hat H_0=\hat a^\dagger K_0\hat a$（$K_0\succ 0$），$\hat V_\gamma=\hat a^\dagger V\hat a+c$（$V=V^\dagger\ne 0$）。单粒子传播矩阵 $\mathcal B(\phi)=\mathrm{e}^{-\beta K_0}\mathrm{e}^{\phi V}$ 与正定厄米矩阵 $H(\phi)=\mathrm{e}^{-\beta K_0/2}\mathrm{e}^{\phi V}\mathrm{e}^{-\beta K_0/2}$ 相似（$\mathrm{e}^{\beta K_0/2}\mathcal B(\phi)\mathrm{e}^{-\beta K_0/2}=H(\phi)$），故本征值全为正实数。取 $V$ 的任一非零本征态 $V u=\nu u$（$\|u\|=1,\ \nu\ne 0$），代入向量 $w=\mathrm{e}^{\beta K_0/2}u$ 的 Rayleigh 商下界：
-  $$
-  \lambda_{\max}\bigl(\mathcal B(\phi)\bigr)
-  =\lambda_{\max}\bigl(H(\phi)\bigr)
-  \ge \frac{w^\dagger H(\phi) w}{w^\dagger w}
-  =\frac{u^\dagger\mathrm{e}^{\phi V}u}{u^\dagger\mathrm{e}^{\beta K_0}u}
-  =\frac{\mathrm{e}^{\phi\nu}}{u^\dagger\mathrm{e}^{\beta K_0}u}.
-  $$
-  选择 $\phi$ 的符号使 $\phi\nu\to+\infty$，最大本征值从零场处小于 $1$ 的正数连续增大至 $+\infty$。途中必在某个有限场值穿过 $+1$，使 $\det[I_N-\mathcal B(\phi)]=0$（权重发散并在越过该点后变号），且在 $\lambda_{\max}\ge 1$ 的整片半轴上玻色迹发散。
-- **一般含配对情形**：将稳定的自由项对角化为 $\hat H_0=E_0+\sum_{j=1}^N\epsilon_j\hat b_j^\dagger\hat b_j$（$\epsilon_j>0$）。若 $\mathrm{e}^{-\beta\hat H_0}\mathrm{e}^{\phi\hat V_\gamma}$ 为迹类，它在 $\hat H_0$ 正交归一能量本征基 $|m\rangle$ 中的对角元之和 $\sum_m\mathrm{e}^{-\beta E_m}\langle m|\mathrm{e}^{\phi\hat V_\gamma}|m\rangle=\operatorname{Tr}(\mathrm{e}^{-\beta\hat H_0/2}\mathrm{e}^{\phi\hat V_\gamma}\mathrm{e}^{-\beta\hat H_0/2})$ 必须有限。取准粒子简正模的归一化相干态 $|\psi_z\rangle=\mathrm{e}^{-|z|^2/2}\mathrm{e}^{\hat b^\dagger z}|0_{\mathrm{qp}}\rangle$。由于相干态的占据数分布 $|z_j|^{2n}/n!$ 快于任意指数衰减，态 $\mathrm{e}^{\beta\hat H_0/2}|\psi_z\rangle$ 范数有限，平方为 $\langle\psi_z|\mathrm{e}^{\beta\hat H_0}|\psi_z\rangle=\mathrm{e}^{\beta E_0}\exp[\sum_j(\mathrm{e}^{\beta\epsilon_j}-1)|z_j|^2]$。用归一化后的 $|\Phi_z\rangle\propto\mathrm{e}^{\beta\hat H_0/2}|\psi_z\rangle$ 估计正算符的迹，并利用实指数函数的凸性 $\langle\psi_z|\mathrm{e}^{\phi\hat V_\gamma}|\psi_z\rangle\ge\mathrm{e}^{\phi\langle\psi_z|\hat V_\gamma|\psi_z\rangle}$，得到
-  $$
-  \operatorname{Tr}\!\left(\mathrm{e}^{-\beta\hat H_0/2}\mathrm{e}^{\phi\hat V_\gamma}\mathrm{e}^{-\beta\hat H_0/2}\right)
-  \ge \frac{\langle\psi_z|\mathrm{e}^{\phi\hat V_\gamma}|\psi_z\rangle}{\langle\psi_z|\mathrm{e}^{\beta\hat H_0}|\psi_z\rangle}
-  \ge \mathrm{e}^{-\beta E_0+\phi c'}
-  \exp\!\left[\phi\,x^\mathsf{T}Q x-\sum_{j=1}^N(\mathrm{e}^{\beta\epsilon_j}-1)|z_j|^2\right],
-  $$
-  其中 $x=(\operatorname{Re}z,\operatorname{Im}z)^\mathsf{T}\in\mathbb{R}^{2N}$，实对称矩阵 $Q\ne 0$ 是 $\hat V_\gamma$ 二次型在准粒子相干态下的系数矩阵。取 $Q$ 的一个非零本征方向 $Q x_0=q_0 x_0$（$q_0\ne 0$），选定有限实数 $\phi$ 使 $\phi q_0>\max_j(\mathrm{e}^{\beta\epsilon_j}-1)$，再令 $x=R x_0$（$R\to\infty$），右端无界，故该构型不满足迹类收敛。证毕。
+$$\hat\chi(\hat U^\dagger\hat U) = (\hat U^\dagger\hat U)(\eta\mathcal M^\dagger\eta\mathcal M)\hat\chi.$$
 
-结合[时间反演判据笔记](../../../note/ConvergentBosonicTRS_zh.tex)，这就给出了一条面向实际模型完全初等、可直接检验的无符号充分判据：**将哈密顿量写为 $\hat H=\hat H_0+\sum_\gamma\lambda_\gamma\hat O_\gamma^2$（$\hat H_0,\hat O_\gamma$ 厄米），只需检查（1）$\hat H_0$ 自由激发能严格为正，（2）所有非标量通道 $\lambda_\gamma\ge 0$，（3）存在满足 $\Theta^2=\pm I$ 的反幺正变换 $\Theta$ 使 $\Theta\hat H_0\Theta^{-1}=\hat H_0$ 且每个非零通道满足 $\Theta\hat O_\gamma\Theta^{-1}=-\hat O_\gamma$（反幺正性同时将纯虚系数 $\mathrm{i}$ 变号，保持 $\mathrm{i}\hat O_\gamma$ 不变）。**
+非零高斯算符 $\hat U$ 迹类收敛 $\Longleftrightarrow |\hat U|=(\hat U^\dagger\hat U)^{1/2}$ 迹类 $\Longleftrightarrow$ 厄米正算符 $\hat U^\dagger\hat U$ 可写成正温度玻色热态 $c\,\mathrm{e}^{-\sum_{j=1}^N E_j(\hat\beta_j^\dagger\hat\beta_j+1/2)}$（所有准粒子激发能 $E_j>0$）。用物理 Bogoliubov 变换 $\hat\chi=T\hat\chi_{\mathrm{qp}}$（$T^\dagger\eta T=\eta$）把 $\eta\mathcal M^\dagger\eta\mathcal M$ 对角化为 $\operatorname{diag}(\mathrm{e}^{-E_1},\dots,\mathrm{e}^{-E_N},\mathrm{e}^{+E_1},\dots,\mathrm{e}^{+E_N})$，左乘 $T^\dagger\eta=\eta T^{-1}$ 即得
 
----
+$$T^\dagger(\mathcal M^\dagger\eta\mathcal M - \eta)T
+= \operatorname{diag}\bigl(\mathrm{e}^{-E_1}-1,\dots,\mathrm{e}^{-E_N}-1,\ 1-\mathrm{e}^{+E_1},\dots,1-\mathrm{e}^{+E_N}\bigr) \prec 0.$$
 
-### 1.2 一般二次型通道在全温度区间上的充要性
+反之，若 $\mathcal M^\dagger\eta\mathcal M\prec\eta$，则所有 $E_j>0$，从而 $\operatorname{Tr}|\hat U|=\sqrt{c}\prod_{j=1}^N\frac{\mathrm{e}^{-E_j/4}}{1-\mathrm{e}^{-E_j/2}}<\infty$。
 
-若放宽“单通道相互作用各自厄米”的限制，允许辅助场算符写为 $\sqrt{\Delta\tau}\,\phi_{\ell\gamma}\hat W_\gamma$（其中单个 $-\frac12\hat W_\gamma^2$ 可以非厄米，仅要求多通道之和 $-\frac12\sum_\gamma\hat W_\gamma^2=\hat H_{\mathrm{int}}$ 厄米），但要求这套分解对给定的哈密顿量在**所有正逆温 $\beta>0$** 下都满足全构型迹收敛，则二次型反厄米依然是充要条件。
+### 3.2 为什么反厄米条件等价于“物理度规的收缩半群”？
 
-这一点的物理原因非常直接。在第 2.3 节将证明：单个构型 $\hat U$ 迹类收敛，要求其 Nambu 传播矩阵 $\mathcal M$ 对物理粒子-空穴度规 $\eta=\operatorname{diag}(I_N,-I_N)$ 满足严格收缩 $\mathcal M^\dagger\eta\mathcal M\prec\eta$。任取实数 $t\in\mathbb{R}$，在最后一个时间片单独取 $\phi_{L_\tau,\gamma}=t/\sqrt{\Delta\tau}$、其余场取零（对任意 $\beta>0$，实高斯场支撑集为整个实轴，该构型始终允许）。记零场完整 Nambu 传播矩阵为 $\mathcal M_0(\beta)$，该构型的完整 Nambu 矩阵为 $\mathcal M_\beta(t)=\mathcal M_0(\beta)\mathrm{e}^{t A_\gamma}$，收敛性要求对所有 $\beta>0$ 都有 $\mathcal M_\beta(t)^\dagger\eta\mathcal M_\beta(t)\prec\eta$。令高温极限 $\beta\to 0^+$，自由热抑制 $\mathcal M_0(\beta)\to I_{2N}$ 退化为恒等矩阵，连续性给出
+给定厄米矩阵 $\eta$，满足矩阵不等式 $M^\dagger\eta M\preceq\eta$ 的传播矩阵在乘法下封闭：
 
-$$
-(\mathrm{e}^{t A_\gamma})^\dagger\eta(\mathrm{e}^{t A_\gamma})\preceq\eta
-\qquad (\forall t\in\mathbb{R}).
-$$
+$$(M_1 M_2)^\dagger\eta(M_1 M_2)-\eta = M_2^\dagger(M_1^\dagger\eta M_1-\eta)M_2 + (M_2^\dagger\eta M_2-\eta) \preceq 0,$$
 
-因为 $t$ 可取正负两号，在 $t=0$ 处分别沿正负方向求导即得等式
+且只要至少一个因子严格收缩（$\prec$），乘积就严格收缩；但逆矩阵不再收缩，因此构成**收缩半群**。对单时间片 $M(t)=\mathrm{e}^{tA}$（$t\ge 0$），在 $t=0$ 处求导可知 $\mathrm{e}^{tA^\dagger}\eta\mathrm{e}^{tA}\preceq\eta$（$\forall t\ge 0$）等价于 $A^\dagger\eta + \eta A \preceq 0$。
 
-$$
-\eta A_\gamma + A_\gamma^\dagger\eta = 0.
-$$
+设时间片算符为 $\hat h(\phi) = -\Delta\tau\hat H_0 + \sum_a\phi_a\hat V_a$（$\phi_a\in\mathbb{R}$ 独立取遍实轴），对应的 Nambu 生成矩阵为 $A(\phi) = A_0 + \sum_a\phi_a A_a$。要求每个时间片对所有实场 $\phi_a\in\mathbb{R}$ 都属于**物理度规 $\eta=\operatorname{diag}(I_N,-I_N)$ 的收缩半群**，且零场严格收缩：
 
-将一般 Nambu 生成元 $A_\gamma=\begin{pmatrix}K&\Delta\\-\overline{\Delta'}&-K^\mathsf{T}\end{pmatrix}$（对应多体二次型 $\hat a^\dagger K\hat a+\frac12\hat a^\dagger\Delta(\hat a^\dagger)^\mathsf{T}+\frac12\hat a^\mathsf{T}\overline{\Delta'}\hat a$，见[补充材料](../../../SM.tex)式 (S15)–(S16)）代入上式：
+$$(A_0^\dagger\eta+\eta A_0) + \sum_a\phi_a(A_a^\dagger\eta+\eta A_a) \preceq 0 \qquad (\forall\phi_a\in\mathbb{R}), \qquad A_0^\dagger\eta+\eta A_0\prec 0.$$
 
-$$
-\eta A_\gamma + A_\gamma^\dagger\eta
-=\begin{pmatrix}K+K^\dagger & \Delta+\Delta'\\ \overline{\Delta'}+\Delta^\dagger & K^\mathsf{T}+K^*\end{pmatrix}=0
-\quad\Longleftrightarrow\quad
-K^\dagger=-K,\quad \Delta'=-\Delta.
-$$
+左边是关于实数 $\phi_a$ 的一次线性函数。如果某个 $A_a^\dagger\eta+\eta A_a\ne 0$，它必有非零实本征值 $\lambda$，只要把 $\phi_a$ 取成与 $\lambda$ 同号且足够大的实数就会使左端变正。因此上式成立**当且仅当**：
+1. **辅助场方向严格保度规**：$A_a^\dagger\eta + \eta A_a = 0$（$\forall a$）；
+2. **自由项方向严格收缩**：$A_0^\dagger\eta + \eta A_0 \prec 0$。
 
-这恰好等价于多体算符 $\hat W_\gamma$ 的二次型部分严格反厄米！高温下没有热衰减兜底，任何非幺正的辅助场演化在正反两个场方向中至少有一侧会放大玻色态。
+现在把一般二次型 $\hat h = \hat a^\dagger K\hat a + \frac12\hat a^\dagger\Delta(\hat a^\dagger)^\mathsf{T} + \frac12\hat a^\mathsf{T}\overline{\Delta'}\hat a$ 对应的 Nambu 矩阵 $A=\begin{pmatrix}K&\Delta\\-\overline{\Delta'}&-K^\mathsf{T}\end{pmatrix}$ 代入这两条条件：
 
----
+- **辅助场项**：
+  $$A_a^\dagger\eta + \eta A_a
+  = \begin{pmatrix}K^\dagger&\Delta'\\\Delta^\dagger&K^*\end{pmatrix}
+  + \begin{pmatrix}K&\Delta\\\overline{\Delta'}&K^\mathsf{T}\end{pmatrix}
+  = \begin{pmatrix}K+K^\dagger & \Delta+\Delta'\\ \overline{\Delta'}+\Delta^\dagger & K^\mathsf{T}+K^*\end{pmatrix} = 0
+  \iff K^\dagger=-K,\ \Delta'=-\Delta.$$
+  这**精确等价于多体二次型 $\hat V_a$ 严格反厄米**（粒子数守恒与含配对均适用）。
+- **厄米自由项** $\hat h_0 = -\Delta\tau\hat H_0$（其中 $\hat H_0=\hat a^\dagger K_0\hat a + \frac12\hat a^\dagger\Delta_0(\hat a^\dagger)^\mathsf{T} + \frac12\hat a^\mathsf{T}\Delta_0^\dagger\hat a$，$K_0^\dagger=K_0,\ \Delta_0^\mathsf{T}=\Delta_0$），其生成矩阵为 $A_0=\Delta\tau\begin{pmatrix}-K_0&-\Delta_0\\\overline{\Delta_0}&K_0^\mathsf{T}\end{pmatrix}$：
+  $$A_0^\dagger\eta + \eta A_0
+  = -2\Delta\tau\begin{pmatrix}K_0&\Delta_0\\\Delta_0^\dagger&K_0^\mathsf{T}\end{pmatrix} \prec 0
+  \iff \begin{pmatrix}K_0&\Delta_0\\\Delta_0^\dagger&K_0^\mathsf{T}\end{pmatrix} \succ 0.$$
+  右边正是 $\hat H_0$ 的 BdG 矩阵正定，**精确等价于自由/Bogoliubov 激发能全为正，即 $\operatorname{Tr}\mathrm{e}^{-\beta\hat H_0}<\infty$**。
 
-### 1.3 固定温度下超出反厄米的具体例子（双轨道四元数通道模型）
+**推论（一般多通道分解在全温度区间上的充要性）：** 即使允许第 2 节那样“单通道非厄米、多通道求和才厄米”的一般分解，只要要求同一套分解在**所有正逆温 $\beta>0$**（包括高温 $\beta\to 0^+$）下都全构型收敛，那么在最后一个时间片单独打开一个通道并保持 $\sqrt{\Delta\tau}\,\phi_\gamma=t\in\mathbb{R}$ 固定，令 $\beta\to 0^+$，零场传播 $\mathcal M_0(\beta)\to I_{2N}$，于是 $\mathcal M_\beta(t)^\dagger\eta\mathcal M_\beta(t)\prec\eta$ 取极限给出 $(\mathrm{e}^{tA_\gamma})^\dagger\eta(\mathrm{e}^{tA_\gamma})\preceq\eta$ 对所有正负 $t\in\mathbb{R}$ 成立。在 $t=0$ 处沿正负方向求导即得 $A_\gamma^\dagger\eta+\eta A_\gamma=0$，也就是说，**要求全温度收敛时，辅助场二次型反厄米依然是充要条件**。
 
-如果**固定逆温 $\beta>0$**，同时允许多通道非厄米平方相互抵消，则辅助场算符确实可以超出反厄米条件。这一精确可解例子来自[参考 01](01_gpt_hs_channels_zh.md) 第 2 节（及[参考 02](02_gpt_semigroup_metrics_zh.md) 第 4 节）。
+至于使用**其他度规** $\tilde\eta\ne\operatorname{diag}(I_N,-I_N)$ 定义的收缩半群，它虽能排除模长为 $1$ 的本征值（保证行列式不穿过零点），但不自动保证多体玻色迹收敛——因为控制真实迹收敛的度规只有 $\eta=\operatorname{diag}(I_N,-I_N)$ 这一个。
 
-考虑两个轨道 $a,b$，每个轨道含自旋 $\uparrow,\downarrow$ 两个玻色分量（共 $N=4$ 个玻色模式），物理哈密顿量为轨道间排斥的厄米模型：
+### 3.3 参考 02 的“保持正定厄米矩阵 $\eta_{\mathrm{sp}}$”：完整推导与三个局限
 
-$$
-\hat H = (\epsilon+4g)(\hat n_a+\hat n_b) + 4g\,\hat n_a\hat n_b,
-\qquad \epsilon>0,\quad g>0.
-$$
+[参考 02](02_gpt_semigroup_metrics_zh.md) 第 2 节讨论了另一个更窄的问题：**粒子数守恒**模型，单粒子自由矩阵 $h=h_{\mathrm{kin}}-\mu I_N$（$h_{\mathrm{kin}}$ 固定，**允许把化学势 $\mu$ 任意往下调**），辅助场单粒子矩阵为 $V_1,\dots,V_m$。固定 $\beta>0$，问何时**存在一个足够负的有限化学势 $\mu$**，使对**所有时间片数 $L\ge 1$** 和所有场取值都有 $\|\mathcal B(\phi)\|<1$？
 
-取实参数 $r>1$ 和四个四元数基矩阵 $q\in\{I_2,\mathrm{i}\sigma_x,\mathrm{i}\sigma_y,\mathrm{i}\sigma_z\}$，构造四个粒子数守恒的一体算符：
+其充要条件是：存在共同的正定厄米矩阵 $\eta_{\mathrm{sp}}\succ 0$，满足
 
-$$
-\hat L_q = \hat a^\dagger q\hat b,\qquad
-\hat X_q(r) = r\hat L_q - r^{-1}\hat L_q^\dagger.
-$$
+$$V_a^\dagger\eta_{\mathrm{sp}} + \eta_{\mathrm{sp}}V_a = 0 \qquad (\forall a).$$
 
-这个构造依赖两条精巧的代数性质：
-1. **单通道非厄米，四通道平方和恢复厄米相互作用**：当 $r>1$ 时，$\hat X_q(r)^\dagger = r\hat L_q^\dagger - r^{-1}\hat L_q \ne -\hat X_q(r)$，并非反厄米。展开单个平方得 $\hat X_q(r)^2 = r^2\hat L_q^2 + r^{-2}(\hat L_q^\dagger)^2 - \hat L_q\hat L_q^\dagger - \hat L_q^\dagger\hat L_q$，其中前两项非厄米。但对四个 $q$ 求和时，Pauli 矩阵完备关系给出 $\sum_q q_{\alpha\beta}q_{\gamma\delta}=2(\delta_{\alpha\beta}\delta_{\gamma\delta}-\delta_{\alpha\delta}\delta_{\beta\gamma})$，与玻色算符 $\hat a_\alpha^\dagger\hat a_\gamma^\dagger\hat b_\beta\hat b_\delta$ 收缩后因 $[\hat b_\beta,\hat b_\delta]=0$ 恒为零，故 $\sum_q\hat L_q^2=\sum_q(\hat L_q^\dagger)^2=0$。同时交叉项里的 $r$ 与 $r^{-1}$ 相乘消去，$\sum_q(\hat L_q\hat L_q^\dagger+\hat L_q^\dagger\hat L_q)=4\hat n_a\hat n_b+4(\hat n_a+\hat n_b)$，准确重现 $\hat H=\epsilon(\hat n_a+\hat n_b)-g\sum_q\hat X_q(r)^2$。四个通道还共同保持 Kramers 时间反演 $\Theta=\mathrm{i}\sigma_y\mathcal K$（$\Theta^2=-I$）。
-2. **共享相似变换阻止多时间片累积放大**：在 $(a_\uparrow,a_\downarrow,b_\uparrow,b_\downarrow)^\mathsf{T}$ 单粒子基底下，四个通道的一体矩阵具有共同的相似分解
-   $$
-   B_q(r)=\begin{pmatrix}0 & r q\\ -r^{-1}q^\dagger & 0\end{pmatrix}
-   = S\begin{pmatrix}0 & q\\ -q^\dagger & 0\end{pmatrix}S^{-1},
-   \qquad S=\operatorname{diag}(r I_2, I_2).
-   $$
-   中间矩阵严格反厄米，指数化后为幺正矩阵。因此任意 $L_\tau$ 个时间片相乘时，中间所有的 $S^{-1}$ 与 $S$ 逐一抵消，完整单粒子传播必形如
-   $$
-   \mathcal B(\phi) = \mathrm{e}^{-\beta\epsilon}\,S\,V(\phi)\,S^{-1},
-   \qquad V(\phi)\in U(4).
-   $$
-   物理上，粒子从 $b$ 跳到 $a$ 振幅放大 $r$ 倍，但要想再跳回 $b$ 振幅必须乘 $r^{-1}$ 缩回原大小，任意多次跳跃最多只产生**一次** $r$ 倍放大。单粒子最大奇异值的上界为 $r\mathrm{e}^{-\beta\epsilon}$（当单通道旋转角取 $\pi/2$ 将 $b$ 完全翻到 $a$ 时取到该值）。
+**先说明 $S=\eta_{\mathrm{sp}}^{1/2}$ 一定存在且可逆**：正定厄米矩阵 $\eta_{\mathrm{sp}}$ 可用幺正矩阵对角化为 $U\operatorname{diag}(\lambda_1,\dots,\lambda_N)U^\dagger$（所有 $\lambda_j>0$），直接取正平方根定义 $S=U\operatorname{diag}(\sqrt{\lambda_1},\dots,\sqrt{\lambda_N})U^\dagger$，则 $S^\dagger=S$、可逆且 $S^\dagger S=S^2=\eta_{\mathrm{sp}}$。代入 $V_a^\dagger S^\dagger S + S^\dagger S V_a = 0$，两边左乘 $S^{-1}$、右乘 $S^{-1}$，即得
 
-由此得到精确充要阈值：**该分解全构型迹收敛当且仅当 $\beta\epsilon>\ln r$**。例如固定 $\beta\epsilon=\ln 3$ 并取 $r=2$，则所有辅助场项均非反厄米，但全构型迹一致绝对收敛且采样权重严格为正。一旦升温至 $\beta\le(\ln 2)/\epsilon$，热衰减压不住单次轨道翻转放大，交换构型的迹即发散，与 1.2 节的全温度结论完全吻合。
+$$(S V_a S^{-1})^\dagger + (S V_a S^{-1}) = 0 \qquad (\forall a).$$
+
+因此“保持共同正定厄米矩阵 $\eta_{\mathrm{sp}}$”完全等价于**存在同一个可逆矩阵 $S$，把所有单粒子辅助场矩阵同时相似变换为反厄米矩阵**（双轨道模型中 $\eta_{\mathrm{sp}}=\operatorname{diag}(r^{-2}I_2, I_2)$）。
+
+- **充分性（顺便导出放大代价）**：令 $\tilde V_a = S V_a S^{-1}$（反厄米，指数为幺正矩阵）、$\tilde h = S h S^{-1} = S h_{\mathrm{kin}}S^{-1}-\mu I_N$。将 $L$ 个时间片的 $\mathrm{e}^{-\Delta\tau h}=S^{-1}\mathrm{e}^{-\Delta\tau\tilde h}S$ 和 $\mathrm{e}^{tV_a}=S^{-1}\mathrm{e}^{t\tilde V_a}S$ 相乘，中间的 $S$ 与 $S^{-1}$ 全部相消：
+  $$\mathcal B(\phi) = S^{-1}\Bigl(\mathrm{e}^{-\Delta\tau\tilde h}\mathrm{e}^{t_{1,1}\tilde V_1}\cdots\mathrm{e}^{-\Delta\tau\tilde h}\mathrm{e}^{t_{L,m}\tilde V_m}\Bigr)S.$$
+  设 $\frac12[S h_{\mathrm{kin}}S^{-1}+(S h_{\mathrm{kin}}S^{-1})^\dagger]$ 的最小本征值为 $e_{\min}$，令 $\epsilon=e_{\min}-\mu$。对 $v(\tau)=\mathrm{e}^{-\tau\tilde h}v(0)$ 求导得 $\frac{\mathrm{d}}{\mathrm{d}\tau}\|v(\tau)\|^2 = -v(\tau)^\dagger(\tilde h+\tilde h^\dagger)v(\tau)\le -2\epsilon\|v(\tau)\|^2$，故 $\|\mathrm{e}^{-\Delta\tau\tilde h}\|\le\mathrm{e}^{-\Delta\tau\epsilon}$。每个 $\mathrm{e}^{t\tilde V_a}$ 幺正（范数为 $1$），所以括号内整串矩阵的范数不超过 $\mathrm{e}^{-\beta\epsilon}$。乘回两端的 $S^{-1}$ 和 $S$，注意到 $\|S\|=\sqrt{\lambda_{\max}(\eta_{\mathrm{sp}})}$、$\|S^{-1}\|=1/\sqrt{\lambda_{\min}(\eta_{\mathrm{sp}})}$，得到
+  $$\|\mathcal B(\phi)\| \le \sqrt{\frac{\lambda_{\max}(\eta_{\mathrm{sp}})}{\lambda_{\min}(\eta_{\mathrm{sp}})}}\,\mathrm{e}^{-\beta(e_{\min}-\mu)}.$$
+  把 $\mu$ 调得足够负使 $\beta(e_{\min}-\mu) > \frac12\ln\frac{\lambda_{\max}(\eta_{\mathrm{sp}})}{\lambda_{\min}(\eta_{\mathrm{sp}})}$，即对所有 $L$ 和所有构型成立 $\|\mathcal B(\phi)\|<1$。
+- **必要性**：任取有限个辅助场因子的乘积 $g=\mathrm{e}^{t_1 V_{a_1}}\cdots\mathrm{e}^{t_k V_{a_k}}$。当 $L>k$ 时，把这 $k$ 个因子依次放在最后 $k$ 个时间片、其余场全取零，则 $\mathcal B_L = \mathrm{e}^{-(L-k)\Delta\tau h}(\mathrm{e}^{-\Delta\tau h}\mathrm{e}^{t_1 V_{a_1}})\cdots(\mathrm{e}^{-\Delta\tau h}\mathrm{e}^{t_k V_{a_k}})$ 满足 $\|\mathcal B_L\|<1$。固定 $k,t_j$ 令 $L\to\infty$（$\Delta\tau\to 0$），得 $\|\mathrm{e}^{-\beta h}g\|\le 1$，左乘 $\mathrm{e}^{\beta h}$ 即得 $\|g\|\le\|\mathrm{e}^{\beta h}\|$（常数上界与 $k,t_j$ 无关；令 $t_j\mapsto -t_j$ 知 $\|g^{-1}\|\le\|\mathrm{e}^{\beta h}\|$）。所有这类 $g$ 生成的矩阵群有界闭（紧群）。对群中所有元素的 $g^\dagger g$ 取平均记为 $\eta_{\mathrm{sp}}$：因 $\|g^{-1}\|\le C$ 有 $v^\dagger g^\dagger g v\ge C^{-2}\|v\|^2$，故 $\eta_{\mathrm{sp}}$ 严格正定厄米；右乘群中任意元素 $u=\mathrm{e}^{tV_a}$ 不改变群平均，故 $\mathrm{e}^{tV_a^\dagger}\eta_{\mathrm{sp}}\mathrm{e}^{tV_a}=\eta_{\mathrm{sp}}$，在 $t=0$ 求导即得 $V_a^\dagger\eta_{\mathrm{sp}}+\eta_{\mathrm{sp}}V_a=0$。
+
+**虽然这个推导在数学上严密，但“保持正定厄米矩阵 $\eta_{\mathrm{sp}}$”作为一般 BAFQMC 判据有三个硬伤：**
+1. **固定温度 $\beta$ 和化学势 $\mu$ 时，它不是充分条件**：非单位的 $\eta_{\mathrm{sp}}$ 会引入放大代价 $\sqrt{\lambda_{\max}(\eta_{\mathrm{sp}})/\lambda_{\min}(\eta_{\mathrm{sp}})}$。如双轨道模型中 $\eta_{\mathrm{sp}}=\operatorname{diag}(r^{-2}I_2,I_2)$，放大代价为 $r$；当 $\beta\epsilon=\ln 3,\ r=4$ 时，通道仍严格保持该正定矩阵，但 $r\mathrm{e}^{-\beta\epsilon}=4/3>1$，交换构型已发散。只有 $\eta_{\mathrm{sp}}=I$（反厄米）时放大代价为 $1$，任何温度下只要自由项稳定就收敛。
+2. **含配对项时直接失效**：取最简单的单模**反厄米**配对辅助场 $\hat V=\mathrm{i}(\hat a^2+(\hat a^\dagger)^2)$，它在 Fock 空间是幺正的、完全收敛。由 $[\hat V,\hat a]=-2\mathrm{i}\hat a^\dagger$、$[\hat V,\hat a^\dagger]=2\mathrm{i}\hat a$ 得 Nambu 生成矩阵 $A=\begin{pmatrix}0&2\mathrm{i}\\-2\mathrm{i}&0\end{pmatrix}$，其指数为
+   $$\mathrm{e}^{tA} = \begin{pmatrix}\cosh 2t & \mathrm{i}\sinh 2t\\ -\mathrm{i}\sinh 2t & \cosh 2t\end{pmatrix}.$$
+   取向量 $v=\binom{1}{-\mathrm{i}}$ 有 $Av=2v$，故 $\mathrm{e}^{tA}v=\mathrm{e}^{2t}v$ 随 $t\to+\infty$ 指数增长。如果存在正定厄米矩阵 $\eta\succ 0$ 使 $(\mathrm{e}^{tA})^\dagger\eta(\mathrm{e}^{tA})=\eta$，则 $\lambda_{\min}(\eta)\|\mathrm{e}^{tA}v\|^2\le v^\dagger\eta v$ 要求 $\|\mathrm{e}^{tA}v\|$ 一致有界，直接矛盾！它实际保持的是**不定**的物理度规 $\eta=\operatorname{diag}(1,-1)$（$A^\dagger\eta+\eta A=0$）。
+3. **常规单通道厄米 HS 分解下根本不会出现 $\eta_{\mathrm{sp}}\ne I$**：由第 1.2 节，单通道厄米性已把辅助场限制在严格厄米（发散）或严格反厄米（$\eta_{\mathrm{sp}}=I$）两类。而且一般正定矩阵 $\eta_{\mathrm{sp}}$ 也不满足收缩半群周期表中的 $\eta^2=I$。
 
 ---
 
-## 2. 本目录三份参考材料的逐篇讲解与评析
+## 4. 目录中 01–03 三份参考材料的逐篇评析
 
-### 2.1 参考 01：[HS 通道与热衰减](01_gpt_hs_channels_zh.md)（GPT 会话一）
+### 4.1 参考 01：[HS 通道与热衰减](01_gpt_hs_channels_zh.md)（GPT 会话一）
 
-**内容主线。** 全文分三节：第 1 节讨论标准厄米平方分解 $\hat H=\hat H_0+\sum_\gamma\lambda_\gamma\hat O_\gamma^2$ 的充要条件；第 2 节构造上文 1.3 节的双轨道四元数模型；第 3 节讨论粒子数守恒一般通道在“固定时间片数 $L$、允许调节化学势 $\mu$”下的收敛条件。
+- **第 1 节**：证明了标准厄米平方分解 $\hat H=\hat H_0+\sum_\gamma\lambda_\gamma\hat O_\gamma^2$ 全构型收敛的充要条件是自由项稳定且非标量通道 $\lambda_\gamma\ge 0$。**结论正确**，但必要性证明过于绕弯（借用了量子光学热态相干态积分表示和无界算符定义域论证），不如本文第 1.3 节用 $|\Phi\rangle=\mathrm{e}^{\beta\hat H_0/2}|z\rangle$ 直接。
+- **第 2 节**：构造了本文第 2 节展开的双轨道 4 模式模型，得出精确阈值 $\beta\epsilon>\ln r$，并指出非正规矩阵中“本征值模长 $<1$ 不足以保证多体迹收敛”。**完全正确且很有价值**，但原稿没有点明单通道相互作用 $-\hat X_q^2$ 本身非厄米这一前提。
+- **第 3 节**：讨论“固定有限时间片数 $L$、允许任意压低化学势 $\mu$”时的粒子数守恒收敛条件，得出“每个单通道矩阵可对角化且本征值纯虚”。数学上对**固定 $L$** 成立，但**在连续虚时极限 $L\to\infty$ 下失效**：若两个通道不共享同一个 $S$（例如两模取 $B_1=\left(\begin{smallmatrix}0&r\\-r^{-1}&0\end{smallmatrix}\right)$ 与 $B_2=B_1^\mathsf{T}$），交替作用 $L$ 片会累积放大 $r^L$ 倍，加密时间片 $\Delta\tau=\beta/L\to 0$ 时维持收敛所需的化学势按 $\mu\lesssim -(\ln r)/\Delta\tau\to-\infty$ 发散。
 
-**核查与评析：**
-1. **第 1 节数学结论正确，但证明路线过于迂回。** 为证明吸引平方项 $\lambda_\gamma<0$ 破坏迹收敛，作者引入了量子光学中的热态 Glauber–Sudarshan 相干态积分表示（引用 Tatsi 等人的附录公式），又在结尾动用无界自伴算符的定义域论证来衔接迹范数。事实上，直接用本文 1.1 节的相干态单态试探界（或粒子数守恒下的正定相似变换与 Rayleigh 商）只需数行初等代数即可完成证明。
-2. **第 2 节完全正确，且揭示了“本征值收敛不等于多体迹收敛”。** 在双轨道模型中，$\mathcal B(\phi)=\mathrm{e}^{-\beta\epsilon}SV(\phi)S^{-1}$ 与 $\mathrm{e}^{-\beta\epsilon}V(\phi)$ 相似，因此单粒子本征值模长恒为 $\mathrm{e}^{-\beta\epsilon}<1$，行列式 $\det[I_4-\mathcal B(\phi)]$ 完全不随 $r$ 改变。当取 $\beta\epsilon=\ln 3,\ r=4$ 时，交换构型的单粒子最大奇异值为 $4/3>1$，将 $m$ 个玻色子放入输入模式即放大 $(4/3)^m\to\infty$，多体算符已非有界（更非迹类），但形式代入行列式公式仍会算出有限正数 $100/81$。原稿没有突显使这一构造得以成立的前提是**单通道相互作用 $-\hat X_q^2$ 本身非厄米**。
-3. **第 3 节的“固定片数 $L$ 调化学势”判据在连续虚时间极限下失效。** 第 3 节指出：对固定的有限片数 $L$，存在足够低的 $\mu$ 使全构型收敛 $\iff$ 每个通道单粒子生成矩阵 $A_\gamma$ 可对角化且谱在虚轴上（保证单因子 $\sup_{t\in\mathbb{R}}\|\mathrm{e}^{t A_\gamma}\|=M_\gamma<\infty$）。数学上，固定 $L$ 时总放大至多为 $\prod M_\gamma^L$，自然能靠极负的 $\mu$ 压住；但若不同通道不共享同一个相似变换矩阵 $S$（例如两模系统取 $B_1=\left(\begin{smallmatrix}0&r\\-r^{-1}&0\end{smallmatrix}\right)$ 与 $B_2=B_1^\mathsf{T}$），交替作用 $L$ 片会产生 $r^L$ 倍累积放大。加密时间片取 Trotter 极限 $\Delta\tau=\beta/L\to 0$ 时，维持收敛所需的化学势按 $\mu\lesssim -(\ln r)/\Delta\tau\to-\infty$ 发散（上述 $B_1,B_2$ 对应的连续哈密顿量本身也没有下界）。因此物理上合理的量词必须要求同一有限 $\mu$ 对任意细切片都成立，这正是参考 02 第 2 节解决的问题。
+### 4.2 参考 02：[收缩半群与度规](02_gpt_semigroup_metrics_zh.md)（GPT 会话二）
 
----
+- **第 1 节**：改用相干态试探态 $|\Phi\rangle=\mathrm{e}^{\beta\hat H_0/2}|z\rangle$ 证明标准平方分解的充要性，**正确且简洁**。
+- **第 2 节**：修补了参考 01 第 3 节的 Trotter 缺陷，要求同一有限化学势 $\mu$ 对所有时间片数 $L\ge 1$ 有效，证明了充要条件是存在共同正定厄米矩阵 $\eta_{\mathrm{sp}}\succ 0$ 使 $V_a^\dagger\eta_{\mathrm{sp}}+\eta_{\mathrm{sp}}V_a=0$（即所有通道同时相似于反厄米矩阵），并指出要求对所有温度 $\beta>0$ 有效时退回严格反厄米。**数学严密、结论正确**，但在写作上没有直观展开其物理含义与上述三个局限。
+- **第 3、4 节及附记**：说明含配对时单构型迹收敛由物理度规 $\eta=\operatorname{diag}(I_N,-I_N)$ 控制，而一般度规收缩半群在固定温度下不自动保证迹收敛。**结论正确**，但附记用高斯核积分推导单构型判据较繁琐，不如本文第 3.1 节对 $\hat U^\dagger\hat U$ 做 Bogoliubov 对角化直观。
 
-### 2.2 参考 02：[收缩半群与度规](02_gpt_semigroup_metrics_zh.md)（GPT 会话二）
+### 4.3 参考 03：魏忠超的构想（[原始 PDF](03_wei_semigroup_conjecture_original.pdf) 与 [中文分析稿](03_wei_semigroup_conjecture_zh.md)）
 
-**内容主线。** 第 1 节用简洁的相干态试探界重证标准平方分解的充要条件；第 2 节对粒子数守恒模型给出“同一有限化学势对所有切片数 $L\ge 1$ 有效”的充要条件；第 3、4 节及附记讨论含配对演化的收缩半群条件与物理度规的关系。
+魏忠超手稿试图从“物理配分函数 $Z<\infty$ 且无符号”出发，分三步直接反推出无符号模型必须落在物理度规收缩半群内：
 
-**核查与评析：**
-1. **第 2 节的“共同正定度规”翻译成直观语言就是“同时相似于反厄米矩阵”。** 命题指出：固定 $\beta>0$，存在对任意切片数 $L\ge 1$ 都有效的有限负化学势，当且仅当存在共同正定厄米矩阵 $\eta_{\mathrm{sp}}\succ 0$ 满足
-   $$
-   V_a^\dagger\eta_{\mathrm{sp}}+\eta_{\mathrm{sp}}V_a=0\qquad (\forall a).
-   $$
-   原稿将其表述为半正定规划可行性问题，略显抽象。令可逆矩阵 $S=\eta_{\mathrm{sp}}^{1/2}$，上式直接化为 $(S V_a S^{-1})^\dagger + (S V_a S^{-1})=0$，物理含义一目了然：**在单粒子空间做一次固定的非幺正基底重标度 $\hat{\tilde a}=S\hat a$ 后，所有辅助场通道同时变为严格反厄米算符**。必要性证明利用任意大 $L$ 将有限串辅助场脉冲压缩到 $\beta$ 末端（使中间自由演化趋于恒等），推出辅助场生成的矩阵群一致有界，再对紧群取 Haar 不变平均 $\eta_{\mathrm{sp}}=\int\mathrm{d}g\,g^\dagger g\succ 0$，数学上完全严密。这也表明，在粒子数守恒且允许连续细分时间片的前提下，任何能靠化学势稳定的非反厄米分解本质上都只是反厄米通道的相似变换。
-2. **第 3、4 节澄清了“一般半群度规”与“物理迹度规”的差别。** 在 Nambu 空间中，若给定任意厄米矩阵 $\eta$，线性辅助场生成元 $A(\phi)=A_0+\sum_a\phi_a A_a$ 在所有正时间和所有实场上保持收缩 $\mathrm{e}^{tA(\phi)^\dagger}\eta\mathrm{e}^{tA(\phi)}\preceq\eta$，充要条件是 $A_0^\dagger\eta+\eta A_0\preceq 0$ 且 $A_a^\dagger\eta+\eta A_a=0$。但**控制真实多体玻色迹是否有限的是唯一确定的物理伴随度规 $\eta_{\mathrm{ph}}=\operatorname{diag}(I_N,-I_N)$**（由 1.2 节推导已知，在该度规下 $A_a^\dagger\eta_{\mathrm{ph}}+\eta_{\mathrm{ph}}A_a=0$ 就是多体二次型反厄米）。若换用其他加权度规 $\eta$（如双轨道模型中的 $\eta=\operatorname{diag}(r^{-1}I_2,rI_2,-rI_2,-r^{-1}I_2)$），虽然每个时间片对任意 $\omega>0$ 都满足该 $\eta$ 的收缩不等式，但在 $\beta\omega\le\ln r$ 时真实玻色迹依然发散。因此脱离 $\eta_{\mathrm{ph}}$ 的一般度规半群不能在固定温度下自动保证物理迹收敛。
-
----
-
-### 2.3 参考 03：魏忠超的半群构想（[原始 PDF](03_wei_semigroup_conjecture_original.pdf) 与 [中文分析稿](03_wei_semigroup_conjecture_zh.md)）
-
-#### 魏忠超手稿的整体三步构想
-
-魏忠超手稿提出了一条非常漂亮的逆向思路，试图直接从**物理配分函数有限性**推导出无符号模型的半群结构：
-1. **手稿定理 1**：取物理度规 $\eta=\begin{pmatrix}I_N&0\\0&-I_N\end{pmatrix}$，单个构型 $W(\phi)$ 有限当且仅当完整 Nambu 传播矩阵 $\mathcal M(\phi)$ 位于 $\eta$-收缩半群的内部（即 $\mathcal M(\phi)^\dagger\eta\mathcal M(\phi)\prec\eta$）。
-2. **手稿定理 2**：假设无符号问题（对每个 $\phi$，$W(\phi)>0$ 或 $+\infty$），且物理哈密顿量在巨正则系综下有下界、配分函数 $Z=\int\mathcal D\phi\,P_{\mathrm{HS}}(\phi)W(\phi)<\infty$。手稿认为若某个 $W(\phi_0)=+\infty$，其邻域对积分的贡献必为 $+\infty$，从而反推对**每一个** $\phi$ 都有 $W(\phi)<\infty$，故 $\mathcal M(\phi)$ 处处位于 $\eta$-收缩半群内部。
-3. **手稿第 2 节猜想**：在物理度规 $\eta$ 的收缩半群上分别加入 $\Theta^2=+I$ 或 $\Theta^2=-I$ 的时间反演对称性，猜测恰好对应[收缩半群分类笔记](../../../note/ContractionSemigroupsQMC.tex)中的两类玻色半群——在[分类数据表](../../../note/contraction_semigroups_qmc/reference/time_reversal_subgroups.csv)中即为 **B05**（$\Theta_1^2=+I$）和 **B13**（$\Theta_1^2=-I$）。
-
-值得指出的是，分类表中 B05 和 B13 正是用产生湮灭交换矩阵 $J_2=C=\begin{pmatrix}0&I_N\\I_N&0\end{pmatrix}$ 构造出物理度规 $\eta=Cg_{\mathrm{B}}=\operatorname{diag}(I_N,-I_N)$ 的那两类半群。如果要求线性 HS 分解的**每个时间片**都落在 B05 或 B13 中，其场方向条件 $\eta A_a+A_a^\dagger\eta=0$ **精确等价于辅助场二次型反厄米**！因此，魏忠超手稿的最终目标，实质上就是想从物理稳定性 $Z<\infty$ 出发证明“辅助场反厄米（物理度规收缩半群）”的必要性。
-
-#### 三个环节的核查、证明修补与反例
-
-1. **手稿定理 1：结论正确，原稿证明有漏洞，可用 $\hat U^\dagger\hat U$ 的 Bogoliubov 对角化初等修补。**
-   - **原稿证明的问题**：原稿试图用 Bogoliubov 变换把 $\mathcal M(\phi)$ 对角化，通过前 $N$ 个本征值模长小于 $1$、后 $N$ 个大于 $1$ 来判定迹有限。但一般非厄米演化 $\mathcal M(\phi)$ 无法用保持 $\eta$ 的物理（幺正）Bogoliubov 变换对角化；若使用非幺正相似变换，就会像双轨道模型（$\beta\epsilon=\ln 3,\ r=4$）那样本征值仍在单位圆内而多体迹发散。
-   - **五步初等修补证明**（也比[参考 02](02_gpt_semigroup_metrics_zh.md) 附记的高斯核 Takagi 分解直观得多）：虽然 $\hat U$ 非厄米，但正算符 $\hat\rho=\hat U^\dagger\hat U$ 严格厄米！利用 $(\hat\chi_\mu)^\dagger=(C\hat\chi)_\mu$、$\mathcal M^{-1}=-\Omega\mathcal M^\mathsf{T}\Omega$ 以及 $\Omega C=\eta,\ C\Omega=-\eta$，对算符演化关系 $\hat\chi\hat U=\hat U\mathcal M\hat\chi$ 两端取厄米共轭，立即得到
-     $$
-     \hat\chi\hat U^\dagger = \hat U^\dagger(C\overline{\mathcal M}^{-1}C)\hat\chi = \hat U^\dagger(\eta\mathcal M^\dagger\eta)\hat\chi,
-     \qquad
-     \hat\chi(\hat U^\dagger\hat U) = (\hat U^\dagger\hat U)(\eta\mathcal M^\dagger\eta\mathcal M)\hat\chi.
-     $$
-     非零高斯算符 $\hat U$ 迹类收敛 $\iff |\hat U|=(\hat U^\dagger\hat U)^{1/2}$ 迹类 $\iff \hat U^\dagger\hat U$ 是可归一化的厄米玻色热密度算符 $c\,\mathrm{e}^{-\sum_{j=1}^N E_j(\hat\beta_j^\dagger\hat\beta_j+1/2)}$（准粒子激发能 $E_j>0$）。对这个**厄米**二次型做标准物理 Bogoliubov 变换 $\hat\chi=T\hat\chi_{\mathrm{qp}}$（满足 $T^\dagger\eta T=\eta$），将 $\eta\mathcal M^\dagger\eta\mathcal M$ 对角化为 $\operatorname{diag}(\mathrm{e}^{-E_j},\mathrm{e}^{+E_j})$，左乘 $T^\dagger\eta=\eta T^{-1}$ 即得
-     $$
-     T^\dagger(\mathcal M^\dagger\eta\mathcal M-\eta)T
-     =\operatorname{diag}(\mathrm{e}^{-E_1}-1,\dots,\mathrm{e}^{-E_N}-1,\ 1-\mathrm{e}^{+E_1},\dots,1-\mathrm{e}^{+E_N})\prec 0.
-     $$
-     反之，若 $\mathcal M^\dagger\eta\mathcal M-\eta\prec 0$，则所有 $E_j>0$，从而 $\operatorname{Tr}|\hat U|=\sqrt{c}\prod_{j=1}^N\frac{\mathrm{e}^{-E_j/4}}{1-\mathrm{e}^{-E_j/2}}<\infty$。把对角化对象从非厄米的 $\hat U$ 换成厄米正算符 $\hat U^\dagger\hat U$，手稿定理 1 就完全严密了。
-
-2. **手稿定理 2：结论不成立——物理 $Z<\infty$ 且无符号并不能排除边界构型或局部迹类发散。**
-   - [中文分析稿 03](03_wei_semigroup_conjecture_zh.md) 指出了“几乎处处有限推不出逐点有限”，并构造了一个辅助场以二次方 $|\phi-a|^2$ 进入指数的五维玩具例子来说明孤立奇点可积。其实无需借助非线性的玩具模型，标准**线性 HS 分解**中就有两类直接反例：
-     - **反例 A（正权重极点在三维流形上可积）**：[可重整性笔记](../../../note/BAFQMC_Renormalizability_zh.tex)第 2 节的单格点双分量排斥 Bose–Hubbard 模型，在 $\mu=-3U/2$ 处写为自旋平方 $\hat H=2U(\hat S_x^2+\hat S_y^2+\hat S_z^2)$ 并作标准虚系数实高斯 HS 分解。物理配分函数 $Z<\infty$ 且平均粒子数有限；每个构型的单粒子矩阵属于 $SU(2)$，本征值 $\mathrm{e}^{\pm\mathrm{i}\theta}$ 全在单位圆上（均不在 $\eta$-收缩半群内部），正规化行列式权重 $W(\phi)=\frac{1}{4\sin^2(\theta/2)}>0$ 在 $\theta=0$ 子流形上发散到 $+\infty$。但由于 $SU(2)\cong S^3$ 在恒等元附近是三维流形，体积元 $\theta^2\mathrm{d}\theta$ 抵消了 $\theta^{-2}$ 奇点，极点邻域的积分完全有限且精确恢复物理 $Z$！
-     - **反例 B（奇异值触及或越过半群边界，但行列式权重有界且积分精确）**：在 1.3 节的双轨道线性 HS 模型中取临界值 $r=\mathrm{e}^{\beta\epsilon}$（甚至取 $r>\mathrm{e}^{\beta\epsilon}$）。原哈密顿量有下界、$Z<\infty$ 且 $\langle\hat N\rangle<\infty$；在交换构型处单粒子最大奇异值达到或超过 $1$，$\mathcal M(\phi)$ 离开了 $\eta$-收缩半群内部（迹范数 $\operatorname{Tr}|\hat U(\phi)|=+\infty$），但正规化行列式权重 $W_{\det}(\phi)=\det[I_4-\mathrm{e}^{-\beta\epsilon}V(\phi)]^{-1}$ 在全空间有界、严格为正，且高斯积分精确等于 $Z$。
-   - 此外，[中文分析稿 03](03_wei_semigroup_conjecture_zh.md) 第 3 节还澄清了魏忠超后续通信中关于“平均粒子数 $\langle\hat N\rangle<\infty$”的讨论：化学势 $\mu$ 位于 $Z(\mu)<\infty$ 收敛域内部可保证物理 $\langle\hat N\rangle<\infty$；同时需注意，即使采样权重 $W(\phi)>0$ 处处为正，粒子数分子 $\operatorname{Tr}[\hat N\hat U(\phi)]$ 在部分构型上仍可能取负值（例如两模相对密度通道在相位 $\pi$ 处为负），不能直接对粒子数分子套用正项不抵消的论证。
-
-3. **手稿第 2 节猜想：完整乘积 $\mathcal M(\phi)$ 属于 B05/B13 内部，并不强制单个时间片也属于 B05/B13。**
-   - 双轨道模型取 $1<r<\mathrm{e}^{\beta\epsilon}$ 时，所有构型的**完整乘积** $\mathcal M(\phi)$ 均满足 $\mathcal M(\phi)^\dagger\eta\mathcal M(\phi)\prec\eta$ 并保持 $\Theta^2=-I$，即完整演化矩阵处处落在 B13 内部；但单个辅助场时间片并不满足 $\eta A_q+A_q^\dagger\eta=0$，不属于 B13。只有补充“单通道相互作用各自厄米”（1.1 节）或“同一分解对任意正温度 $\beta>0$ 均收敛”（1.2 节），才能从完整乘积收敛严格推回单时间片属于 B05/B13（即辅助场项反厄米）。
+1. **手稿定理 1**（单构型权重 $W(\phi)$ 有限 $\iff \mathcal M(\phi)$ 属于物理度规 $\eta=\operatorname{diag}(I_N,-I_N)$ 收缩半群内部）：
+   - **评析**：**结论正确，原稿证明有漏洞**。原稿想用 Bogoliubov 变换把非厄米矩阵 $\mathcal M(\phi)$ 本身对角化并检查本征值模长，但一般非厄米演化不能用幺正 Bogoliubov 变换对角化，只看本征值会漏掉双轨道模型 $\beta\epsilon=\ln 3,\ r=4$ 那种“本征值 $<1$、奇异值 $>1$”的发散。把对角化对象改为厄米正算符 $\hat U^\dagger\hat U$（见本文第 3.1 节）即可彻底修补证明。
+2. **手稿定理 2**（若物理系统 $Z=\int P_{\mathrm{HS}}(\phi)W(\phi)\,\mathrm{d}\phi<\infty$ 且无符号，即 $W(\phi)>0$ 或 $+\infty$，则每个构型的 $W(\phi)$ 都有限，从而 $\mathcal M(\phi)$ 处处位于 $\eta$-收缩半群内部）：
+   - **评析**：**结论不成立**。中文分析稿 03 用一个辅助场以二次方进入指数的五维例子说明孤立奇点可积；实际上**标准线性 HS 分解**中就有两类直接反例：
+     - **三维流形上的可积极点**：[可重整性笔记](../../../note/BAFQMC_Renormalizability_zh.tex)第 2 节的单格点自旋通道 Bose–Hubbard 模型（$\hat H=2U\hat{\boldsymbol S}^2$），物理 $Z<\infty$ 且 $\langle\hat N\rangle<\infty$，单粒子传播属于 $SU(2)$（全部在半群边界上，不在内部），正权重 $W(\phi)=\frac{1}{4\sin^2(\theta/2)}$ 在 $\theta=0$ 处等于 $+\infty$；但在三维球面 $SU(2)\cong S^3$ 上体积元含 $\theta^2\mathrm{d}\theta$，$\int\frac{\theta^2\mathrm{d}\theta}{\theta^2}$ 收敛且精确给出 $Z$。
+     - **奇异值越界但行列式权重有界**：本文第 2 节双轨道模型取 $r\ge\mathrm{e}^{\beta\epsilon}$ 时，物理 $Z<\infty$ 且 $\langle\hat N\rangle<\infty$，交换构型已经离开 $\eta$-收缩半群内部（多体迹范数发散），但正规化行列式权重 $W_{\det}(\phi)=\det[I_4-\mathrm{e}^{-\beta\epsilon}V(\phi)]^{-1}$ 在全空间有界、严格为正且精确积分到 $Z$。
+   - 此外，中文分析稿 03 第 3 节澄清了魏忠超通信中关于“平均粒子数有限”的讨论：化学势位于 $Z(\mu)$ 收敛域内部可保证 $\langle\hat N\rangle<\infty$；同时即使权重 $W(\phi)>0$，单构型的粒子数分子 $\operatorname{Tr}[\hat N\hat U(\phi)]$ 仍可能为负，不能直接套用“正项无法抵消”。
+3. **手稿第 2 节猜想**（在物理度规收缩半群上加入 $\Theta^2=\pm I$，恰好对应半群分类表中的两类物理度规半群）：
+   - **评析**：由本文第 3.2 节可知，单时间片属于物理度规收缩半群（加 $\Theta^2=\pm I$）**恰好就是**“$\hat H_0$ 热稳定 + 辅助场项反厄米 + $\Theta^2=\pm I$”。但即使**完整乘积** $\mathcal M(\phi)$ 处处落在物理度规收缩半群内部，单个时间片也未必满足反厄米条件（反例就是第 2 节双轨道模型取 $1<r<\mathrm{e}^{\beta\epsilon}$）。只有附加“单通道相互作用各自厄米”（第 1 节）或“同一分解对所有温度 $\beta>0$ 均收敛”（第 3.2 节推论），单时间片才会严格锁定在反厄米条件上。
 
 ---
 
-## 3. 小结：面向论文的实用无符号判据表述
+## 5. 小结：面向论文的实用无符号判据
 
-综合以上分析，若希望在论文与补充材料中给出既严谨自洽、又便于凝聚态与量子蒙特卡洛同行直接套用和构造模型的表述，最自然的落点是**针对标准厄米平方 HS 分解给出充要收敛判据，并与单 TRS 定理合成为完整的无符号充分判据**：
+对 QMC 社区而言，最简洁、初等且可直接用于检验和构造模型的表述如下：
 
-> 将玻色哈密顿量（含化学势与单体修正）写为 $\hat H=\hat H_0+\sum_\gamma\lambda_\gamma\hat O_\gamma^2$，其中 $\hat H_0$ 和各非标量通道 $\hat O_\gamma$ 均为厄米二次型，并对每个平方通道引入独立的实高斯辅助场。
-> 1. **全构型玻色迹收敛的充要条件**是：$\hat H_0$ 的自由（或 Bogoliubov）激发能全部严格为正（$\operatorname{Tr}\mathrm{e}^{-\beta\hat H_0}<\infty$），且所有非标量通道均满足 $\lambda_\gamma\ge 0$（即非零辅助场项 $\mathrm{i}\sqrt{2\Delta\tau\lambda_\gamma}\,\phi_{\ell\gamma}\hat O_\gamma$ 全为反厄米）。
-> 2. **无符号问题的充分判据**：在上述收敛条件下，只要存在一个满足 $\Theta^2=+I$ 或 $\Theta^2=-I$ 的反幺正时间反演对称性 $\Theta$，使 $\Theta\hat H_0\Theta^{-1}=\hat H_0$ 且每个非零通道满足 $\Theta\hat O_\gamma\Theta^{-1}=-\hat O_\gamma$，则所有辅助场构型的采样权重均有限且严格为正。
+> 考虑标准单通道厄米 HS 分解，将含化学势与正规排序单体修正的哈密顿量写为 $\hat H=\hat H_0+\sum_\gamma\lambda_\gamma\hat O_\gamma^2$（$\hat H_0,\hat O_\gamma$ 为厄米二次型，各平方由独立实高斯场解耦）。
+> 1. **全构型玻色迹绝对收敛的充要条件**：$\hat H_0$ 的所有自由（或 Bogoliubov）激发能严格为正（$\operatorname{Tr}\mathrm{e}^{-\beta\hat H_0}<\infty$），且所有非标量通道满足 $\lambda_\gamma\ge 0$（即非零辅助场耦合项 $\mathrm{i}\sqrt{2\Delta\tau\lambda_\gamma}\,\phi_{\ell\gamma}\hat O_\gamma$ 全为反厄米，等价于每个时间片属于物理度规 $\eta=\operatorname{diag}(I_N,-I_N)$ 的收缩半群且自由项严格收缩）。
+> 2. **无符号问题的充分判据**：在上述收敛条件下，只要存在一个满足 $\Theta^2=+I$ 或 $\Theta^2=-I$ 的反幺正时间反演对称性 $\Theta$，使 $\Theta\hat H_0\Theta^{-1}=\hat H_0$ 且每个非零通道满足 $\Theta\hat O_\gamma\Theta^{-1}=-\hat O_\gamma$，则所有辅助场构型的权重均有限且严格为正。
 
-若需在补充材料或后续长文中讨论更一般的非厄米多通道分解，则可进一步指出：要求对所有温度 $\beta>0$ 收敛时反厄米条件仍然充要；固定温度 $\beta$ 时则可用 1.3 节的双轨道模型展示收敛域如何通过共享基底重标度而适度拓宽。
+在允许“单通道非厄米、多通道求和抵消”的广义分解中，要求全温度区间（$\forall\beta>0$）收敛时反厄米条件仍然充要；固定温度 $\beta$ 时则可通过第 2 节的双轨道模型构造出超出反厄米的具体收敛无符号例子。
