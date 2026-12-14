@@ -489,7 +489,7 @@ Successive quadratic evolution steps compose into another Gaussian operator, who
     \left[(-1)^N\det(I_{2N}-\mc M)\right]^{-1/2}.
     \label{eq:paired_trace_formula_appendix}
 \end{equation}
-The scalar contributions multiply across the slices, and the ordered operator product fixes the square-root sign. Together with the scalar prefactor, the determinant specifies the squared weight. The trace-convergence and TRS criteria established in Secs.~\ref{app:convergence_proof} and~\ref{app:trs_proof} determine both the finiteness and the positive square-root branch of Eq.~\eqref{eq:paired_trace_formula_appendix} continuously from the zero-field thermal weight.
+The scalar contributions multiply across the slices, and the ordered operator product fixes the square-root sign. Together with the scalar prefactor, the determinant specifies the squared weight. The trace-convergence and sign-problem-free criteria established in Secs.~\ref{app:convergence_proof} and~\ref{app:trs_proof} determine both the finiteness and the positive square-root branch of Eq.~\eqref{eq:paired_trace_formula_appendix} continuously from the zero-field thermal weight.
 
 \subsection{Equal-time Nambu Green function}
 \label{app:green_paired}
@@ -584,7 +584,7 @@ $[I_{2N}-(I_{2N}-\mc M_\ell)^{-1}](I_{2N}-\mc M_\ell)=-\mc M_\ell$. Substituting
     \right]^{-1/2}.
     \label{eq:update_ratio_main}
 \end{equation}
-The square root inherits the sign fixed for each full weight in Sec.~\ref{app:trace_paired}. In the paired benchmarks, the trace-convergence and TRS criteria established in Secs.~\ref{app:convergence_proof}--\ref{app:benchmark_details} ensure that $W$ and $W'$ are strictly positive, fixing the positive ratio. The identity update, $\Delta_\ell=0$ and $\delta\xi_\ell=0$, gives $W'/W=1$.
+The square root inherits the sign fixed for each full weight in Sec.~\ref{app:trace_paired}. In the paired benchmarks, the trace-convergence and sign-problem-free criteria established in Secs.~\ref{app:convergence_proof}--\ref{app:benchmark_details} ensure that $W$ and $W'$ are strictly positive, fixing the positive ratio. The identity update, $\Delta_\ell=0$ and $\delta\xi_\ell=0$, gives $W'/W=1$.
 
 \emph{Onsite density updates.} A local proposal for the relative-density field acts on the four onsite Nambu components $\hat\chi_i=(\hat b_i,\hat c_i,\hat b_i^+,\hat c_i^+)^\trans$, even when the propagation between updates includes pairing. With $\lambda_{1,i\ell}=\ii\alpha_1\varphi_{i\ell}$ from Eq.~\eqref{eq:benchmark_hs_relative}, the onsite potentials are $v_{b,i\ell}=\lambda_{1,i\ell}$ and $v_{c,i\ell}=-\lambda_{1,i\ell}$. In the Nambu representation, a density coefficient multiplies $\hat n+\frac12$, as in Eq.~\eqref{eq:block_form_h}. Here the two normal-ordering constants cancel,
 \begin{equation}
@@ -651,7 +651,7 @@ A density field rescales each onsite operator, with inverse factors for creation
         0&0&0&\ee^{\delta\lambda_1}-1
     \end{pmatrix}.
 \end{equation}
-The determinant contribution to a local proposal is $(\det P_i)^{-1/2}$, with the positive square root fixed by the TRS criterion. Combining it with the Gaussian HS measure gives the full local Metropolis ratio
+The determinant contribution to a local proposal is $(\det P_i)^{-1/2}$, with the positive square root fixed by the sign-problem-free criterion. Combining it with the Gaussian HS measure gives the full local Metropolis ratio
 \begin{equation}
     R=
     \exp\left[-\frac12(\varphi_{i\ell}'^{\,2}-\varphi_{i\ell}^{2})\right]
@@ -923,7 +923,7 @@ where $\bra{\psi_z}\hat V\ket{\psi_z}=V_2(z)+c'$ after normal ordering $\hat V$ 
 \end{equation}
 Letting $R\to\infty$ sends the right-hand side of Eq.~\eqref{eq:conv_paired_bound} to $+\infty$, proving that $\hat U(\phi)$ is not trace-class. Thus every non-scalar channel must satisfy $\hat V_\gamma^\hc=-\hat V_\gamma$, completing the proof of Theorem~\ref{thm:convergence}.
 
-\section{Proof of the TRS criterion}
+\section{Proof of the sign-problem-free criterion}
 \label{app:non-negative_proofs}
 \label{app:trs_proof}
 
