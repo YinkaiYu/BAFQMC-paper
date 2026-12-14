@@ -211,8 +211,8 @@ text(label_x, label_y, r"$t\,>0$", size=9.8, color=args.label_color, zorder=6,
 # Centres and text wrapping follow the revised region sizes.
 text((108+SPLIT_X)/2, 72, "Frustrated", color="#1265a2", weight="bold")
 text((SPLIT_X+934)/2, 72, "Unfrustrated", color="#8b6006", weight="bold")
-text(65, (112+SPLIT_Y)/2+YLABEL_SHIFT_Y, "Satisfy TRS/RP criteria", color="#1265a2", weight="bold", rotation=90)
-text(65, (SPLIT_Y+938)/2+YLABEL_SHIFT_Y, "Violate TRS/RP criteria", color="#626b75", weight="bold", rotation=90)
+text(65, (112+SPLIT_Y)/2+YLABEL_SHIFT_Y, "Satisfy TRS criterion", color="#1265a2", weight="bold", rotation=90)
+text(65, (SPLIT_Y+938)/2+YLABEL_SHIFT_Y, "Violate TRS criterion", color="#626b75", weight="bold", rotation=90)
 status_texts = [
     (text(367, 612+CONTENT_SHIFT_Y, "Sign-free for BAFQMC", size=7.6, color="#1265a2", fontstyle="italic"),
      (130, 596)),
@@ -243,7 +243,7 @@ fig.savefig(pdf_path, dpi=650, bbox_inches=export_bbox, pad_inches=0,
 svg_path = OUT / f"{NAME}.svg"
 fig.savefig(svg_path, dpi=650, bbox_inches=export_bbox, pad_inches=0, metadata={
     "Title": "Sign-free bosonic QMC classification",
-    "Description": "Enlarged frustrated TRS/RP region, recessed New sign-free regime plaque, and triangular-lattice hopping."})
+    "Description": "Enlarged frustrated TRS region, recessed New sign-free regime plaque, and triangular-lattice hopping."})
 svg_path.write_text("\n".join(line.rstrip() for line in svg_path.read_text().splitlines())+"\n")
 plt.close(fig)
 subprocess.run(["pdftoppm", "-singlefile", "-r", "450", "-png", str(pdf_path), str(OUT / NAME)], check=True)
