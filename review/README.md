@@ -19,7 +19,8 @@ any IDE or agent session.
    builds, word counts, and diff PDFs.
 2. **Edit TeX first, mirror in lockstep.** Whenever an editing round modifies
    `main.tex`, apply the change in `main.tex`, sweep the manuscript for
-   same-class issues, rebuild `pdf/main.pdf` and `pdf/main-diff.pdf`, and update
+   same-class issues, rebuild `pdf/main.pdf` and both review diffs
+   (`pdf/main-diff-round.pdf` and `pdf/main-diff-main.pdf`), and update
    `review/main.md` verbatim before committing.
 3. **Use standard LaTeX/KaTeX only.** Never copy custom TeX macros from
    `main.tex` (such as `\ee`, `\ii`, `\dd`, `\Tr`, `\mc`, `\bb`, `\hc`,

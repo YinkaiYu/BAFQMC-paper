@@ -1,6 +1,6 @@
 # Sign-problem-free Bosonic Auxiliary Field Quantum Monte Carlo
 
-*Synchronized KaTeX review mirror of [`main.tex`](../main.tex). Highlight any sentence or formula to leave inline comments; canonical edits are applied to `main.tex`, compiled to `pdf/main.pdf` and `pdf/main-diff.pdf`, and mirrored back here in lockstep (see [`review/README.md`](README.md)).*
+*Synchronized KaTeX review mirror of [`main.tex`](../main.tex). Highlight any sentence or formula to leave inline comments; canonical edits are applied to `main.tex`, compiled to `pdf/main.pdf`, `pdf/main-diff-round.pdf`, and `pdf/main-diff-main.pdf`, and mirrored back here in lockstep (see [`review/README.md`](README.md)).*
 
 **Authors:** Yin-Kai Yu, Zhong-Chao Wei, and Zi-Xiang Li
 

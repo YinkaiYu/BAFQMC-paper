@@ -29,7 +29,7 @@ Public preprint: https://arxiv.org/abs/2610.31541
 ## Validation And Collaboration
 
 - Keep edits coherent and scoped to the request. Preserve unrelated author work and discuss changes to physics claims, assumptions, or theorem conditions explicitly.
-- For manuscript, bibliography, or figure changes, refresh and review both the manuscript and diff PDFs according to [the build guide](docs/manuscript.md), and keep [the interactive review mirror](review/main.md) synchronized with `main.tex` using standard LaTeX/KaTeX.
+- For manuscript, bibliography, or figure changes, refresh and review `pdf/main.pdf` together with both review diffs (`pdf/main-diff-round.pdf` for the current round and `pdf/main-diff-main.pdf` against `main`, or `pdf/main-diff-arxiv.pdf` when on `main`) according to [the build guide](docs/manuscript.md), and keep [the interactive review mirror](review/main.md) synchronized with `main.tex` using standard LaTeX/KaTeX.
 - Validate and commit each completed editing round. Follow the repository's documented Git and cross-platform checks; preserve unrelated changes and report them honestly.
 
 ## Continuous Self-Improvement

@@ -40,23 +40,42 @@ from `main.tex`).
 
 ## Review changes
 
-To compare the working manuscript with a Git revision, run the diff builder.
-For example, to compare with arXiv v1:
+Maintain two diff PDFs after every manuscript editing round using the dual-diff
+helper:
 
 ```bash
-bash scripts/build-diff.sh arxiv-v1
+bash scripts/build-diffs.sh
 ```
 
 ```powershell
-.\scripts\build-diff.ps1 arxiv-v1
+.\scripts\build-diffs.ps1
 ```
 
-The result is `pdf/main-diff.pdf`. For routine revisions, use the previous
-substantive content-edit commit as the baseline, resolved from Git history,
-unless another comparison is requested. Refresh both PDFs after changes to
-manuscript sources, references, or figures, and review the affected passages,
-compiler warnings, and layout. Documentation-only edits need no manuscript build;
-check the changed documents and their links instead.
+This builds sequentially:
+
+- `pdf/main-diff-round.pdf`: the current round's changes against the previous
+  substantive manuscript revision (or `HEAD` when manuscript edits are
+  uncommitted). Pass an explicit first argument to override the round baseline.
+- `pdf/main-diff-main.pdf`: the cumulative changes against `main` when working
+  on a revision branch (or `pdf/main-diff-arxiv.pdf` against `arxiv-v1` when
+  working directly on `main`). Pass an optional second argument to override the
+  cumulative baseline.
+
+To build a single diff PDF against any custom Git revision and output basename
+(default `main-diff`):
+
+```bash
+bash scripts/build-diff.sh arxiv-v1 main-diff-arxiv
+```
+
+```powershell
+.\scripts\build-diff.ps1 arxiv-v1 main-diff-arxiv
+```
+
+Refresh `pdf/main.pdf` and both review diff PDFs after changes to manuscript
+sources, references, or figures, and review the affected passages, compiler
+warnings, and layout. Documentation-only edits need no manuscript build; check
+the changed documents and their links instead.
 
 ## Manuscript conventions
 

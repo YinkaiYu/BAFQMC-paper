@@ -18,10 +18,13 @@ manuscript audit or requiring a separate report.
 
 Follow repository `AGENTS.md` for compilation, diff generation, validation, and
 commits. Run build, word-count, and diff scripts sequentially because they share
-`.build/`. The default diff baseline is the previous substantive content-edit
-commit unless the user requests another comparison. Keep `review/main.md`
-synchronized verbatim with `main.tex` (using standard KaTeX and exact compiled
-equation numbers) in the same editing round.
+`.build/`. Use `scripts/build-diffs.ps1` (or `scripts/build-diffs.sh`) to
+refresh both `pdf/main-diff-round.pdf` (current round vs. previous substantive
+manuscript revision) and `pdf/main-diff-main.pdf` (cumulative changes vs.
+`main`, or `pdf/main-diff-arxiv.pdf` when on `main`), unless the user requests
+another comparison. Keep `review/main.md` synchronized verbatim with `main.tex`
+(using standard KaTeX and exact compiled equation numbers) in the same editing
+round.
 
 Check relevant warnings, citations, labels, figures, and surrounding text after
 manuscript changes. For documentation-only changes, validate the documentation
