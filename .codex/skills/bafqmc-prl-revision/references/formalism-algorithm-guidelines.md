@@ -7,6 +7,11 @@ below.
 
 ## Main Text
 
+- Keep main-text theorems to 1--2 direct physical sentences. Place routine setup before the theorem, proof-only parameters (such as scaling paths) inside the proof, and edge-case mathematical qualifiers (such as trace-class or non-scalar caveats) in the SM.
+- Prefer familiar physics derivations in the main text (e.g., energy-eigenbasis bounds rather than operator-norm or trace-norm shorthand, and "is finite" rather than "converges absolutely"), while keeping the full functional-analytic argument in the SM.
+- Begin derivation paragraphs directly with the concrete first step rather than an abstract summary sentence; present sufficiency concretely first, note necessity concisely, and place the SM pointer at the end.
+- Display visually dense identities (such as HS integral transformations) on their own line rather than cramping them inline in a narrow PRL column, and avoid intermediate operators or duplicate indices when a direct expression suffices.
+- Protect narrative center of gravity and rhythm: keep method well-definedness prerequisites inside the formalism section rather than diluting the main result section, and place secondary consequences (such as determinant-pole or infinite-variance avoidance) in `Concluding remarks` rather than interrupting derivations.
 - Connect the formulas to the AFQMC construction: HS fields decouple interactions into one-body problems, and the Monte Carlo samples spacetime auxiliary-field configurations.
 - Introduce notation only when it carries a result. Prefer direct trace and determinant formulas over notation-only displays.
 - Use displayed equations for core formulas and results. Put local definitions, matrix conventions, and one-use objects inline when readability allows.

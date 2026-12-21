@@ -25,7 +25,18 @@ From native Windows PowerShell, use the launcher for the same WSL build:
 ```
 
 The final PDF is `pdf/main.pdf`; intermediate files are in `.build/`. Both are
-local build outputs and are ignored by Git.
+local build outputs and are ignored by Git. Run build, word-count, and diff
+scripts sequentially rather than concurrently because they share `.build/`.
+
+## Interactive Markdown review
+
+[`review/main.md`](../review/main.md) provides a tracked, KaTeX-rendered mirror
+of `main.tex` with exact compiled equation numbers `(1)`–`(N)` for convenient
+sentence highlighting and inline commenting across editors and agents (see
+[`review/README.md`](../review/README.md)). Keep `main.tex` as the canonical
+source: apply edits to `main.tex` first, rebuild the PDFs, and update
+`review/main.md` verbatim using standard LaTeX/KaTeX (never custom TeX macros
+from `main.tex`).
 
 ## Review changes
 

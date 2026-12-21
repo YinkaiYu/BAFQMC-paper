@@ -29,5 +29,11 @@ Public preprint: https://arxiv.org/abs/2610.31541
 ## Validation And Collaboration
 
 - Keep edits coherent and scoped to the request. Preserve unrelated author work and discuss changes to physics claims, assumptions, or theorem conditions explicitly.
-- For manuscript, bibliography, or figure changes, refresh and review both the manuscript and diff PDFs according to [the build guide](docs/manuscript.md).
+- For manuscript, bibliography, or figure changes, refresh and review both the manuscript and diff PDFs according to [the build guide](docs/manuscript.md), and keep [the interactive review mirror](review/main.md) synchronized with `main.tex` using standard LaTeX/KaTeX.
 - Validate and commit each completed editing round. Follow the repository's documented Git and cross-platform checks; preserve unrelated changes and report them honestly.
+
+## Continuous Self-Improvement
+
+- **Proactive same-class sweeps:** When author feedback flags a writing, notation, clarity, or structural issue in one passage, sweep the rest of the manuscript for the same class of issue and fix clear instances together rather than patching only the highlighted line.
+- **Distill enduring preferences:** When author feedback reveals a lasting writing aesthetic, PRL standard, notation philosophy, or workflow improvement, proactively update `AGENTS.md`, `docs/`, or `.codex/skills/bafqmc-prl-revision/` concisely so future sessions and other agents inherit it.
+- **Keep governance lean:** Record general, reusable principles rather than one-off editing logs, and keep instructions synchronized across repository docs and skills.

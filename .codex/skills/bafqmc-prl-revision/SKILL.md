@@ -2,7 +2,7 @@
 name: bafqmc-prl-revision
 description: Research and revise the BAFQMC manuscript with clear, confident physics prose, complete derivations, and verified references.
 metadata:
-  compatibility: codex opencode
+  compatibility: codex opencode antigravity
 ---
 
 # BAFQMC Manuscript Revision
@@ -32,6 +32,12 @@ current manuscript and the user's task as the starting point. Follow repository
 - Introduce new variables, symbols, definitions, or other entities only when they
   help the reader. Do not replace explanation with shorthand or force backward
   searches through the paper.
+- Keep main-text theorems crisp (1--2 direct sentences stating the core physical
+  criterion). Place routine setup before the theorem, proof-only devices inside
+  the proof, and formal edge-case qualifiers in the SM. Start derivations
+  directly with the concrete step rather than opaque summary openers, and place
+  secondary consequences in `Concluding remarks` so formalism rhythm stays
+  unbroken.
 - Keep the Letter concise and physically intuitive. Write the Supplemental
   Material like detailed lecture notes, including the intermediate derivations and
   implementation details readers need to learn and reproduce the work.
@@ -45,6 +51,18 @@ current manuscript and the user's task as the starting point. Follow repository
 - Verify bibliographic information against authoritative sources. Every citation
   must support its claim, and every cited external paper must have a local PDF.
   Never invent metadata or substitute a different paper for a missing source.
+
+## Interactive Review And Self-Improvement
+
+- Keep `review/main.md` synchronized verbatim with `main.tex` after every
+  manuscript edit, using standard LaTeX/KaTeX (no custom TeX macros) and exact
+  compiled equation numbers.
+- Whenever author feedback identifies a writing, notation, clarity, or
+  structural issue in one passage, sweep the rest of the manuscript for the same
+  class of issue and resolve clear instances in the same pass.
+- Proactively distill enduring author aesthetics, PRL conventions, and workflow
+  improvements into `AGENTS.md`, `docs/`, or this skill so future sessions and
+  other agents inherit them automatically.
 
 ## Supporting References
 

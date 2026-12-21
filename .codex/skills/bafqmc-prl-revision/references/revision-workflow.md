@@ -8,13 +8,26 @@ it into prose. Check that the result reads smoothly for someone without the
 authors' private context. Be confident and direct; remove unnecessary defensive
 qualifications while preserving conditions that matter to the result.
 
+When author feedback flags a flaw in one passage (such as an unexplained symbol,
+opaque opener, rhythm-breaking digression, jargon, or punctuation clutter),
+proactively sweep the rest of the manuscript for the same class of issue and
+fix clear instances together rather than patching only the highlighted line.
+
 Use the supporting guides when useful, without turning each edit into a full
 manuscript audit or requiring a separate report.
 
 Follow repository `AGENTS.md` for compilation, diff generation, validation, and
-commits. Use the existing build scripts. The default diff baseline is the previous
-substantive content-edit commit unless the user requests another comparison.
+commits. Run build, word-count, and diff scripts sequentially because they share
+`.build/`. The default diff baseline is the previous substantive content-edit
+commit unless the user requests another comparison. Keep `review/main.md`
+synchronized verbatim with `main.tex` (using standard KaTeX and exact compiled
+equation numbers) in the same editing round.
 
 Check relevant warnings, citations, labels, figures, and surrounding text after
 manuscript changes. For documentation-only changes, validate the documentation
 instead of rebuilding the manuscript. Preserve unrelated user changes.
+
+If a revision round reveals an enduring writing aesthetic, PRL presentation
+rule, or collaboration workflow improvement, concisely update `AGENTS.md`,
+`docs/`, or this skill before closing the round so future sessions and agents
+inherit it automatically.

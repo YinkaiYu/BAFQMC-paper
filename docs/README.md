@@ -7,6 +7,9 @@ results, and exploring further research.
 
 - [Build and revise the manuscript](manuscript.md): sources, dependencies, PDF
   builds, and version comparisons.
+- [Interactive Markdown review](../review/README.md): synchronized KaTeX
+  mirror (`review/main.md`) for inline highlighting and commenting across
+  sessions.
 - [Literature and references](references.md): citation metadata and the local
   reference PDF cache.
 - [Published preprint](https://arxiv.org/abs/2610.31541).
@@ -35,6 +38,7 @@ results, and exploring further research.
 | Location | Purpose |
 |---|---|
 | `main.tex`, `SM.tex`, `references.bib`, `figures/` | Manuscript sources |
+| `review/` | Synchronized KaTeX Markdown review copies for inline commenting |
 | `docs/` | Maintained repository documentation |
 | `note/` | Research notes and reusable verification code |
 | `research/` | Individual research batches and their evidence |
