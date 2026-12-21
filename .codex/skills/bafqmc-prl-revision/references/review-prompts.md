@@ -7,9 +7,12 @@ separate audit for every edit.
 - Can a physicist outside the immediate subfield follow the explanation?
 - Are unfamiliar concepts explained before use, with economical notation and no
   unexplained logical jumps or opaque summary openers?
-- Are main-text theorems uncluttered (no proof-only devices or SM-level
-  qualifiers), symbols defined locally on first appearance, and secondary
-  consequences placed where they do not break narrative rhythm?
+- Are main-text theorems self-contained and uncluttered (each condition attached
+  to the right physical object, full physical conclusion stated explicitly, no
+  proof-only devices or SM-level qualifiers), section openings free of premature
+  spoilers, derivations free of phantom-context asides, symbols defined locally
+  on first appearance, and secondary consequences placed where they do not break
+  narrative rhythm?
 - If the user flagged an issue in one passage, have we swept the rest of the
   manuscript for the same class of issue?
 - Does the prose confidently convey the contribution without unnecessary defensive
