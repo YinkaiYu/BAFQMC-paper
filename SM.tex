@@ -45,33 +45,33 @@
 The HS transformation expresses the interacting Boltzmann factor as an integral over quadratic bosonic propagators coupled to auxiliary fields. Consider
 \begin{equation}
     \hat H=\hat H_0+\hat H_{\mathrm{int}},\qquad
-    \hat H_{\mathrm{int}}=\sum_\gamma\lambda_\gamma\hat O_\gamma^2,
+    \hat H_{\mathrm{int}}=\sum_\gamma g_\gamma\hat O_\gamma^2,
 \end{equation}
 where $\hat H_0$ is quadratic and the Hermitian one-body operator $\hat O_\gamma$ specifies interaction channel $\gamma$. Divide the imaginary-time interval into $L_\tau$ slices of width $\Delta\tau=\beta/L_\tau$, indexed by $\ell$. A first-order Trotter-Suzuki decomposition gives
 \begin{equation}
     Z=\Tr\,\ee^{-\beta\hat H}
     =\Tr\left[\prod_{\ell=1}^{L_\tau}\ee^{-\Delta\tau\hat H_0}
-    \prod_\gamma\ee^{-\Delta\tau\lambda_\gamma\hat O_\gamma^2}\right]+O(\Delta\tau).
+    \prod_\gamma\ee^{-\Delta\tau g_\gamma\hat O_\gamma^2}\right]+O(\Delta\tau).
 \end{equation}
-Each interaction factor can now be decoupled exactly. For an attractive channel, $\lambda_\gamma<0$, the Gaussian identity gives
+Each interaction factor can now be decoupled exactly. For an attractive channel, $g_\gamma<0$, the Gaussian identity gives
 \begin{equation}
-    \ee^{-\Delta\tau\lambda_\gamma\hat O_\gamma^2}
+    \ee^{-\Delta\tau g_\gamma\hat O_\gamma^2}
     =
     \int\frac{\dd\phi_{\gamma\ell}}{\sqrt{2\pi}}\,
     \ee^{-\phi_{\gamma\ell}^{2}/2
-    +\sqrt{-2\Delta\tau\lambda_\gamma}\,\phi_{\gamma\ell}\hat O_\gamma}.
+    +\sqrt{-2\Delta\tau g_\gamma}\,\phi_{\gamma\ell}\hat O_\gamma}.
     \label{eq:hs_attractive}
 \end{equation}
-For a repulsive channel, $\lambda_\gamma>0$, a real Gaussian field instead couples to $\hat O_\gamma$ with an imaginary coefficient,
+For a repulsive channel, $g_\gamma>0$, a real Gaussian field instead couples to $\hat O_\gamma$ with an imaginary coefficient,
 \begin{equation}
-    \ee^{-\Delta\tau\lambda_\gamma\hat O_\gamma^2}
+    \ee^{-\Delta\tau g_\gamma\hat O_\gamma^2}
     =
     \int\frac{\dd\phi_{\gamma\ell}}{\sqrt{2\pi}}\,
     \ee^{-\phi_{\gamma\ell}^{2}/2
-    +\ii\sqrt{2\Delta\tau\lambda_\gamma}\,\phi_{\gamma\ell}\hat O_\gamma}.
+    +\ii\sqrt{2\Delta\tau g_\gamma}\,\phi_{\gamma\ell}\hat O_\gamma}.
     \label{eq:hs_repulsive}
 \end{equation}
-In both channels, the interaction is replaced by a one-body coupling to the real field $\phi_{\gamma\ell}$. At fixed fields, the decoupled interaction factors and $\ee^{-\Delta\tau\hat H_0}$ form the quadratic evolution whose bosonic trace is $W(\phi)$. Integrating this weight over all fields with the product Gaussian measure $P_{\rm HS}(\phi)$ gives the partition function in Eq.~\eqref{eq:Z_afqmc}. Here $\phi$ denotes the complete auxiliary-field configuration. In Sec.~\ref{app:convergence_proof}, we prove that for such single-channel Hermitian HS decompositions, a thermally stable $\hat H_0$ together with repulsive channels ($\lambda_\gamma\ge0$, yielding anti-Hermitian auxiliary-field couplings) is both necessary and sufficient for absolute trace convergence across all real field configurations.
+In both channels, the interaction is replaced by a one-body coupling to the real field $\phi_{\gamma\ell}$. At fixed fields, the decoupled interaction factors and $\ee^{-\Delta\tau\hat H_0}$ form the quadratic evolution whose bosonic trace is $W(\phi)$. Integrating this weight over all fields with the product Gaussian measure $P_{\rm HS}(\phi)$ gives the partition function in Eq.~\eqref{eq:Z_afqmc}. Here $\phi$ denotes the complete auxiliary-field configuration. In Sec.~\ref{app:convergence_proof}, we prove that for such single-channel Hermitian HS decompositions, a thermally stable $\hat H_0$ together with repulsive channels ($g_\gamma\ge0$, yielding anti-Hermitian auxiliary-field couplings) is both necessary and sufficient for absolute trace convergence across all real field configurations.
 
 For the two-flavor model in Eq.~\eqref{eq:benchmark_pairing}, the repulsive relative-density interaction $U(\hat n_{b,i}-\hat n_{c,i})^2$, with $U\ge0$, is decoupled using a real field $\varphi_{i\ell}$. Equation~\eqref{eq:hs_repulsive} gives
 \begin{equation}
@@ -771,7 +771,7 @@ where $\hat V_\gamma$ is a bosonic quadratic operator. For a fixed auxiliary-fie
     \left(\ee^{-\Delta\tau\hat H_0}\prod_\gamma\ee^{\phi_{\gamma\ell}\hat V_\gamma}\right).
     \label{eq:conv_full_prop}
 \end{equation}
-Throughout, absolute trace convergence means that $\hat U(\phi)$ is trace-class, $\Tr|\hat U(\phi)|<\infty$ (equivalently, the sum of its many-body singular values is finite), which guarantees that $\Tr\,\hat U(\phi)$ is finite and independent of the chosen basis. We prove that $\Tr|\hat U(\phi)|<\infty$ for every real configuration $\phi$ if and only if (i) $\hat H_0$ is thermally stable with strictly positive free (or Bogoliubov) excitation energies ($\Tr\,\ee^{-\beta\hat H_0}<\infty$, necessary already at zero field) and (ii) every non-scalar interaction channel is repulsive ($\hat H_{{\rm int},\gamma}=\lambda_\gamma\hat O_\gamma^2$ with $\hat O_\gamma^\hc=\hat O_\gamma$ and $\lambda_\gamma>0$, equivalently anti-Hermitian $\hat V_\gamma^\hc=-\hat V_\gamma$). Thus, given a thermally stable $\hat H_0$, universal trace convergence holds if and only if every non-scalar channel satisfies $\lambda_\gamma>0$.
+Throughout, absolute trace convergence means that $\hat U(\phi)$ is trace-class, $\Tr|\hat U(\phi)|<\infty$ (equivalently, the sum of its many-body singular values is finite), which guarantees that $\Tr\,\hat U(\phi)$ is finite and independent of the chosen basis. We prove that $\Tr|\hat U(\phi)|<\infty$ for every real configuration $\phi$ if and only if (i) $\hat H_0$ is thermally stable with strictly positive free (or Bogoliubov) excitation energies ($\Tr\,\ee^{-\beta\hat H_0}<\infty$, necessary already at zero field) and (ii) every non-scalar interaction channel is repulsive ($\hat H_{{\rm int},\gamma}=g_\gamma\hat O_\gamma^2$ with $\hat O_\gamma^\hc=\hat O_\gamma$ and $g_\gamma>0$, equivalently anti-Hermitian $\hat V_\gamma^\hc=-\hat V_\gamma$). Thus, given a thermally stable $\hat H_0$, universal trace convergence holds if and only if every non-scalar channel satisfies $g_\gamma>0$.
 
 \subsection{Sufficiency and zero-field necessity}
 \label{app:conv_sufficiency}
@@ -866,12 +866,12 @@ Dividing by $2R^4$ and taking $R\to\infty$ yields
 \end{equation}
 If the quadratic part of $\hat A$ is nonzero ($A_2\not\equiv0$), there exists $z_0\in\mathbb C^N$ with $A_2(z_0)\ne0$. By continuity, $A_2(z)\ne0$ throughout an open neighborhood of $z_0$, which forces $B_2(z)=0$ on that entire open neighborhood. A quadratic polynomial vanishing on a nonempty open set must vanish identically, so $B_2\equiv0$ and $\hat B=c_B$ is a real scalar. Substituting $\hat B=c_B$ back into Eq.~\eqref{eq:conv_anticomm} gives $2c_B\hat A=0$; since $\hat A\ne0$, we must have $c_B=0$ and hence $\hat B=0$, so $\hat V_\gamma=\hat A$ is strictly Hermitian. By symmetry, if $B_2\not\equiv0$, then $\hat A=0$ and $\hat V_\gamma=\ii\hat B$ is strictly anti-Hermitian.
 
-Consequently, every non-scalar Hermitian channel takes the square form $\hat H_{{\rm int},\gamma}=\lambda_\gamma\hat O_\gamma^2$ with a Hermitian quadratic operator $\hat O_\gamma=\hat O_\gamma^\hc$: repulsive channels ($\lambda_\gamma>0$) give strictly anti-Hermitian $\hat V_\gamma=\ii\sqrt{2\Delta\tau\lambda_\gamma}\,\hat O_\gamma$, whereas attractive channels ($\lambda_\gamma<0$) give strictly Hermitian $\hat V_\gamma=\sqrt{-2\Delta\tau\lambda_\gamma}\,\hat O_\gamma$.
+Consequently, every non-scalar Hermitian channel takes the square form $\hat H_{{\rm int},\gamma}=g_\gamma\hat O_\gamma^2$ with a Hermitian quadratic operator $\hat O_\gamma=\hat O_\gamma^\hc$: repulsive channels ($g_\gamma>0$) give strictly anti-Hermitian $\hat V_\gamma=\ii\sqrt{2\Delta\tau g_\gamma}\,\hat O_\gamma$, whereas attractive channels ($g_\gamma<0$) give strictly Hermitian $\hat V_\gamma=\sqrt{-2\Delta\tau g_\gamma}\,\hat O_\gamma$.
 
 \subsection{Divergence of any non-scalar Hermitian channel}
 \label{app:conv_necessity}
 
-To complete the necessity proof of Theorem~\ref{thm:convergence}, assume condition~(i) holds and suppose one non-scalar channel has a Hermitian operator $\hat V=\hat V^\hc$ (corresponding to $\lambda_\gamma<0$). Because the real Gaussian fields $\phi_{\gamma\ell}\in\mathbb R$ are independent across channels and slices, we choose the configuration in which every auxiliary field vanishes except the field $\phi\in\mathbb R$ of this Hermitian channel on the last slice $\ell=L_\tau$. All other HS factors reduce to the identity, and the $L_\tau$ free factors combine into $\ee^{-\beta\hat H_0}$, leaving
+To complete the necessity proof of Theorem~\ref{thm:convergence}, assume condition~(i) holds and suppose one non-scalar channel has a Hermitian operator $\hat V=\hat V^\hc$ (corresponding to $g_\gamma<0$). Because the real Gaussian fields $\phi_{\gamma\ell}\in\mathbb R$ are independent across channels and slices, we choose the configuration in which every auxiliary field vanishes except the field $\phi\in\mathbb R$ of this Hermitian channel on the last slice $\ell=L_\tau$. All other HS factors reduce to the identity, and the $L_\tau$ free factors combine into $\ee^{-\beta\hat H_0}$, leaving
 \begin{equation}
     \hat U(\phi)=\ee^{-\beta\hat H_0}\ee^{\phi\hat V}.
     \label{eq:conv_single_channel_prop}
@@ -927,7 +927,7 @@ Letting $R\to\infty$ sends the right-hand side of Eq.~\eqref{eq:conv_paired_boun
 \label{app:non-negative_proofs}
 \label{app:trs_proof}
 
-We now prove Theorem~\ref{thm:trs} of the main text: when $\hat H$ in Eq.~\eqref{eq:H_general} satisfies $\lambda_\gamma>0$ for all channels (so Theorem~\ref{thm:convergence} guarantees trace convergence) and all slices $\hat h_\ell(\phi_\ell)$ share a physical antiunitary time-reversal symmetry $\Theta$ with $\Theta^2=\pm I$, the configuration weight $W(\phi)$ is real and strictly positive for every real auxiliary-field configuration, making the BAFQMC simulation sign-problem-free. More generally, the same proof applies to any continuous HS family whose bosonic trace converges absolutely along the scaled path $s\phi$ ($0\le s\le1$) from a positive zero-field weight $W(0)>0$.
+We now prove Theorem~\ref{thm:trs} of the main text: when $\hat H$ in Eq.~\eqref{eq:H_general} satisfies $g_\gamma>0$ for all channels (so Theorem~\ref{thm:convergence} guarantees trace convergence) and all slices $\hat h_\ell(\phi_\ell)$ share a physical antiunitary time-reversal symmetry $\Theta$ with $\Theta^2=\pm I$, the configuration weight $W(\phi)$ is real and strictly positive for every real auxiliary-field configuration, making the BAFQMC simulation sign-problem-free. More generally, the same proof applies to any continuous HS family whose bosonic trace converges absolutely along the scaled path $s\phi$ ($0\le s\le1$) from a positive zero-field weight $W(0)>0$.
 
 \subsection{Number-conserving case}
 \label{app:trs_number}

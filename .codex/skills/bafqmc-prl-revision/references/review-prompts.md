@@ -5,8 +5,9 @@ separate audit for every edit.
 
 - Does the physical motivation lead naturally to the technical argument and result?
 - Can a physicist outside the immediate subfield follow the explanation?
-- Are unfamiliar concepts explained before use, with economical notation and no
-  unexplained logical jumps or opaque summary openers?
+- Are unfamiliar concepts explained before use, with economical notation, no
+  symbol collisions across sections, and no unexplained logical jumps or opaque
+  summary openers?
 - Are main-text theorems self-contained and uncluttered (each condition attached
   to the right physical object, full physical conclusion stated explicitly, no
   proof-only devices or SM-level qualifiers), section openings free of premature

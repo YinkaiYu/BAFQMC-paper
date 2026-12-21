@@ -124,14 +124,14 @@ In this Letter, we establish a unifying principle for sign-problem-free AFQMC si
 \runinsection{Bosonic auxiliary-field quantum Monte Carlo}
 We consider a general interacting bosonic Hamiltonian
 \begin{equation}
-    \hat H = \hat H_0 + \sum_\gamma \lambda_\gamma \hat O_\gamma^2,
+    \hat H = \hat H_0 + \sum_\gamma g_\gamma \hat O_\gamma^2,
     \label{eq:H_general}
 \end{equation}
-where the quadratic part $\hat H_0$ has strictly positive excitation energies ($\Tr\,\ee^{-\beta\hat H_0}<\infty$) and each $\hat O_\gamma$ is a Hermitian one-body operator. After Trotter-Suzuki discretization into $L_\tau$ imaginary-time slices of width $\Delta\tau=\beta/L_\tau$, a Hubbard-Stratonovich (HS) transformation~\cite{stratonovich1957,hubbard1959} decouples each $\lambda_\gamma>0$ channel via
+where the quadratic part $\hat H_0$ has strictly positive excitation energies ($\Tr\,\ee^{-\beta\hat H_0}<\infty$) and each $\hat O_\gamma$ is a Hermitian one-body operator. After Trotter-Suzuki discretization into $L_\tau$ imaginary-time slices of width $\Delta\tau=\beta/L_\tau$, a Hubbard-Stratonovich (HS) transformation~\cite{stratonovich1957,hubbard1959} decouples each $g_\gamma>0$ channel via
 \begin{equation}
-    \ee^{-\Delta\tau\lambda_\gamma\hat O_\gamma^2}
+    \ee^{-\Delta\tau g_\gamma\hat O_\gamma^2}
     =\int\frac{\dd\phi}{\sqrt{2\pi}}\,
-     \ee^{-\frac12\phi^2+\ii\sqrt{2\Delta\tau\lambda_\gamma}\,\phi\hat O_\gamma},
+     \ee^{-\frac12\phi^2+\ii\sqrt{2\Delta\tau g_\gamma}\,\phi\hat O_\gamma},
     \label{eq:hs_main}
 \end{equation}
 introducing independent real Gaussian auxiliary fields across all channels and time slices~\cite{SM}. For each fixed spacetime auxiliary-field configuration $\phi$, bosons evolve under one-body operators $\hat h_\ell(\phi_\ell)$, and BAFQMC evaluates the bosonic trace exactly at fixed $\phi$:
@@ -146,10 +146,10 @@ Here $L$ is the number of factors in the ordered product, $\ell$ labels the spac
 
 \begin{theorem}[Trace-convergence criterion]
 \label{thm:convergence}
-For the HS decomposition of Eq.~\eqref{eq:H_general}, the bosonic trace $W(\phi)$ in Eq.~\eqref{eq:Z_afqmc} is finite for every auxiliary-field configuration $\phi$ if and only if $\lambda_\gamma>0$ for all channels $\gamma$.
+For the HS decomposition of Eq.~\eqref{eq:H_general}, the bosonic trace $W(\phi)$ in Eq.~\eqref{eq:Z_afqmc} is finite for every auxiliary-field configuration $\phi$ if and only if $g_\gamma>0$ for all channels $\gamma$.
 \end{theorem}
 
-To see why $\lambda_\gamma>0$ is sufficient, write the full propagator as an alternating product $TV_1\cdots TV_{L_\tau}$, where $T=\ee^{-\Delta\tau\hat H_0}$ is the free slice propagator and $V_j=\prod_\gamma\ee^{\ii\sqrt{2\Delta\tau\lambda_\gamma}\,\phi_{\gamma j}\hat O_\gamma}$ collects the HS auxiliary-field factors on slice $j$. Because $\hat H_0$ has strictly positive excitation energies, $T$ is diagonal in the many-body energy eigenbasis $\{\ket{a}\}$ of $\hat H_0$ with positive eigenvalues $t_a$ whose sum $\Tr T=\sum_a t_a$ is finite. For $\lambda_\gamma>0$, the purely imaginary exponent in Eq.~\eqref{eq:hs_main} makes every $V_j$ unitary, so each matrix element obeys $|\bra{a}V_j\ket{b}|\le1$. Inserting $\{\ket{a}\}$ between successive slices immediately yields the field-independent bound $|W(\phi)|\le\sum_{a_1,\ldots,a_{L_\tau}}t_{a_1}\cdots t_{a_{L_\tau}}=(\Tr T)^{L_\tau}<\infty$, establishing that $W(\phi)$ is finite for every $\phi$. Conversely, $\lambda_\gamma>0$ is also necessary: if any channel has $\lambda_\gamma<0$, the trace diverges at large auxiliary fields. The complete proof of Theorem~\ref{thm:convergence} is given in Sec.~\ref{app:convergence_proof} of the SM~\cite{SM}.
+To see why $g_\gamma>0$ is sufficient, write the full propagator as an alternating product $TV_1\cdots TV_{L_\tau}$, where $T=\ee^{-\Delta\tau\hat H_0}$ is the free slice propagator and $V_j=\prod_\gamma\ee^{\ii\sqrt{2\Delta\tau g_\gamma}\,\phi_{\gamma j}\hat O_\gamma}$ collects the HS auxiliary-field factors on slice $j$. Because $\hat H_0$ has strictly positive excitation energies, $T$ is diagonal in the many-body energy eigenbasis $\{\ket{a}\}$ of $\hat H_0$ with positive eigenvalues $t_a$ whose sum $\Tr T=\sum_a t_a$ is finite. For $g_\gamma>0$, the purely imaginary exponent in Eq.~\eqref{eq:hs_main} makes every $V_j$ unitary, so each matrix element obeys $|\bra{a}V_j\ket{b}|\le1$. Inserting $\{\ket{a}\}$ between successive slices immediately yields the field-independent bound $|W(\phi)|\le\sum_{a_1,\ldots,a_{L_\tau}}t_{a_1}\cdots t_{a_{L_\tau}}=(\Tr T)^{L_\tau}<\infty$, establishing that $W(\phi)$ is finite for every $\phi$. Conversely, $g_\gamma>0$ is also necessary: if any channel has $g_\gamma<0$, the trace diverges at large auxiliary fields. The complete proof of Theorem~\ref{thm:convergence} is given in Sec.~\ref{app:convergence_proof} of the SM~\cite{SM}.
 
 Under trace convergence, $W(\phi)$ admits explicit closed-form Gaussian determinant formulas. The simplest case is a one-body evolution that conserves particle number. Each slice is then a bosonic quadratic form
 $\hat h_\ell(\phi_\ell)=\hat{\bb a}^+B_\ell(\phi_\ell)\hat{\bb a}$, where
@@ -181,7 +181,7 @@ The central question is identifying the conditions that guarantee a positive rea
 
 \begin{theorem}[Sign-problem-free criterion]
 \label{thm:trs}
-Assume that $\hat H$ in Eq.~\eqref{eq:H_general} satisfies $\lambda_\gamma>0$ for all channels and all slices $\hat h_\ell(\phi_\ell)$ in Eq.~\eqref{eq:Z_afqmc} share a time-reversal symmetry $\Theta$ with $\Theta^2=\pm I$. Then the configuration weight $W(\phi)$ is real and strictly positive for every auxiliary-field configuration, so the BAFQMC simulation is sign-problem-free.
+Assume that $\hat H$ in Eq.~\eqref{eq:H_general} satisfies $g_\gamma>0$ for all channels and all slices $\hat h_\ell(\phi_\ell)$ in Eq.~\eqref{eq:Z_afqmc} share a time-reversal symmetry $\Theta$ with $\Theta^2=\pm I$. Then the configuration weight $W(\phi)$ is real and strictly positive for every auxiliary-field configuration, so the BAFQMC simulation is sign-problem-free.
 \end{theorem}
 
 Consider first the particle-number-conserving case $\hat h_\ell=\hat{\bb a}^+B_\ell\hat{\bb a}$, where Eq.~\eqref{eq:trace_formula_number} expresses the weight in terms of the eigenvalues $\lambda$ of $\mc B(\phi)$ as $W(\phi)=\det[I_N-\mc B(\phi)]^{-1}=\prod_\lambda(1-\lambda)^{-1}$. By Theorem~\ref{thm:convergence}, trace convergence requires every eigenvalue to lie inside the unit disk, $|\lambda|<1$. Every real eigenvalue therefore satisfies $-1<\lambda<1$ and contributes a positive factor $1-\lambda>0$ to $\det[I_N-\mc B(\phi)]$. Meanwhile, the shared TRS acts as $U^\hc\overline{\mc B}U=\mc B$ with unitary $U$, so $\mc B$ and $\overline{\mc B}$ share the same spectrum, pairing every nonreal eigenvalue $\lambda$ with its complex conjugate $\overline\lambda$ to contribute $(1-\lambda)(1-\overline\lambda)=|1-\lambda|^2>0$. Hence $\det[I_N-\mc B(\phi)]>0$ and $W(\phi)>0$ for both $\Theta^2=+I$ and $\Theta^2=-I$.
@@ -194,7 +194,7 @@ The same TRS protection extends to general paired Hamiltonians described by Eq.~
 \end{equation}
 Because trace convergence keeps $W(s\phi)$ finite everywhere on $0\le s\le1$, Eq.~\eqref{eq:trs_squared_main} forbids $(-1)^N\det[I_{2N}-\mc M(s\phi)]$ from vanishing. Since $W(0)>0$ makes this factor positive at $s=0$, it stays strictly positive throughout $0\le s\le1$. Continuity of the convergent Gaussian trace then locks $W(s\phi)$ onto the positive square-root branch of Eq.~\eqref{eq:trace_formula_main} selected by $W(0)>0$, establishing $W(\phi)>0$ regardless of whether $\Theta^2=+I$ or $-I$. Detailed proofs and an example showing that TRS cannot be omitted are provided in Sec.~\ref{app:trs_proof} of the SM~\cite{SM}.
 
-Together, Theorems~\ref{thm:convergence} and~\ref{thm:trs} provide a direct blueprint for constructing sign-problem-free bosonic models: decompose $\hat H$ in Eq.~\eqref{eq:H_general} into channels with $\lambda_\gamma>0$ and identify an antiunitary TRS $\Theta$ ($\Theta^2=\pm I$) leaving $\hat H_0$ invariant while reversing each $\hat O_\gamma$, $\Theta\hat O_\gamma\Theta^{-1}=-\hat O_\gamma$, so that every imaginary HS coupling $\ii\hat O_\gamma$ remains invariant. Theorem~\ref{thm:convergence} then guarantees a finite trace for every configuration, and Theorem~\ref{thm:trs} ensures strictly positive weights $W(\phi)>0$ even on strongly frustrated lattices, defining the sign-free regime in Fig.~\ref{fig:schematic}.
+Together, Theorems~\ref{thm:convergence} and~\ref{thm:trs} provide a direct blueprint for constructing sign-problem-free bosonic models: decompose $\hat H$ in Eq.~\eqref{eq:H_general} into channels with $g_\gamma>0$ and identify an antiunitary TRS $\Theta$ ($\Theta^2=\pm I$) leaving $\hat H_0$ invariant while reversing each $\hat O_\gamma$, $\Theta\hat O_\gamma\Theta^{-1}=-\hat O_\gamma$, so that every imaginary HS coupling $\ii\hat O_\gamma$ remains invariant. Theorem~\ref{thm:convergence} then guarantees a finite trace for every configuration, and Theorem~\ref{thm:trs} ensures strictly positive weights $W(\phi)>0$ even on strongly frustrated lattices, defining the sign-free regime in Fig.~\ref{fig:schematic}.
 
 \begin{figure*}[t]
     \centering
