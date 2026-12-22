@@ -119,9 +119,7 @@ Here $\langle ij\rangle$ denotes nearest-neighbor bonds, $t$ is the hopping ampl
 
 Figure 2 compares BAFQMC with finite-temperature exact diagonalization (ED) on a $3\times3$ triangular lattice with periodic boundary conditions. We scan $U$ at $\Delta=0$, then scan $\Delta$ at $U=1$. The BAFQMC results coincide with ED within statistical errors for the density, energy, and both structure factors. These benchmarks establish the reliability of BAFQMC.
 
-Another important application of our criterion is odd-parity bosonic pairing. Bose exchange symmetry yields the flavor-singlet antisymmetric pair $\hat b_i^+\hat c_j^+-\hat b_j^+\hat c_i^+$, which is central to finite-momentum superfluidity in $p$-wave resonant Bose gases and to the singlet bonds in Schwinger-boson theories of quantum spin liquids. Because this odd-parity channel preserves $\Theta^2=\pm I$ TRS alongside repulsive bond interactions, BAFQMC opens unbiased access to frustrated odd-parity bosonic and spin-liquid models [SM].
-
-We construct additional sign-problem-free interacting bosonic models in the SM, including bosons in opposite magnetic fluxes and pairing-induced chiral bands on the kagome lattice. Together, these examples demonstrate that our framework opens unbiased, numerically exact access to artificial gauge fields, frustrated superfluidity, unconventional bosonic pairing, and interacting topological bosonic matter.
+Beyond this benchmark, we construct additional sign-problem-free interacting bosonic models in the SM, including bosons in opposite magnetic fluxes, pairing-induced chiral bands on the kagome lattice, and flavor-singlet odd-parity pairing relevant to $p$-wave Bose gases and Schwinger-boson theories of quantum spin liquids. Together, these examples demonstrate that our framework opens unbiased, numerically exact access to artificial gauge fields, frustrated superfluidity, unconventional bosonic pairing, and interacting topological bosonic matter.
 
 ---
 
