@@ -73,23 +73,15 @@ For a repulsive channel, $g_\gamma>0$, a real Gaussian field instead couples to 
 \end{equation}
 In both channels, the interaction is replaced by a one-body coupling to the real field $\phi_{\gamma\ell}$. At fixed fields, the decoupled interaction factors and $\ee^{-\Delta\tau\hat H_0}$ form the quadratic evolution whose bosonic trace is $W(\phi)$. Integrating this weight over all fields with the product Gaussian measure $P_{\rm HS}(\phi)$ gives the partition function in Eq.~\eqref{eq:Z_afqmc}. Here $\phi$ denotes the complete auxiliary-field configuration. In Sec.~\ref{app:convergence_proof}, we prove that for such single-channel Hermitian HS decompositions, a thermally stable $\hat H_0$ together with repulsive channels ($g_\gamma\ge0$, yielding anti-Hermitian auxiliary-field couplings) is both necessary and sufficient for absolute trace convergence across all real field configurations.
 
-For the two-flavor model in Eq.~\eqref{eq:benchmark_pairing}, the repulsive relative-density interaction $U(\hat n_{b,i}-\hat n_{c,i})^2$, with $U\ge0$, is decoupled using a real field $\varphi_{i\ell}$. Equation~\eqref{eq:hs_repulsive} gives
+For the two-flavor model in Eq.~\eqref{eq:benchmark_pairing}, the repulsive relative-density interaction $U(\hat n_{b,i}-\hat n_{c,i})^2$ ($U\ge0$) is decoupled using a real field $\varphi_{i\ell}$. Equation~\eqref{eq:hs_repulsive} gives
 \begin{equation}
     \ee^{-\Delta\tau U(\hat n_{b,i}-\hat n_{c,i})^2}
     =
     \int \frac{\dd\varphi_{i\ell}}{\sqrt{2\pi}}\,
-    \ee^{-\varphi_{i\ell}^2/2+\ii\alpha_1\varphi_{i\ell}(\hat n_{b,i}-\hat n_{c,i})},
-    \qquad
-    \alpha_1=\sqrt{2\Delta\tau U}.
-\label{eq:benchmark_hs_relative}
+    \ee^{-\varphi_{i\ell}^2/2+\ii\sqrt{2\Delta\tau U}\,\varphi_{i\ell}(\hat n_{b,i}-\hat n_{c,i})}.
+    \label{eq:benchmark_hs_relative}
 \end{equation}
-At fixed fields, the onsite potentials are
-\begin{equation}
-    v_{b,i\ell}=\ii\alpha_1\varphi_{i\ell},\qquad
-    v_{c,i\ell}=-\ii\alpha_1\varphi_{i\ell}.
-    \label{eq:benchmark_hs_potentials}
-\end{equation}
-These coefficients enter the dimensionless onsite generator $\sum_i(v_{b,i\ell}\hat n_{b,i}+v_{c,i\ell}\hat n_{c,i})$. The relative-density field gives opposite imaginary shifts, ensuring $v_{c,i\ell}=\overline{v_{b,i\ell}}$. For grand-canonical sampling with $\hat H-\mu\hat N$, the chemical potential adds $+\Delta\tau\mu\sum_i(\hat n_{b,i}+\hat n_{c,i})$ to the generator.
+At fixed fields, the two flavors experience opposite imaginary onsite potentials $\pm\ii\sqrt{2\Delta\tau U}\,\varphi_{i\ell}$, which are exact complex conjugates. For grand-canonical sampling with $\hat H-\mu\hat N$, the chemical potential adds $+\Delta\tau\mu\sum_i(\hat n_{b,i}+\hat n_{c,i})$ to each slice generator.
 
 \section{Number-conserving Gaussian formalism}
 \label{app:number_conserving_gaussian}
@@ -238,16 +230,12 @@ The local potential change modifies correlations throughout the system through t
 
 \emph{Two-flavor realization.} The two-flavor algorithm~\cite{bafqmc_code} uses the relative-density channel of Sec.~\ref{app:hs_general}. The number-conserving main-text model sets $\Delta=0$. The two flavors experience complex-conjugate HS potentials, and the quadratic terms entering each slice are
 \begin{equation}
-\begin{aligned}
     \hat h_\ell^{(0)}
-    ={}&\sum_{ij}\hat b_i^+K_{ij}\hat b_j
-       +\sum_i v_{b,i\ell}\hat n_{b,i}\\
-       &+\sum_{ij}\hat c_i^+K_{ij}\hat c_j
-       +\sum_i v_{c,i\ell}\hat n_{c,i},
-\end{aligned}
+    =\sum_{ij}K_{ij}(\hat b_i^+\hat b_j+\hat c_i^+\hat c_j)
+     +\ii\sqrt{2\Delta\tau U}\sum_i\varphi_{i\ell}(\hat n_{b,i}-\hat n_{c,i}),
     \label{eq:number_benchmark_slice}
 \end{equation}
-where the real matrix $K$ contains the hopping and chemical-potential contributions, including their imaginary-time step. The potentials $v_{b,i\ell}=\ii\alpha_1\varphi_{i\ell}$ and $v_{c,i\ell}=\overline{v_{b,i\ell}}$ follow from Eq.~\eqref{eq:benchmark_hs_relative}.
+where the real matrix $K$ contains the hopping and chemical-potential contributions, including their imaginary-time step, and the onsite term follows from Eq.~\eqref{eq:benchmark_hs_relative}.
 
 On a lattice of $N_s$ sites, the two flavors contain $N=2N_s$ modes, and each flavor propagates in an $N_s$-dimensional single-particle space. Let $\ee^{B_{b,\ell}}$ and $\ee^{B_{c,\ell}}$ denote the ordered products of kinetic and onsite propagators on one slice. For local updates, choose the equal-time cut immediately before the onsite factor, so that its change acts by left multiplication. The cyclic products are
 \begin{equation}
@@ -272,7 +260,7 @@ The real hopping and conjugate onsite potentials imply $\ee^{B_{c,\ell}}=\overli
 \end{equation}
 It is therefore sufficient to evaluate and stabilize the $b$-flavor propagation matrix and Green function. The corresponding $c$-flavor quantities follow by complex conjugation.
 
-A local field proposal $\varphi_{i\ell}\to\varphi_{i\ell}'$ multiplies the $b$-flavor onsite propagator by $1+\delta_b$, with $\delta_b=\ee^{\ii\alpha_1(\varphi_{i\ell}'-\varphi_{i\ell})}-1$. The resulting single-flavor weight ratio is
+A local field proposal $\varphi_{i\ell}\to\varphi_{i\ell}'$ multiplies the $b$-flavor onsite propagator by $1+\delta_b$, with $\delta_b=\ee^{\ii\sqrt{2\Delta\tau U}(\varphi_{i\ell}'-\varphi_{i\ell})}-1$. The resulting single-flavor weight ratio is
 \begin{equation}
     r_b=\left[1+\delta_b(1-(G_{b,\ell})_{ii})\right]^{-1}.
     \label{eq:single_flavor_local_ratio}
@@ -586,12 +574,12 @@ $[I_{2N}-(I_{2N}-\mc M_\ell)^{-1}](I_{2N}-\mc M_\ell)=-\mc M_\ell$. Substituting
 \end{equation}
 The square root inherits the sign fixed for each full weight in Sec.~\ref{app:trace_paired}. In the paired benchmarks, the trace-convergence and sign-problem-free criteria established in Secs.~\ref{app:convergence_proof}--\ref{app:benchmark_details} ensure that $W$ and $W'$ are strictly positive, fixing the positive ratio. The identity update, $\Delta_\ell=0$ and $\delta\xi_\ell=0$, gives $W'/W=1$.
 
-\emph{Onsite density updates.} A local proposal for the relative-density field acts on the four onsite Nambu components $\hat\chi_i=(\hat b_i,\hat c_i,\hat b_i^+,\hat c_i^+)^\trans$, even when the propagation between updates includes pairing. With $\lambda_{1,i\ell}=\ii\alpha_1\varphi_{i\ell}$ from Eq.~\eqref{eq:benchmark_hs_relative}, the onsite potentials are $v_{b,i\ell}=\lambda_{1,i\ell}$ and $v_{c,i\ell}=-\lambda_{1,i\ell}$. In the Nambu representation, a density coefficient multiplies $\hat n+\frac12$, as in Eq.~\eqref{eq:block_form_h}. Here the two normal-ordering constants cancel,
+\emph{Onsite density updates.} A local proposal for the relative-density field acts on the four onsite Nambu components $\hat\chi_i=(\hat b_i,\hat c_i,\hat b_i^+,\hat c_i^+)^\trans$, even when the propagation between updates includes pairing. From Eq.~\eqref{eq:benchmark_hs_relative}, the relative-density coupling assigns opposite imaginary potentials $\pm\ii\sqrt{2\Delta\tau U}\,\varphi_{i\ell}$ to the two flavors. In the Nambu representation, a density coefficient multiplies $\hat n+\frac12$, as in Eq.~\eqref{eq:block_form_h}. Here the two normal-ordering constants cancel,
 \begin{equation}
-    \lambda_{1,i\ell}(\hat n_{b,i}-\hat n_{c,i})
+    \hat n_{b,i}-\hat n_{c,i}
     =
-    \lambda_{1,i\ell}\left(\hat n_{b,i}+\frac12\right)
-    -\lambda_{1,i\ell}\left(\hat n_{c,i}+\frac12\right).
+    \left(\hat n_{b,i}+\frac12\right)
+    -\left(\hat n_{c,i}+\frac12\right).
     \label{eq:nambu_hs_constant}
 \end{equation}
 A local field proposal therefore has $\delta\xi_\ell=0$.
@@ -641,15 +629,14 @@ In components,
     \rho,\sigma\in\mathcal I.
     \label{eq:paired_local_block}
 \end{equation}
-A density field rescales each onsite operator, with inverse factors for creation and annihilation. Thus $D_i$ is diagonal in this basis. For a local $U$ update $\varphi_{i\ell}\to\varphi_{i\ell}'$ with $\delta\lambda_1=\ii\alpha_1(\varphi_{i\ell}'-\varphi_{i\ell})$,
+A density field rescales each onsite operator, with inverse factors for creation and annihilation. Thus $D_i$ is diagonal in this basis. For a local $U$ update $\varphi_{i\ell}\to\varphi_{i\ell}'$ with $\Delta\varphi=\varphi_{i\ell}'-\varphi_{i\ell}$,
 \begin{equation}
-    D_i=
-    \begin{pmatrix}
-        \ee^{\delta\lambda_1}-1&0&0&0\\
-        0&\ee^{-\delta\lambda_1}-1&0&0\\
-        0&0&\ee^{-\delta\lambda_1}-1&0\\
-        0&0&0&\ee^{\delta\lambda_1}-1
-    \end{pmatrix}.
+    D_i=\diag\!\left(
+        \ee^{\ii\sqrt{2\Delta\tau U}\Delta\varphi}-1,\;
+        \ee^{-\ii\sqrt{2\Delta\tau U}\Delta\varphi}-1,\;
+        \ee^{-\ii\sqrt{2\Delta\tau U}\Delta\varphi}-1,\;
+        \ee^{\ii\sqrt{2\Delta\tau U}\Delta\varphi}-1
+    \right).
 \end{equation}
 The determinant contribution to a local proposal is $(\det P_i)^{-1/2}$, with the positive square root fixed by the sign-problem-free criterion. Combining it with the Gaussian HS measure gives the full local Metropolis ratio
 \begin{equation}
@@ -1207,9 +1194,9 @@ For all benchmarks, we measure the density $\rho=\langle\hat N\rangle/N_s$, the 
 \end{align}
 Here $r_i$ is the position of site $i$.
 
-We first consider the number-conserving benchmark, with $\Delta=0$. For each real auxiliary-field configuration, the two flavors experience complex-conjugate potentials, $v_{b,i\ell}=\ii\alpha_1\varphi_{i\ell}$ and $v_{c,i\ell}=\overline{v_{b,i\ell}}$, while their hopping and chemical-potential terms are identical. Every slice is therefore invariant under both $\Theta=\ii\sigma_y\mc K$ ($\Theta^2=-I$) and $\Theta=\sigma_x\mc K$ ($\Theta^2=+I$), so Theorem~\ref{thm:trs} guarantees $W(\phi)>0$. Physically, the fixed-field $b$ and $c$ evolutions are exact complex conjugates. Their configuration weights and equal-time Green functions obey $W_c=\overline{W_b}$ and $G_c=\overline{G_b}$, so the full weight factorizes directly as $W=W_bW_c=|W_b|^2>0$. We evaluate only the $b$-flavor propagation and reconstruct the $c$-flavor weight factor and Green function by complex conjugation. The repulsive relative-density benchmark in Fig.~\ref{fig:benchmark} uses $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-3.5$, with $U$ varied. The BAFQMC results agree with finite-temperature exact diagonalization within statistical errors for all observables.
+We first consider the number-conserving benchmark, with $\Delta=0$. For each real auxiliary-field configuration, the two flavors experience opposite imaginary potentials, $\pm\ii\sqrt{2\Delta\tau U}\,\varphi_{i\ell}$, which are complex conjugates, while their hopping and chemical-potential terms are identical. Every slice is therefore invariant under both $\Theta=\ii\sigma_y\mc K$ ($\Theta^2=-I$) and $\Theta=\sigma_x\mc K$ ($\Theta^2=+I$), so Theorem~\ref{thm:trs} guarantees $W(\phi)>0$. Physically, the fixed-field $b$ and $c$ evolutions are exact complex conjugates. Their configuration weights and equal-time Green functions obey $W_c=\overline{W_b}$ and $G_c=\overline{G_b}$, so the full weight factorizes directly as $W=W_bW_c=|W_b|^2>0$. We evaluate only the $b$-flavor propagation and reconstruct the $c$-flavor weight factor and Green function by complex conjugation. The repulsive relative-density benchmark in Fig.~\ref{fig:benchmark} uses $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-3.5$, with $U$ varied. The BAFQMC results agree with finite-temperature exact diagonalization within statistical errors for all observables.
 
-The paired benchmark in Fig.~\ref{fig:benchmark} uses $U=1$, $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-5$, with the pairing amplitude varied. The BAFQMC observables show quantitative agreement with finite-temperature exact diagonalization. Positivity is guaranteed by the $\Theta^2=+I$ antiunitary TRS $\Theta=\ee^{-\ii\theta}\sigma_x\mc K$ on the flavor doublet $(\hat b_i,\hat c_i)^\trans$, defined explicitly by $\Theta(\ii)=-\ii$, $\Theta(\hat b_i)=\ee^{-\ii\theta}\hat c_i$, $\Theta(\hat c_i)=\ee^{-\ii\theta}\hat b_i$, $\Theta(\hat b_i^+)=\ee^{\ii\theta}\hat c_i^+$, and $\Theta(\hat c_i^+)=\ee^{\ii\theta}\hat b_i^+$, where $\theta=\arg\Delta$ for $\Delta\ne0$ (and $\theta=0$ when $\Delta=0$). Antilinearity gives $\Theta^2(\hat b_i)=\ee^{\ii\theta}\ee^{-\ii\theta}\hat b_i=+\hat b_i$ and $\Theta^2(\hat c_i)=+\hat c_i$, so $\Theta^2=+I$. The pairing term transforms as $\Theta(\Delta\hat b_i^+\hat c_i^+)=\Delta^*\ee^{2\ii\theta}\hat b_i^+\hat c_i^+=\Delta\hat b_i^+\hat c_i^+$, while the hopping and chemical-potential terms are invariant and $\hat n_{b,i}-\hat n_{c,i}$ changes sign. Combined with the reversal of $\ii$, the anti-Hermitian HS coupling $\ii\alpha_1\varphi_{i\ell}(\hat n_{b,i}-\hat n_{c,i})$ is invariant on every slice. Together with the trace convergence established below, Theorem~\ref{thm:trs} guarantees $W(\phi)>0$ for every configuration.
+The paired benchmark in Fig.~\ref{fig:benchmark} uses $U=1$, $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-5$, with the pairing amplitude varied. The BAFQMC observables show quantitative agreement with finite-temperature exact diagonalization. Positivity is guaranteed by the $\Theta^2=+I$ antiunitary TRS $\Theta=\ee^{-\ii\theta}\sigma_x\mc K$ on the flavor doublet $(\hat b_i,\hat c_i)^\trans$, defined explicitly by $\Theta(\ii)=-\ii$, $\Theta(\hat b_i)=\ee^{-\ii\theta}\hat c_i$, $\Theta(\hat c_i)=\ee^{-\ii\theta}\hat b_i$, $\Theta(\hat b_i^+)=\ee^{\ii\theta}\hat c_i^+$, and $\Theta(\hat c_i^+)=\ee^{\ii\theta}\hat b_i^+$, where $\theta=\arg\Delta$ for $\Delta\ne0$ (and $\theta=0$ when $\Delta=0$). Antilinearity gives $\Theta^2(\hat b_i)=\ee^{\ii\theta}\ee^{-\ii\theta}\hat b_i=+\hat b_i$ and $\Theta^2(\hat c_i)=+\hat c_i$, so $\Theta^2=+I$. The pairing term transforms as $\Theta(\Delta\hat b_i^+\hat c_i^+)=\Delta^*\ee^{2\ii\theta}\hat b_i^+\hat c_i^+=\Delta\hat b_i^+\hat c_i^+$, while the hopping and chemical-potential terms are invariant and $\hat n_{b,i}-\hat n_{c,i}$ changes sign. Combined with the reversal of $\ii$, the anti-Hermitian HS coupling $\ii\sqrt{2\Delta\tau U}\,\varphi_{i\ell}(\hat n_{b,i}-\hat n_{c,i})$ is invariant on every slice. Together with the trace convergence established below, Theorem~\ref{thm:trs} guarantees $W(\phi)>0$ for every configuration.
 
 For both benchmarks, with $U\ge0$ and either $\Delta=0$ or finite pairing, we verify the conditions of Theorem~\ref{thm:convergence}. Let $\hat K_0$ denote the hopping, pairing, and chemical-potential terms in $\hat H-\mu\hat N$. The triangular-lattice dispersion is $\epsilon_{\bb k}=t|1+\ee^{\ii\bb k\cdot\bb a_1}+\ee^{\ii\bb k\cdot\bb a_2}|^2-3t\ge-3t$. Thus $\mu<-3t-|\Delta|$ makes all Bogoliubov excitation energies $\omega_{\bb k}=\sqrt{(\epsilon_{\bb k}-\mu)^2-|\Delta|^2}$ strictly positive, yielding a finite free thermal trace for every $\Delta\tau>0$,
 \begin{equation}
