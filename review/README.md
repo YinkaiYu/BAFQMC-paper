@@ -24,9 +24,8 @@ agent session.
    (`pdf/main-diff-round.pdf` and `pdf/main-diff-main.pdf`), and regenerate
    `review/main.md` and `review/SM.md` with
    `python scripts/sync-review.py` before committing.
-   The generator highlights modified and newly added blocks relative to `main`
-   (or `arxiv-v1` when on `main`) using colored GitHub-style alerts and KaTeX
-   badges so reviewers can focus directly on changed passages.
+   The generator highlights changed blocks relative to `main` (or `arxiv-v1`
+   when on `main`) in blue `[!NOTE]` boxes while leaving unchanged text plain.
 3. **Use standard LaTeX/KaTeX only.** Never copy custom TeX macros from
    `main.tex` (such as `\ee`, `\ii`, `\dd`, `\Tr`, `\mc`, `\bb`, `\hc`,
    `\trans`, `\ket`, `\bra`, `\Eq`, `\Fig`) into `review/*.md`. Write standard

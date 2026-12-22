@@ -11,15 +11,12 @@ alerts and KaTeX status badges.
 from __future__ import annotations
 
 import argparse
-import difflib
 import pathlib
 import re
 import subprocess
 import sys
 
-BADGE_MOD = r"$\colorbox{#FEF3C7}{\textcolor{#92400E}{\textsf{\small MODIFIED}}}$"
-BADGE_NEW = r"$\colorbox{#DCFCE7}{\textcolor{#166534}{\textsf{\small NEW}}}$"
-BADGE_MIX = r"$\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small UPDATED}}}$"
+BADGE_DIFF = r"$\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$"
 
 
 def git_output(repo: pathlib.Path, *args: str) -> str:
@@ -283,37 +280,12 @@ def sanitize_math_lines_for_blockquote(lines: list[str]) -> list[str]:
     return out
 
 
-def classify_unit(
-    norm_tex: str,
-    base_set: set[str],
-    base_list: list[str],
-    in_new_section: bool = False,
-) -> str:
-    if norm_tex in base_set:
-        return "SAME"
-    if in_new_section:
-        return "NEW"
-    best = 0.0
-    nlen = len(norm_tex)
-    sm = difflib.SequenceMatcher(None, norm_tex, "")
-    for b in base_list:
-        blen = len(b)
-        if blen == 0:
-            continue
-        ratio_ub = 2.0 * min(nlen, blen) / (nlen + blen)
-        if ratio_ub <= best:
-            continue
-        sm.set_seq2(b)
-        if sm.quick_ratio() <= best:
-            continue
-        sim = sm.ratio()
-        if sim > best:
-            best = sim
-    return "MODIFIED" if best >= 0.55 else "NEW"
+def is_unchanged(norm_tex: str, base_set: set[str]) -> bool:
+    return norm_tex in base_set
 
 
-def blockquote_alert(alert_type: str, blocks_md: list[str]) -> str:
-    lines = [f"> [!{alert_type}]"]
+def blockquote_alert(blocks_md: list[str]) -> str:
+    lines = ["> [!NOTE]"]
     for idx, blk in enumerate(blocks_md):
         if idx > 0:
             lines.append(">")
@@ -323,8 +295,8 @@ def blockquote_alert(alert_type: str, blocks_md: list[str]) -> str:
 
 
 def group_and_render_section_items(items: list[dict]) -> list[str]:
-    """Render items within a single section/subsection, grouping contiguous
-    changed items into one GitHub Alert box (never consecutive, never nested).
+    """Render items within a single section/subsection: plain for unchanged,
+    single blue [!NOTE] alert box for each contiguous changed run.
     """
     out: list[str] = []
     run: list[dict] = []
@@ -332,25 +304,7 @@ def group_and_render_section_items(items: list[dict]) -> list[str]:
     def flush_run() -> None:
         if not run:
             return
-        # Check if any non-equation item exists for alert color choice
-        statuses = {it["status"] for it in run if it["kind"] != "eq"} or {
-            it["status"] for it in run
-        }
-        if statuses == {"NEW"}:
-            alert_type = "TIP"
-        elif statuses == {"MODIFIED"}:
-            alert_type = "WARNING"
-        else:
-            alert_type = "NOTE"
-
-        blocks_md: list[str] = []
-        for it in run:
-            badge = BADGE_NEW if it["status"] == "NEW" else BADGE_MOD
-            if it["kind"] == "eq":
-                blocks_md.append(it["md"])
-            else:
-                blocks_md.append(f"{badge} {it['md']}")
-        out.append(blockquote_alert(alert_type, blocks_md))
+        out.append(blockquote_alert([it["md"] for it in run]))
         run.clear()
 
     for it in items:
@@ -358,15 +312,14 @@ def group_and_render_section_items(items: list[dict]) -> list[str]:
             flush_run()
             out.append(it["md"])
             continue
-        if it["status"] == "SAME":
+        if it["changed"]:
+            run.append(it)
+        else:
             flush_run()
             if it["kind"] in ("theorem", "figure"):
-                # Keep original clean quote style for unchanged theorems/figures
                 out.append("> " + it["md"])
             else:
                 out.append(it["md"])
-        else:
-            run.append(it)
 
     flush_run()
     return out
@@ -725,45 +678,28 @@ def parse_sm_units(tex: str, labels: dict[str, str] | None, bibcites: dict[str, 
     return sections, eq_num, label_checks
 
 
-def extract_sm_section_titles(tex: str) -> set[str]:
-    titles: set[str] = set()
-    for m in re.finditer(r"\\(?:sub)?section\{([^}]+)\}", tex):
-        titles.add(re.sub(r"\s+", " ", m.group(1)).strip().lower())
-    return titles
-
-
 def annotate_sections(
     sections: list[dict],
     base_units: list[str],
-    base_titles: set[str] | None = None,
-) -> tuple[int, int, int]:
+) -> tuple[int, int]:
     base_set = set(base_units)
     n_same = 0
-    n_mod = 0
-    n_new = 0
+    n_changed = 0
     for sec in sections:
-        sec_statuses: set[str] = set()
-        raw_t = re.sub(r"^[IVX]+(?:\.[A-Z])?\.\s*", "", sec["title"]).strip().lower()
-        in_new_sec = (
-            base_titles is not None
-            and raw_t not in base_titles
-            and not any(difflib.SequenceMatcher(None, raw_t, bt).ratio() >= 0.72 for bt in base_titles)
-        )
+        has_diff = False
         for it in sec["items"]:
             if it["kind"] == "table_raw":
-                it["status"] = "NEW"
+                it["changed"] = True
                 continue
-            st = classify_unit(it["norm"], base_set, base_units, in_new_section=in_new_sec)
-            it["status"] = st
-            sec_statuses.add(st)
-            if st == "SAME":
-                n_same += 1
-            elif st == "MODIFIED":
-                n_mod += 1
+            changed = not is_unchanged(it["norm"], base_set)
+            it["changed"] = changed
+            if changed:
+                n_changed += 1
+                has_diff = True
             else:
-                n_new += 1
-        sec["statuses"] = sec_statuses
-    return n_same, n_mod, n_new
+                n_same += 1
+        sec["has_diff"] = has_diff
+    return n_same, n_changed
 
 
 def render_document(
@@ -773,33 +709,18 @@ def render_document(
     sections: list[dict],
     base_ref: str,
     base_sha: str,
-    counts: tuple[int, int, int],
+    counts: tuple[int, int],
 ) -> tuple[str, str]:
-    n_same, n_mod, n_new = counts
+    n_same, n_changed = counts
     legend = (
-        f"**Diff highlight baseline:** `{base_ref}` (`{base_sha}`) — "
-        f"{n_mod} modified {BADGE_MOD}, {n_new} new {BADGE_NEW}, {n_same} unchanged blocks.\n"
-        f"- **Plain text**: unchanged relative to `{base_ref}`.\n"
-        f"- **Amber alert box** ({BADGE_MOD}): modified relative to `{base_ref}`.\n"
-        f"- **Green alert box** ({BADGE_NEW}): newly added or substantially rewritten relative to `{base_ref}`.\n"
-        f"- **Blue alert box** ({BADGE_MIX}): contiguous section containing both modified and new blocks."
+        f"**Diff highlight vs `{base_ref}` (`{base_sha}`):** "
+        f"blue box = changed ({n_changed} blocks), plain text = unchanged ({n_same} blocks)."
     )
 
-    # Build TOC with per-section diff badges
     toc_lines = ["## Review Map", ""]
     for sec in sections:
         indent = "" if sec["level"] == 1 else "  "
-        sts = sec["statuses"]
-        if not sts or sts == {"SAME"}:
-            badge = ""
-        elif "SAME" not in sts and sts == {"NEW"}:
-            badge = f" {BADGE_NEW}"
-        elif "NEW" not in sts:
-            badge = f" {BADGE_MOD}"
-        elif "MODIFIED" not in sts and "SAME" in sts:
-            badge = f" {BADGE_NEW}"
-        else:
-            badge = f" {BADGE_MIX}"
+        badge = f" {BADGE_DIFF}" if sec["has_diff"] else ""
         toc_lines.append(f"{indent}- {sec['title']}{badge}")
     toc_md = "\n".join(toc_lines)
 
@@ -921,9 +842,8 @@ def main() -> int:
     sm_new_tex = (repo / "SM.tex").read_text(encoding="utf-8")
     sm_old_tex = git_output(repo, "show", f"{base_ref}:SM.tex")
     sm_base_units = parse_sm_units(sm_old_tex, None, None)
-    sm_base_titles = extract_sm_section_titles(sm_old_tex)
     sm_sections, sm_eqs, sm_labels = parse_sm_units(sm_new_tex, labels, bibcites)
-    sm_counts = annotate_sections(sm_sections, sm_base_units, sm_base_titles)
+    sm_counts = annotate_sections(sm_sections, sm_base_units)
 
     sm_repo_md, sm_art_md = render_document(
         title="Supplemental Material: Sign-problem-free Bosonic Auxiliary Field Quantum Monte Carlo",
@@ -954,11 +874,11 @@ def main() -> int:
     (repo / "review" / "SM.md").write_bytes(sm_repo_md.encode("utf-8"))
     print(
         f"review/main.md: {main_eqs} eqs | vs {base_ref} ({base_sha}): "
-        f"{main_counts[1]} modified, {main_counts[2]} new, {main_counts[0]} unchanged"
+        f"{main_counts[1]} changed, {main_counts[0]} unchanged"
     )
     print(
         f"review/SM.md:   S{sm_eqs} eqs ({sm_labels} labels verified) | vs {base_ref} ({base_sha}): "
-        f"{sm_counts[1]} modified, {sm_counts[2]} new, {sm_counts[0]} unchanged"
+        f"{sm_counts[1]} changed, {sm_counts[0]} unchanged"
     )
 
     if args.artifact_dir:
