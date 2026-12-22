@@ -1038,7 +1038,7 @@ At the starting point $s=0$, $W(0)>0$ together with Eq.~\eqref{eq:trs_squared_sm
 \end{equation}
 with the positive square root. This completes the proof of Theorem~\ref{thm:trs}.
 
-\subsection{Necessity of TRS and direct factorized special cases}
+\subsection{Necessity of TRS, comparison with fermionic AFQMC, and special cases}
 \label{app:trs_minimality}
 
 Time-reversal symmetry cannot be omitted: without TRS, trace convergence alone allows complex weights even when $W(0)>0$. A single number-conserving mode with
@@ -1050,6 +1050,47 @@ Time-reversal symmetry cannot be omitted: without TRS, trace convergence alone a
     \label{eq:trs_no_trs_counterexample}
 \end{equation}
 satisfies $|\mc B(\phi)|=\ee^{-\epsilon}<1$ for all $\phi\in\mathbb R$ (so the occupation sum converges absolutely everywhere) and $W(0)=(1-\ee^{-\epsilon})^{-1}>0$, yet at $\phi=\pi/2$ yields $W(\pi/2)=(1+\ii\ee^{-\epsilon})/(1+\ee^{-2\epsilon})$, which has a nonzero imaginary part.
+
+It is illuminating to contrast Theorem~\ref{thm:trs} with the TRS classification of sign-problem-free fermionic AFQMC in the general paired (Majorana/Nambu) representation~\cite{li2016prl}, as summarized in Table~\ref{tab:trs_boson_fermion}. For fermions, the Gaussian trace yields a determinant $\det[I_N+\mc B(\phi)]$ (or a Pfaffian when pairing is present), which can vanish continuously and change sign as the auxiliary fields vary. Preventing sign changes in general paired fermionic systems therefore requires at least two pairwise anticommuting TRSs, selecting the Kramers class $\{-,-\}$ (where the product $Q=\Theta_1\Theta_2$ enforces particle-number conservation, recovering the single-$\Theta^2=-I$ Kramers criterion~\cite{wu2005prb}) and the Majorana class $\{+,-\}$, while $\{+\}$, $\{-\}$, $\{+,+\}$, and $\{+,+,+\}$ remain sign-problematic~\cite{li2016prl}. For bosons, once trace convergence (Theorem~\ref{thm:convergence}) holds, the Gaussian trace involves the \emph{inverse} determinant, so the determinant cannot cross zero without the trace diverging. Consequently, any single shared TRS of either sign ($\{+\}$ or $\{-\}$, i.e., $\Theta^2=\pm I$) already suffices to enforce strictly positive weights, making every symmetry class with $n\ge1$ TRSs sign-problem-free.
+
+\begin{table}[ht]
+    \caption{\textbf{Comparison of time-reversal symmetry classes for sign-problem-free bosonic and fermionic AFQMC in the general paired (Nambu/Majorana) representation.} Each sign denotes $\Theta_a^2=\pm I$ for pairwise anticommuting TRSs shared by all imaginary-time slices. In trace-convergent BAFQMC (Theorems~\ref{thm:convergence} and~\ref{thm:trs}), a single TRS of either sign ($\{+\}$ or $\{-\}$) already guarantees strictly positive weights, rendering all classes with $n\ge1$ TRSs sign-problem-free. By contrast, in general paired fermionic AFQMC~\cite{li2016prl}, preventing zero crossings requires at least two anticommuting TRSs (the Kramers class $\{-,-\}$ or the Majorana class $\{+,-\}$); unlisted fermionic classes admit negative weights.}
+    \label{tab:trs_boson_fermion}
+    \vspace{8pt}
+    {\fontencoding{T1}\sffamily
+    \begin{tikzpicture}[x=0.84\linewidth,y=1pt,
+        every node/.style={inner sep=0pt,outer sep=0pt,font=\sffamily\footnotesize,align=center},
+        heading/.style={text=white,font=\sffamily\bfseries\footnotesize,align=center},
+        fundamental/.style={text=TRSAccent,font=\sffamily\bfseries\footnotesize,align=center}]
+        \begin{scope}
+            \clip[rounded corners=2pt] (0,0) rectangle (1,-142);
+            \fill[TRSHeader]    (0,0)          rectangle (1,-24);
+            \fill[TRSRowLight]  (0,-24)        rectangle (1,-42);
+            \fill[TRSRowShade]  (0,-42)        rectangle (1,-66);
+            \fill[TRSRowLight]  (0,-66)        rectangle (1,-92);
+            \fill[TRSRowShade]  (0,-92)        rectangle (1,-124);
+            \fill[TRSRowLight]  (0,-124)       rectangle (1,-142);
+            \node[heading] at (0.14,-12) {No.\ of TRS};
+            \node[heading] at (0.45,-12) {Bosonic sign-free classes (convergent)};
+            \node[heading] at (0.79,-12) {Fermionic sign-free classes};
+            \node at (0.14,-33) {0};
+            \node at (0.45,-33) {None};
+            \node at (0.79,-33) {None};
+            \node at (0.14,-54) {1};
+            \node[fundamental] at (0.45,-54) {All: \{+\}, \{\textminus\}\\ (Theorem~\ref{thm:trs})};
+            \node at (0.79,-54) {None};
+            \node at (0.14,-79) {2};
+            \node at (0.45,-79) {All: \{+,+\}, \{+,\textminus\}, \{\textminus,\textminus\}};
+            \node[fundamental] at (0.79,-79) {\{\textminus,\textminus\} = Kramers class\\ \{+,\textminus\} = Majorana class};
+            \node at (0.14,-108) {3};
+            \node at (0.45,-108) {All};
+            \node at (0.79,-108) {\{+,+,\textminus\}, \{+,\textminus,\textminus\},\\ \{\textminus,\textminus,\textminus\}};
+            \node at (0.14,-133) {$\geq$\,4};
+            \node at (0.45,-133) {All};
+            \node at (0.79,-133) {All};
+        \end{scope}
+    \end{tikzpicture}}
+\end{table}
 
 We note that when additional symmetries are present, positivity can also be read off directly at a fixed convergent configuration without invoking the zero-field path~\eqref{eq:trs_path}. Two notable examples occur in our models below: (i) in a particle-number-conserving system with a Kramers TRS ($\Theta^2=-I$), every real eigenvalue is Kramers-degenerate, so $W(\phi)=\prod_{\rm pairs}|1-\lambda|^{-2}>0$ directly~\cite{wu2005prb}; and (ii) when a conserved unitary involution $P$ ($P^2=I$) splits the system into two decoupled bosonic sectors exchanged by an anticommuting TRS $\Theta_1$ ($P\Theta_1=-\Theta_1P$, realized by two anticommuting TRSs with $\Theta_1^2=+I,\ \Theta_2^2=-I$ and $P=\Theta_1\Theta_2$), the two sector weights satisfy $W_-=\overline{W_+}$, yielding $W(\phi)=W_+W_-=|W_+|^2>0$ directly~\cite{li2016prl}. Theorem~\ref{thm:trs} unifies and generalizes these cases by showing that, under trace convergence, a shared TRS of either sign ($\Theta^2=\pm I$) already suffices even when pairing couples the modes without leaving a decoupled sector or Kramers degeneracy.
 
@@ -1168,7 +1209,7 @@ Here $r_i$ is the position of site $i$.
 
 We first consider the number-conserving benchmark, with $\Delta=0$. For each real auxiliary-field configuration, the two flavors experience complex-conjugate potentials, $v_{b,i\ell}=\ii\alpha_1\varphi_{i\ell}$ and $v_{c,i\ell}=\overline{v_{b,i\ell}}$, while their hopping and chemical-potential terms are identical. Every slice is therefore invariant under both $\Theta=\ii\sigma_y\mc K$ ($\Theta^2=-I$) and $\Theta=\sigma_x\mc K$ ($\Theta^2=+I$), so Theorem~\ref{thm:trs} guarantees $W(\phi)>0$. Physically, the fixed-field $b$ and $c$ evolutions are exact complex conjugates. Their configuration weights and equal-time Green functions obey $W_c=\overline{W_b}$ and $G_c=\overline{G_b}$, so the full weight factorizes directly as $W=W_bW_c=|W_b|^2>0$. We evaluate only the $b$-flavor propagation and reconstruct the $c$-flavor weight factor and Green function by complex conjugation. The repulsive relative-density benchmark in Fig.~\ref{fig:benchmark} uses $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-3.5$, with $U$ varied. The BAFQMC results agree with finite-temperature exact diagonalization within statistical errors for all observables.
 
-The paired benchmark in Fig.~\ref{fig:benchmark} uses $U=1$, $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-5$, with the pairing amplitude varied. The BAFQMC observables show quantitative agreement with finite-temperature exact diagonalization. Positivity is guaranteed by the $\Theta^2=+I$ antiunitary TRS $\Theta=\eta\sigma_x\mc K$ on the flavor doublet $(\hat b_i,\hat c_i)^\trans$, defined explicitly by $\Theta(\ii)=-\ii$, $\Theta(\hat b_i)=\eta\hat c_i$, $\Theta(\hat c_i)=\eta\hat b_i$, $\Theta(\hat b_i^+)=\overline\eta\hat c_i^+$, and $\Theta(\hat c_i^+)=\overline\eta\hat b_i^+$, where $\eta=\Delta^*/|\Delta|$ for $\Delta\ne0$ (and $\eta=1$ when $\Delta=0$). Antilinearity gives $\Theta^2(\hat b_i)=\overline\eta\,\eta\,\hat b_i=+\hat b_i$ and $\Theta^2(\hat c_i)=+\hat c_i$, so $\Theta^2=+I$. The pairing term transforms as $\Theta(\Delta\hat b_i^+\hat c_i^+)=\Delta^*\overline\eta^2\hat b_i^+\hat c_i^+=\Delta\hat b_i^+\hat c_i^+$, while the hopping and chemical-potential terms are invariant and $\hat n_{b,i}-\hat n_{c,i}$ changes sign. Combined with the reversal of $\ii$, the anti-Hermitian HS coupling $\ii\alpha_1\varphi_{i\ell}(\hat n_{b,i}-\hat n_{c,i})$ is invariant on every slice. Together with the trace convergence established below, Theorem~\ref{thm:trs} guarantees $W(\phi)>0$ for every configuration.
+The paired benchmark in Fig.~\ref{fig:benchmark} uses $U=1$, $t=1$, $\beta=4$, $\Delta\tau=0.01$, and $\mu=-5$, with the pairing amplitude varied. The BAFQMC observables show quantitative agreement with finite-temperature exact diagonalization. Positivity is guaranteed by the $\Theta^2=+I$ antiunitary TRS $\Theta=\ee^{-\ii\theta}\sigma_x\mc K$ on the flavor doublet $(\hat b_i,\hat c_i)^\trans$, defined explicitly by $\Theta(\ii)=-\ii$, $\Theta(\hat b_i)=\ee^{-\ii\theta}\hat c_i$, $\Theta(\hat c_i)=\ee^{-\ii\theta}\hat b_i$, $\Theta(\hat b_i^+)=\ee^{\ii\theta}\hat c_i^+$, and $\Theta(\hat c_i^+)=\ee^{\ii\theta}\hat b_i^+$, where $\theta=\arg\Delta$ for $\Delta\ne0$ (and $\theta=0$ when $\Delta=0$). Antilinearity gives $\Theta^2(\hat b_i)=\ee^{\ii\theta}\ee^{-\ii\theta}\hat b_i=+\hat b_i$ and $\Theta^2(\hat c_i)=+\hat c_i$, so $\Theta^2=+I$. The pairing term transforms as $\Theta(\Delta\hat b_i^+\hat c_i^+)=\Delta^*\ee^{2\ii\theta}\hat b_i^+\hat c_i^+=\Delta\hat b_i^+\hat c_i^+$, while the hopping and chemical-potential terms are invariant and $\hat n_{b,i}-\hat n_{c,i}$ changes sign. Combined with the reversal of $\ii$, the anti-Hermitian HS coupling $\ii\alpha_1\varphi_{i\ell}(\hat n_{b,i}-\hat n_{c,i})$ is invariant on every slice. Together with the trace convergence established below, Theorem~\ref{thm:trs} guarantees $W(\phi)>0$ for every configuration.
 
 For both benchmarks, with $U\ge0$ and either $\Delta=0$ or finite pairing, we verify the conditions of Theorem~\ref{thm:convergence}. Let $\hat K_0$ denote the hopping, pairing, and chemical-potential terms in $\hat H-\mu\hat N$. The triangular-lattice dispersion is $\epsilon_{\bb k}=t|1+\ee^{\ii\bb k\cdot\bb a_1}+\ee^{\ii\bb k\cdot\bb a_2}|^2-3t\ge-3t$. Thus $\mu<-3t-|\Delta|$ makes all Bogoliubov excitation energies $\omega_{\bb k}=\sqrt{(\epsilon_{\bb k}-\mu)^2-|\Delta|^2}$ strictly positive, yielding a finite free thermal trace for every $\Delta\tau>0$,
 \begin{equation}
