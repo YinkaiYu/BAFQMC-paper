@@ -44,8 +44,11 @@ current manuscript and the user's task as the starting point. Follow repository
   secondary consequences in `Concluding remarks` so formalism rhythm stays
   unbroken.
 - Keep the Letter concise and physically intuitive. Write the Supplemental
-  Material like detailed lecture notes, including the intermediate derivations and
-  implementation details readers need to learn and reproduce the work.
+  Material to make the main text *easier* to follow: expand skipped steps like
+  clear lecture notes using the exact same symbols and framing as `main.tex`,
+  avoiding unnecessary intermediate operators, invented jargon, or defining
+  unfamiliar terms with other unfamiliar terms. Whenever `main.tex` notation or
+  narrative changes, proactively harmonize `SM.tex` in the same round.
 - Complete the reasoning during research: do not skip necessary derivations,
   algebra, assumptions, branch choices, or checks. Then choose an economical
   presentation without sacrificing correctness or essential conditions.
