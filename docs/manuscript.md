@@ -30,13 +30,14 @@ scripts sequentially rather than concurrently because they share `.build/`.
 
 ## Interactive Markdown review
 
-[`review/main.md`](../review/main.md) provides a tracked, KaTeX-rendered mirror
-of `main.tex` with exact compiled equation numbers `(1)`–`(N)` for convenient
-sentence highlighting and inline commenting across editors and agents (see
-[`review/README.md`](../review/README.md)). Keep `main.tex` as the canonical
-source: apply edits to `main.tex` first, rebuild the PDFs, and update
-`review/main.md` verbatim using standard LaTeX/KaTeX (never custom TeX macros
-from `main.tex`).
+[`review/main.md`](../review/main.md) and [`review/SM.md`](../review/SM.md)
+provide tracked, KaTeX-rendered mirrors of `main.tex` and `SM.tex` with exact
+compiled equation numbers `(1)`–`(N)` and `(S1)`–`(SN)` for convenient sentence
+highlighting and inline commenting across editors and agents (see
+[`review/README.md`](../review/README.md)). Keep `main.tex` and `SM.tex` as the
+canonical sources: apply edits to TeX first, rebuild the PDFs, and update
+`review/main.md` and `review/SM.md` verbatim using standard LaTeX/KaTeX (never
+custom TeX macros from `main.tex`).
 
 ## Review changes
 
