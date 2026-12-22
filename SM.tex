@@ -1187,7 +1187,7 @@ Finite-temperature ED provides the reference values in Fig.~\ref{fig:benchmark}.
 \section{More sign-problem-free models as examples and applications}
 \label{app:trs_models}
 
-In this section, we present two additional bosonic models of physical interest that admit sign-problem-free BAFQMC under Theorems~\ref{thm:convergence} and~\ref{thm:trs}: interacting bosons in opposite magnetic fluxes and pairing-induced chiral bands on the kagome lattice. Each example verifies both the trace-convergence condition of Theorem~\ref{thm:convergence} and a shared physical time-reversal symmetry for Theorem~\ref{thm:trs}.
+In this section, we present three additional bosonic models of physical interest that admit sign-problem-free BAFQMC under Theorems~\ref{thm:convergence} and~\ref{thm:trs}: interacting bosons in opposite magnetic fluxes, pairing-induced chiral bands on the kagome lattice, and flavor-singlet odd-parity pairing on the triangular lattice. Each example verifies both the trace-convergence condition of Theorem~\ref{thm:convergence} and a shared physical time-reversal symmetry for Theorem~\ref{thm:trs}.
 
 \subsection{Interacting bosons in opposite magnetic fluxes}
 \label{app:trs_hofstadter}
@@ -1275,3 +1275,67 @@ therefore preserves both time reversals for every real value of $\phi_i$. Comple
 \end{equation}
 
 The onsite interaction links this chiral pairing structure to a distinct many-body ordering problem. Expanding $U(\hat n_{b,i}-\hat n_{c,i})^2$ gives an interflavor attraction $-2U\hat n_{b,i}\hat n_{c,i}$ together with repulsion within each flavor. The interaction favors equal local populations. Starting from equal populations, adding a single boson costs an imbalance energy $U$, whereas adding one $b$ boson and one $c$ boson together leaves the imbalance unchanged. Interflavor pairs can therefore fluctuate without this energy cost even when single-boson fluctuations are suppressed, motivating coherent pair order $\langle\hat b_i\hat c_i\rangle\ne0$. Such order breaks the separate flavor parities preserved by the imposed same-flavor pairing. A nonzero pair amplitude acts at quadratic level as an interflavor term proportional to $\hat b_i\hat c_i+\mathrm{h.c.}$ and hence mixes the two conjugate BdG sectors. Because these sectors carry opposite Chern numbers and counterpropagating edge modes, the pair order directly hybridizes the edge channels and can open an interaction-induced edge gap. The same mechanism can drive a bulk gap closing and reopening, providing a concrete setting to study interaction-driven changes between a chiral-band regime and an interflavor-paired regime. This is the many-body extension of the phase-winding mechanism used in topological photonic systems, including nonlinear photonic crystals and superconducting cavity arrays~\cite{peanoHoudeBrendel2016squeezing,bardynKarzigRefaelLiew2016bogoliubov,peanoHoudeMarquardt2016topological}. BAFQMC can determine whether interflavor pair order develops and resolve the associated edge-mode reconstruction and pair correlations without a sign problem.
+
+\subsection{Flavor-singlet odd-parity pairing on the triangular lattice}
+\label{app:trs_two_flavor_odd_pairing}
+
+Odd-parity pairing links unconventional Bose gases and frustrated quantum magnetism through an antisymmetric flavor channel. In resonant mixtures it supports finite-momentum superfluidity~\cite{radzihovskyChoi2009pwave,choiRadzihovsky2011finite}; in rotating two-component gases it yields exact paired states~\cite{papenbrockReimannKavoulakis2012pwave}; and in Schwinger-boson theories it forms the spin-singlet bonds from which spin-liquid states are built~\cite{readSachdev1991frustrated,sachdev1992kagome}. Across these settings, Bose exchange symmetry requires a spatially odd pair to be antisymmetric in flavor. For two flavors this gives the unique channel
+\begin{equation}
+    \hat P_{ij}^+=\hat b_i^+\hat c_j^+-\hat b_j^+\hat c_i^+,
+    \qquad
+    \hat P_{ij}=\hat c_j\hat b_i-\hat c_i\hat b_j,
+    \label{eq:trs_odd_pair}
+\end{equation}
+which obeys $\hat P_{ji}^+=-\hat P_{ij}^+$ while respecting bosonic commutation relations.
+
+A concrete interacting realization uses two bosonic flavors on the frustrated triangular lattice. Broad interspecies $p$-wave resonances have been observed in Rb mixtures~\cite{dongCuiShen2016pwave}, and ultracold heteronuclear $p$-wave molecules have been created from Na and Rb atoms~\cite{jiaGuoHuangWang2026pwave}, where a coherent molecular field supplies an atomic pair field with the structure in Eq.~\eqref{eq:trs_odd_pair}. For real $t>0$ and $\Delta_{\rm p}>0$, consider
+\begin{align}
+    \hat H={}&\hat H_0+\hat H_I,
+    \label{eq:trs_odd_model}\\
+    \hat H_0={}&-\mu\sum_i(\hat n_{b,i}+\hat n_{c,i})
+      +t\sum_{\langle i,j\rangle}
+       (\hat b_i^+\hat b_j+\hat b_j^+\hat b_i
+        +\hat c_i^+\hat c_j+\hat c_j^+\hat c_i)
+      -\Delta_{\rm p}\sum_{\langle i,j\rangle}(\hat P_{ij}^++\hat P_{ij}),
+    \label{eq:trs_odd_model_H0}\\
+    \hat H_I={}&g_1\sum_{\langle i,j\rangle}\hat J_{ij}^2
+       +g_2\sum_{\langle i,j\rangle}
+          [-\ii(\hat P_{ij}^+-\hat P_{ij})]^2,
+    \qquad g_1,g_2>0,
+    \label{eq:trs_odd_model_HI}\\
+    \hat J_{ij}={}&-\ii(\hat b_i^+\hat b_j-\hat b_j^+\hat b_i
+                       +\hat c_i^+\hat c_j-\hat c_j^+\hat c_i).
+    \label{eq:trs_odd_total_current}
+\end{align}
+Each nearest-neighbor bond is counted once, oriented along $\bb a_1=(1,0)$, $\bb a_2=(1/2,\sqrt3/2)$, or $\bb a_2-\bb a_1$, which fixes the sign of the odd-parity bond field. The current square combines density interactions, pair hopping, and coupling between the two flavor currents, while the second square introduces pair scattering and coherent creation or removal of two bond pairs. Both $\hat H_0$ and $\hat H_I$ preserve global flavor $SU(2)$.
+
+Because both interaction couplings are strictly positive ($g_1,g_2>0$), decoupling each bond channel via Eq.~\eqref{eq:hs_repulsive} yields unitary auxiliary-field factors,
+\begin{equation}
+\begin{aligned}
+    \ee^{-\Delta\tau g_1\hat J_{ij}^2}
+    &=\int\frac{\dd\phi_{ij}}{\sqrt{2\pi}}\,
+      \ee^{-\phi_{ij}^2/2}
+      \ee^{\ii\sqrt{2\Delta\tau g_1}\,\phi_{ij}\hat J_{ij}},\\
+    \ee^{-\Delta\tau g_2[-\ii(\hat P_{ij}^+-\hat P_{ij})]^2}
+    &=\int\frac{\dd\varphi_{ij}}{\sqrt{2\pi}}\,
+      \ee^{-\varphi_{ij}^2/2}
+      \ee^{\ii\sqrt{2\Delta\tau g_2}\,\varphi_{ij}
+        [-\ii(\hat P_{ij}^+-\hat P_{ij})]},
+    \label{eq:trs_odd_HS}
+\end{aligned}
+\end{equation}
+where $\phi_{ij}$ and $\varphi_{ij}$ are independent real Gaussian fields. Choosing $\mu$ so that all free Bogoliubov excitation energies $E_{\bb k}=\sqrt{\xi_{\bb k}^2-|\Delta_{\bb k}|^2}$ are strictly positive, where
+\begin{align}
+    \xi_{\bb k}&=-\mu+2t\bigl[\cos(\bb k\cdot\bb a_1)
+       +\cos(\bb k\cdot\bb a_2)
+       +\cos(\bb k\cdot(\bb a_2-\bb a_1))\bigr],
+    \label{eq:trs_odd_dispersion}\\
+    \Delta_{\bb k}&=-2\ii\Delta_{\rm p}\bigl[\sin(\bb k\cdot\bb a_1)
+       +\sin(\bb k\cdot\bb a_2)
+       +\sin(\bb k\cdot(\bb a_2-\bb a_1))\bigr],
+    \qquad \xi_{\bb k}>|\Delta_{\bb k}|,
+    \label{eq:trs_odd_pair_form_factor}
+\end{align}
+ensures $\Tr\,\ee^{-\beta\hat H_0}<\infty$, so Theorem~\ref{thm:convergence} guarantees absolute trace convergence for every auxiliary-field configuration. Meanwhile, simple complex conjugation $\Theta=\mc K$ ($\Theta^2=+I$, leaving $\hat b_i$ and $\hat c_i$ unchanged) preserves $\hat H_0$ while reversing the explicit factors of $-\ii$ in both $\hat J_{ij}$ and $-\ii(\hat P_{ij}^+-\hat P_{ij})$. Antiunitarity reverses the accompanying $\ii$ in Eq.~\eqref{eq:trs_odd_HS}, so every slice preserves $\Theta=\mc K$ and Theorem~\ref{thm:trs} guarantees strictly positive configuration weights despite frustrated hopping and odd-parity pairing. (The Kramers symmetry $\Theta'=\ii\sigma_y\mc K$ with $\Theta'^2=-I$ also preserves $\hat H_0$ and Eq.~\eqref{eq:trs_odd_HS}, allowing additional repulsive terms such as $U\sum_i(\hat n_{b,i}-\hat n_{c,i})^2$ while keeping the simulation sign-problem-free.)
+
+Physically, this model captures a direct competition between pair correlations, single-boson condensation, and frustrated magnetic order. On the triangular lattice, the hopping minima lie at $\pm\bb K=\pm(4\pi/3,0)$, so the odd-parity pair field correlates $b$ bosons near $+\bb K$ with $c$ bosons near $-\bb K$, creating opposite flavor currents and $120^\circ$ coplanar pseudospin textures~\cite{liNatuParamekanti2014chiral,struck2011frustrated}. At finite temperature, it further provides an unbiased platform to resolve competing thermal melting scenarios between single-boson superfluidity and composite chiral or paired vestigial order~\cite{liParamekantiHemmerich2014chiral,yuWuZhang2025vestigial}.
