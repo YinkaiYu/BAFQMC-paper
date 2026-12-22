@@ -18,7 +18,7 @@ Public preprint: https://arxiv.org/abs/2610.31541
 - Be confident and direct. State established results and their physical significance firmly, preserving essential conditions. Avoid unnecessary defensive qualifications, unsolicited negations, unrelated alternatives, and distracting digressions.
 - Reduce reading burden. Prefer familiar physics language, and introduce new notation, variables, and concepts only when necessary. Avoid obscure jargon, invented terminology, and internal shorthand. Do not transfer explanation or backward searches to the reader.
 - Serve the reader's understanding. Readers have no private collaboration context; treat author hints and off-the-record background as editorial compass bearings for a broad readership rather than transcribing private remarks into the paper, defensively over-answering a single comment, or advertising a revision. Preserve nearby author-approved prose and established notation.
-- Keep the main text concise and intuitive. Make the Supplemental Material a detailed lecture that lets readers learn, follow, and reproduce the work.
+- Keep the main text concise, intuitive, and story-driven like a top-journal Letter rather than a technical report. Write the Abstract and Introduction so readers immediately grasp the problem, breakthrough, and significance without unintroduced formulas, contextless jargon, or premature theorem details; let technical criteria unfold naturally in their proper sections. Make the Supplemental Material a detailed lecture that lets readers learn, follow, and reproduce the work.
 - Prefer direct positive sentences. Avoid "not X, but Y" and similar constructions; use semicolons, colons, and dashes sparingly. Use standard LaTeX in conversation.
 
 ## References And Evidence

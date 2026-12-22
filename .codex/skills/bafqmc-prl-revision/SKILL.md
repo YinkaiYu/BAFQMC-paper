@@ -32,6 +32,11 @@ current manuscript and the user's task as the starting point. Follow repository
 - Introduce new variables, symbols, definitions, or other entities only when they
   help the reader. Do not replace explanation with shorthand or force backward
   searches through the paper.
+- Write the main text like a top-journal Letter (PRL), not a technical report:
+  the Abstract and Introduction must convey the physical problem, breakthrough,
+  and broad significance smoothly without unintroduced formulas, contextless
+  jargon, or premature theorem details. Let formal criteria unfold in their
+  proper sections rather than spoiling the narrative arc up front.
 - Keep main-text theorems crisp (1--2 direct sentences stating the core physical
   criterion). Place routine setup before the theorem, proof-only devices inside
   the proof, and formal edge-case qualifiers in the SM. Start derivations
@@ -54,9 +59,9 @@ current manuscript and the user's task as the starting point. Follow repository
 
 ## Interactive Review And Self-Improvement
 
-- Keep `review/main.md` synchronized verbatim with `main.tex` after every
-  manuscript edit, using standard LaTeX/KaTeX (no custom TeX macros) and exact
-  compiled equation numbers.
+- Keep `review/main.md` and `review/SM.md` synchronized verbatim with
+  `main.tex` and `SM.tex` after every manuscript edit, using standard
+  LaTeX/KaTeX (no custom TeX macros) and exact compiled equation numbers.
 - Whenever author feedback identifies a writing, notation, clarity, or
   structural issue in one passage, sweep the rest of the manuscript for the same
   class of issue and resolve clear instances in the same pass.
