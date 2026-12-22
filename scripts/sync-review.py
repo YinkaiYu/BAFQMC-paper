@@ -589,10 +589,10 @@ def parse_sm_units(tex: str, labels: dict[str, str] | None, bibcites: dict[str, 
             )
             table_md = "\n".join(
                 [
-                    "| No. of TRS | Bosonic sign-free classes (convergent) | Fermionic sign-free classes |",
+                    "| No. of TRS | Bosonic sign-free classes | Fermionic sign-free classes |",
                     "| :---: | :---: | :---: |",
                     "| 0 | None | None |",
-                    r"| 1 | **All: $\{+\}$, $\{-\}$ (Theorem 2)** | None |",
+                    r"| 1 | **All: $\{+\}$, $\{-\}$** | None |",
                     r"| 2 | All: $\{+,+\}$, $\{+,-\}$, $\{-,-\}$ | **$\{-,-\}$ = Kramers class**<br>**$\{+,-\}$ = Majorana class** |",
                     r"| 3 | All | $\{+,+,-\}$, $\{+,-,-\}$, $\{-,-,-\}$ |",
                     r"| $\ge 4$ | All | All |",
