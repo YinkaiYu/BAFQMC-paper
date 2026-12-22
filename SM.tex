@@ -1061,50 +1061,40 @@ If, for every auxiliary-field configuration $\phi$, all Nambu slice matrices $A_
 
 In particular, for the main-text HS decomposition with $g_\gamma>0$, every free thermal slice $\ee^{-\Delta\tau\hat H_0}$ is strictly contracting ($A_0^\hc\eta+\eta A_0\prec0$) while every unitary HS factor preserves $\eta$ ($A_\ell^\hc\eta+\eta A_\ell=0$). In the particle-number-conserving case $\mc M=\diag(\mc B,(\mc B^{-1})^\trans)$, strict contraction $\mc M^\hc\eta\mc M\prec\eta$ reduces directly to $\mc B^\hc\mc B\prec I_N$, meaning that every singular value of $\mc B$ is strictly less than unity.
 
-\emph{Proof of Theorem~\ref{thm:semigroup}.} We establish finiteness and positivity in two steps.
+\emph{Proof of Theorem~\ref{thm:semigroup}.} We establish trace convergence and positivity in two short steps.
 
-\emph{Step 1: Strict contraction implies a finite trace.} By Eq.~\eqref{eq:sg_closure}, the full Nambu propagator $\mc M=\ee^{A_1}\cdots\ee^{A_L}$ of $\hat U=\prod_{\ell=1}^{L}\ee^{\hat h_\ell}$ is strictly contracting, $\mc M^\hc\eta\mc M\prec\eta$. Although $\hat U$ is non-Hermitian in general, $\hat\rho=\hat U^\hc\hat U$ is a positive Hermitian Gaussian operator. Taking the Hermitian conjugate of $\hat\chi\hat U=\hat U\mc M\hat\chi$ and using $(\hat\chi_\mu)^\hc=(C\hat\chi)_\mu$ yields $\hat\chi\hat U^\hc=\hat U^\hc(C\overline{\mc M}^{-1}C)\hat\chi$. From $\mc M^\trans\Omega\mc M=\Omega$ and $\Omega^2=-I_{2N}$ we have $\mc M^{-1}=-\Omega\mc M^\trans\Omega$, hence $C\overline{\mc M}^{-1}C=-C\Omega\mc M^\hc\Omega C=\eta\mc M^\hc\eta$, and passing $\hat\chi$ through $\hat U^\hc\hat U$ gives
+\emph{Step 1: Trace convergence.} Using $\hat\chi^\trans\Omega=(\hat\chi^\hc C)\Omega=-\hat\chi^\hc\eta$, every slice operator $\hat h_\ell=-\frac12\hat\chi^\trans\Omega A_\ell\hat\chi+\xi_\ell$ can be written as $\hat h_\ell=\frac12\hat\chi^\hc\eta A_\ell\hat\chi+\xi_\ell$. Splitting $\hat h_\ell=\hat H_\ell^{\mathrm{re}}+\ii\hat H_\ell^{\mathrm{im}}$ into Hermitian and anti-Hermitian parts (with $\xi_\ell\in\mathbb R$), the Hermitian part is controlled directly by the contraction condition:
 \begin{equation}
-    \hat\chi(\hat U^\hc\hat U)=(\hat U^\hc\hat U)K\hat\chi,
-    \qquad
-    K=\eta\mc M^\hc\eta\mc M,
-    \label{eq:sg_rho_prop}
+    \hat H_\ell^{\mathrm{re}}
+    \equiv\frac{\hat h_\ell+\hat h_\ell^\hc}{2}
+    =\frac14\hat\chi^\hc\bigl(A_\ell^\hc\eta+\eta A_\ell\bigr)\hat\chi+\xi_\ell.
+    \label{eq:sg_herm_part}
 \end{equation}
-with $C\overline KC=K^{-1}$ because $\hat\rho=\hat\rho^\hc$.
+Whenever $A_\ell^\hc\eta+\eta A_\ell\preceq0$, we have $\hat H_\ell^{\mathrm{re}}\le\xi_\ell$ on Fock space. For any state $\ket{\psi(t)}=\ee^{t\hat h_\ell}\ket{\psi}$, differentiating its norm squared gives $\frac{\dd}{\dd t}\langle\psi(t)|\psi(t)\rangle=2\langle\psi(t)|\hat H_\ell^{\mathrm{re}}|\psi(t)\rangle\le2\xi_\ell\langle\psi(t)|\psi(t)\rangle$, so every slice propagator is bounded in operator norm by $\|\ee^{\hat h_\ell}\|\le\ee^{\xi_\ell}$. On a strictly contracting slice $\ell_0$ ($A_{\ell_0}^\hc\eta+\eta A_{\ell_0}\prec0$), $-\hat H_{\ell_0}^{\mathrm{re}}$ is a thermally stable Hermitian quadratic Hamiltonian with strictly positive Bogoliubov excitation energies, so $\Tr\,\ee^{\hat H_{\ell_0}^{\mathrm{re}}}<\infty$. Writing $\ee^{\hat h_{\ell_0}}=\lim_{m\to\infty}X_m^m$ with $X_m=\ee^{\hat H_{\ell_0}^{\mathrm{re}}/m}\ee^{\ii\hat H_{\ell_0}^{\mathrm{im}}/m}$ (where $\ee^{\ii\hat H_{\ell_0}^{\mathrm{im}}/m}$ is unitary, so $\Tr|X_m|^m=\Tr\,\ee^{\hat H_{\ell_0}^{\mathrm{re}}}$) and applying the trace-norm inequality $\Tr|X_m^m|\le\Tr|X_m|^m$ gives $\Tr|\ee^{\hat h_{\ell_0}}|\le\Tr\,\ee^{\hat H_{\ell_0}^{\mathrm{re}}}<\infty$. Combining this with $\|\ee^{\hat h_\ell}\|\le\ee^{\xi_\ell}$ for all $\ell\ne\ell_0$ yields
+\begin{equation}
+    |W(\phi)|
+    \le\Tr|\hat U(\phi)|
+    \le\Bigl(\prod_{\ell\ne\ell_0}\ee^{\xi_\ell}\Bigr)\Tr\,\ee^{\hat H_{\ell_0}^{\mathrm{re}}}<\infty,
+    \label{eq:sg_trace_bound}
+\end{equation}
+establishing that the bosonic trace is finite for every $\phi$.
 
-Now set $P=\eta-\mc M^\hc\eta\mc M\succ0$. Because $P$ is strictly positive definite, $S=P^{-1/2}$ is well defined and Hermitian, so $S\eta S$ is Hermitian and diagonalized by a unitary matrix $V$: $V^\hc(S\eta S)V=D=\diag(d_1,\ldots,d_{2N})$. By Sylvester's law of inertia, $S\eta S$ has the same numbers of positive and negative eigenvalues as $\eta$, so we may order $d_1,\ldots,d_N>0$ and $d_{N+1},\ldots,d_{2N}<0$. Defining $T=SV|D|^{-1/2}$ gives simultaneously $T^\hc\eta T=\eta$ and $T^\hc PT=|D|^{-1}$, whence
+\emph{Step 2: Exclusion of zeros and positivity.} By Eq.~\eqref{eq:sg_closure}, the full Nambu propagator $\mc M=\ee^{A_1}\cdots\ee^{A_L}$ is strictly contracting, $\mc M^\hc\eta\mc M\prec\eta$. For any eigenpair $\mc M v=\lambda v$ ($v\ne0$),
 \begin{equation}
-    T^\hc(\mc M^\hc\eta\mc M)T
-    =\eta-|D|^{-1}
-    =\diag\!\left(1-d_1^{-1},\ldots,1-d_N^{-1},\ -(1+|d_{N+1}|^{-1}),\ldots,-(1+|d_{2N}|^{-1})\right).
-    \label{eq:sg_inertia}
+    v^\hc(\mc M^\hc\eta\mc M-\eta)v=(|\lambda|^2-1)\,v^\hc\eta v<0.
+    \label{eq:sg_eig_bound}
 \end{equation}
-Since $\mc M$ is invertible, $\mc M^\hc\eta\mc M$ also has $N$ positive and $N$ negative eigenvalues; as the last $N$ diagonal entries of Eq.~\eqref{eq:sg_inertia} are strictly negative ($<-1$), all first $N$ entries must satisfy $0<\kappa_j\equiv1-d_j^{-1}<1$ ($j=1,\ldots,N$). Left-multiplying Eq.~\eqref{eq:sg_inertia} by $\eta$ and using $\eta T^\hc=T^{-1}\eta$ shows that the first $N$ columns $v_1,\ldots,v_N$ of $T$ obey $Kv_j=\kappa_jv_j$ and $v_i^\hc\eta v_j=\delta_{ij}$. Defining $w_j=C\overline{v_j}$ gives $Kw_j=\kappa_j^{-1}w_j$ ($\kappa_j^{-1}>1$), $w_i^\hc\eta w_j=-\delta_{ij}$, and $v_i^\hc\eta w_j=0$ (since $\kappa_i<1<\kappa_j^{-1}$). Hence $T_{\rm Bog}=(v_1,\ldots,v_N,w_1,\ldots,w_N)$ satisfies $T_{\rm Bog}^\hc\eta T_{\rm Bog}=\eta$, $C\overline{T_{\rm Bog}}C=T_{\rm Bog}$, and $T_{\rm Bog}^\trans\Omega T_{\rm Bog}=\Omega$, defining a canonical Bogoliubov transformation to normal modes $\hat\beta_j$ with strictly positive excitation energies $E_j=-\frac12\ln\kappa_j>0$. In this basis, $|\hat U|=(\hat U^\hc\hat U)^{1/2}=c_0\,\ee^{-\sum_{j=1}^{N}E_j(\hat\beta_j^+\hat\beta_j+1/2)}$ ($c_0>0$), yielding a finite trace:
-\begin{equation}
-    |\Tr\,\hat U|
-    \le\Tr|\hat U|
-    =c_0\prod_{j=1}^{N}\frac{\ee^{-E_j/2}}{1-\ee^{-E_j}}<\infty.
-    \label{eq:sg_trace_class}
-\end{equation}
+Hence no eigenvalue of $\mc M$ can lie on the unit circle $|\lambda|=1$; in particular $\lambda=1$ is forbidden, so $\det(I_{2N}-\mc M)\ne0$. (When particle number is conserved, $\mc M=\diag(\mc B,(\mc B^{-1})^\trans)$, every upper-block eigenvector has $v^\hc\eta v>0$, directly forcing $|\lambda|<1$.)
 
-\emph{Step 2: Positivity via interpolation inside $\mc S_\Theta$.} Because a physical TRS $\Theta=U\mc K$ preserves both the bosonic commutators ($U^\trans\Omega U=\Omega$) and Hermitian conjugation ($C\overline UC=U$, so $U^\hc=CU^\trans C$), we have $U^\hc\eta U=(CU^\trans C)\eta U=-C(U^\trans\Omega U)=-C\Omega=\eta$, and thus $U^{-1}=\eta U^\hc\eta$. Together with $\overline UU=\pm I_{2N}$ (and its Hermitian conjugate $U^\hc U^\trans=\pm I_{2N}$), the reference generator
-\begin{equation}
-    A_{\rm ref}=-\eta(I_{2N}+U^\hc U),
-    \qquad
-    \xi_{\rm ref}=0
-    \label{eq:sg_ref}
-\end{equation}
-satisfies $\Omega A_{\rm ref}+A_{\rm ref}^\trans\Omega=0$, $A_{\rm ref}^\hc\eta+\eta A_{\rm ref}=-2(I_{2N}+U^\hc U)\prec0$, and $U^{-1}\overline{A_{\rm ref}}U=A_{\rm ref}$ (for any unitary TRS, $A_{\rm ref}$ reduces simply to $-2\eta$). Moreover, $\hat h_{\rm ref}=\hat h(A_{\rm ref},0)=-\frac12\hat\chi^\hc(I_{2N}+U^\hc U)\hat\chi$ is the negative of a strictly positive Hermitian quadratic Hamiltonian, so the reference trace $W_{\rm ref}=\Tr\,\ee^{L\hat h_{\rm ref}}$ is finite and strictly positive.
-
-Now connect this reference to any target configuration $\phi$ by linear interpolation,
+Meanwhile, $U^{-1}\overline{A_\ell}U=A_\ell$ implies $U^{-1}\overline{\mc M}U=\mc M$, so $(-1)^N\det(I_{2N}-\mc M)$ is real while $\ee^{\sum_\ell\xi_\ell}>0$. To fix the sign, take the strictly contracting, TRS-invariant reference generator $A_{\rm ref}=-\eta(I_{2N}+U^\hc U)$ with $\xi_{\rm ref}=0$ (which reduces simply to $-2\eta$ for any unitary TRS, and corresponds to the positive thermal Hamiltonian $-\hat h_{\rm ref}=\frac12\hat\chi^\hc(I_{2N}+U^\hc U)\hat\chi$, so $W_{\rm ref}=\Tr\,\ee^{L\hat h_{\rm ref}}>0$). Along the linear interpolation
 \begin{equation}
     A_\ell(s)=(1-s)A_{\rm ref}+sA_\ell(\phi_\ell),
     \qquad
     \xi_\ell(s)=s\xi_\ell(\phi_\ell)
-    \qquad (0\le s\le1).
+    \qquad (0\le s\le1),
     \label{eq:sg_interp}
 \end{equation}
-Because the generator inequalities $A^\hc\eta+\eta A\preceq0$ and the TRS relations $U^{-1}\overline AU=A$, $\xi\in\mathbb R$ are preserved under nonnegative linear combinations, every slice propagator $\ee^{A_\ell(s)}$ stays in $\mc S_\Theta$ for all $s\in[0,1]$, with at least one slice strictly contracting (all slices for $s<1$, and at least one by hypothesis at $s=1$). By Step~1, $W(s)$ remains finite throughout $0\le s\le1$. Repeating the reality, zero-exclusion, and continuity argument of Sec.~\ref{app:trs_paired} starting from $W(0)=W_{\rm ref}>0$ therefore locks $W(s)$ onto the positive square-root branch and establishes $W(\phi)=W(1)>0$. This completes the proof of Theorem~\ref{thm:semigroup}.
+both $A_\ell^\hc\eta+\eta A_\ell\preceq0$ (strictly on slice $\ell_0$, and on all slices for $s<1$) and $U^{-1}\overline{A_\ell}U=A_\ell$, $\xi_\ell\in\mathbb R$ hold throughout $0\le s\le1$. Consequently, the real determinant $(-1)^N\det[I_{2N}-\mc M(s)]$ never crosses zero by Eq.~\eqref{eq:sg_eig_bound}, while the trace $W(s)$ stays uniformly finite and continuous by Eq.~\eqref{eq:sg_trace_bound}. Starting from $W(0)=W_{\rm ref}>0$, continuity locks $W(s)$ onto the positive square-root branch of Eq.~\eqref{eq:trs_paired_weight_sm}, establishing $W(\phi)=W(1)>0$. This completes the proof of Theorem~\ref{thm:semigroup}.
 
 \section{Benchmark models and numerical details}
 \label{app:benchmark_details}
