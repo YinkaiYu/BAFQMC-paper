@@ -32,11 +32,12 @@ scripts sequentially rather than concurrently because they share `.build/`.
 
 [`review/main.md`](../review/main.md) and [`review/SM.md`](../review/SM.md)
 provide tracked, KaTeX-rendered mirrors of `main.tex` and `SM.tex` with exact
-compiled equation numbers `(1)`–`(N)` and `(S1)`–`(SN)` for convenient sentence
-highlighting and inline commenting across editors and agents (see
+compiled equation numbers `(1)`–`(N)` and `(S1)`–`(SN)` and colored diff
+highlights relative to `main` (or `arxiv-v1` when on `main`) for convenient
+sentence highlighting and inline commenting across editors and agents (see
 [`review/README.md`](../review/README.md)). Keep `main.tex` and `SM.tex` as the
-canonical sources: apply edits to TeX first, rebuild the PDFs, and update
-`review/main.md` and `review/SM.md` verbatim using standard LaTeX/KaTeX (never
+canonical sources: apply edits to TeX first, rebuild the PDFs, and refresh both
+mirrors with `python scripts/sync-review.py` using standard LaTeX/KaTeX (never
 custom TeX macros from `main.tex`).
 
 ## Review changes

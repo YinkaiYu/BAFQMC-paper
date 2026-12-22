@@ -21,8 +21,12 @@ agent session.
 2. **Edit TeX first, mirror in lockstep.** Whenever an editing round modifies
    `main.tex` or `SM.tex`, apply the change in the TeX source, sweep for
    same-class issues, rebuild `pdf/main.pdf` and both review diffs
-   (`pdf/main-diff-round.pdf` and `pdf/main-diff-main.pdf`), and update
-   `review/main.md` and/or `review/SM.md` verbatim before committing.
+   (`pdf/main-diff-round.pdf` and `pdf/main-diff-main.pdf`), and regenerate
+   `review/main.md` and `review/SM.md` with
+   `python scripts/sync-review.py` before committing.
+   The generator highlights modified and newly added blocks relative to `main`
+   (or `arxiv-v1` when on `main`) using colored GitHub-style alerts and KaTeX
+   badges so reviewers can focus directly on changed passages.
 3. **Use standard LaTeX/KaTeX only.** Never copy custom TeX macros from
    `main.tex` (such as `\ee`, `\ii`, `\dd`, `\Tr`, `\mc`, `\bb`, `\hc`,
    `\trans`, `\ket`, `\bra`, `\Eq`, `\Fig`) into `review/*.md`. Write standard
