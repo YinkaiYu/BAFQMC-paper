@@ -149,6 +149,8 @@ def convert_inline_prose(
     keep_cites: bool = True,
 ) -> str:
     text = re.sub(r"\\\((.*?)\\\)", lambda m: "$" + m.group(1) + "$", text, flags=re.S)
+    text = replace_macro_with_arg(text, "emph", lambda a: f"*{a}*")
+    text = replace_macro_with_arg(text, "textbf", lambda a: f"**{a}**")
     parts = re.split(r"(\$(?:\\.|[^$])+\$)", text)
     out: list[str] = []
     for idx, part in enumerate(parts):
@@ -180,8 +182,6 @@ def convert_inline_prose(
             else:
                 p = re.sub(r"~?\\cite\{([^}]+)\}", "", p)
 
-            p = replace_macro_with_arg(p, "emph", lambda a: f"*{a}*")
-            p = replace_macro_with_arg(p, "textbf", lambda a: f"**{a}**")
             p = p.replace("~", " ")
             p = p.replace(r"\ ", " ")
             p = p.replace(r"\,", " ")
@@ -493,6 +493,8 @@ def parse_sm_units(tex: str, labels: dict[str, str] | None, bibcites: dict[str, 
     pat = re.compile(
         r"(\\section\{[^}]+\}(?:\s*\\label\{[^}]+\})*"
         r"|\\subsection\{[^}]+\}(?:\s*\\label\{[^}]+\})*"
+        r"|\\begin\{theorem\}(?:\[[^\]]*\])?.*?\\end\{theorem\}"
+        r"|\\begin\{proposition\}(?:\[[^\]]*\])?.*?\\end\{proposition\}"
         r"|\\begin\{equation\}.*?\\end\{equation\}"
         r"|\\begin\{align\}.*?\\end\{align\}"
         r"|\\begin\{table\}.*?\\end\{table\})",
@@ -508,6 +510,16 @@ def parse_sm_units(tex: str, labels: dict[str, str] | None, bibcites: dict[str, 
                 continue
             if s.startswith(r"\begin{table}"):
                 base_units.append(normalize_tex_for_diff(extract_caption(s)))
+            elif s.startswith(r"\begin{theorem}"):
+                inner = re.sub(
+                    r"^\\begin\{theorem\}(?:\[[^\]]*\])?|\\end\{theorem\}$", "", s
+                ).strip()
+                base_units.append(normalize_tex_for_diff(inner))
+            elif s.startswith(r"\begin{proposition}"):
+                inner = re.sub(
+                    r"^\\begin\{proposition\}(?:\[[^\]]*\])?|\\end\{proposition\}$", "", s
+                ).strip()
+                base_units.append(normalize_tex_for_diff(inner))
             elif s.startswith(r"\begin{equation}"):
                 inner = re.sub(r"^\\begin\{equation\}|\\end\{equation\}$", "", s).strip()
                 base_units.append(normalize_tex_for_diff(inner))
@@ -536,6 +548,8 @@ def parse_sm_units(tex: str, labels: dict[str, str] | None, bibcites: dict[str, 
     sec_num = 0
     sub_num = 0
     eq_num = 0
+    thm_num = 0
+    prop_num = 0
     label_checks = 0
 
     for tok in tokens:
@@ -573,6 +587,48 @@ def parse_sm_units(tex: str, labels: dict[str, str] | None, bibcites: dict[str, 
                 label_checks += 1
             cur_sec = {"level": 2, "title": f"{roman(sec_num)}.{sub_letter}. {title}", "items": []}
             sections.append(cur_sec)
+
+        elif s.startswith(r"\begin{theorem}"):
+            assert cur_sec is not None
+            thm_num += 1
+            tag = f"S{thm_num}"
+            m_opt = re.match(r"\\begin\{theorem\}\[([^\]]*)\]", s)
+            opt_title = f" ({m_opt.group(1)})" if m_opt else ""
+            inner = re.sub(
+                r"^\\begin\{theorem\}(?:\[[^\]]*\])?|\\end\{theorem\}$", "", s
+            ).strip()
+            for m_lbl in re.finditer(r"\\label\{([^}]+)\}", inner):
+                if labels.get(m_lbl.group(1)) != tag:
+                    raise ValueError(
+                        f"SM theorem label mismatch {m_lbl.group(1)}: {tag} vs {labels.get(m_lbl.group(1))}"
+                    )
+                label_checks += 1
+            inner_clean = re.sub(r"\\label\{[^}]+\}", "", inner).strip()
+            md = f"**Theorem {tag}{opt_title}.** *{convert_inline_prose(inner_clean, labels, bibcites)}*"
+            cur_sec["items"].append(
+                {"kind": "theorem", "norm": normalize_tex_for_diff(inner_clean), "md": md}
+            )
+
+        elif s.startswith(r"\begin{proposition}"):
+            assert cur_sec is not None
+            prop_num += 1
+            tag = str(prop_num)
+            m_opt = re.match(r"\\begin\{proposition\}\[([^\]]*)\]", s)
+            opt_title = f" ({m_opt.group(1)})" if m_opt else ""
+            inner = re.sub(
+                r"^\\begin\{proposition\}(?:\[[^\]]*\])?|\\end\{proposition\}$", "", s
+            ).strip()
+            for m_lbl in re.finditer(r"\\label\{([^}]+)\}", inner):
+                if labels.get(m_lbl.group(1)) != tag:
+                    raise ValueError(
+                        f"SM proposition label mismatch {m_lbl.group(1)}: {tag} vs {labels.get(m_lbl.group(1))}"
+                    )
+                label_checks += 1
+            inner_clean = re.sub(r"\\label\{[^}]+\}", "", inner).strip()
+            md = f"**Proposition {tag}{opt_title}.** *{convert_inline_prose(inner_clean, labels, bibcites)}*"
+            cur_sec["items"].append(
+                {"kind": "theorem", "norm": normalize_tex_for_diff(inner_clean), "md": md}
+            )
 
         elif s.startswith(r"\begin{table}"):
             assert cur_sec is not None
@@ -764,6 +820,9 @@ def audit_markdown(name: str, text: str) -> None:
         if not in_display:
             if len(re.findall(r"(?<!\\)\$", ln)) % 2 != 0:
                 raise ValueError(f"{name}:{lineno}: unbalanced $ in line: {raw_ln[:100]}")
+            prose_only = re.sub(r"\$(?:\\.|[^$])+\$", "", ln)
+            if "{" in prose_only or "}" in prose_only:
+                raise ValueError(f"{name}:{lineno}: stray brace outside math: {raw_ln[:100]}")
     if in_display:
         raise ValueError(f"{name}: unclosed $$ display math block")
 

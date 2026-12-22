@@ -13,17 +13,20 @@
 \setcounter{equation}{0}
 \setcounter{figure}{0}
 \setcounter{table}{0}
+\setcounter{theorem}{0}
 \setcounter{secnumdepth}{2}
 \renewcommand{\thesection}{\Roman{section}}
 \renewcommand{\thesubsection}{\Alph{subsection}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
 \renewcommand{\theHsection}{SM.\Roman{section}}
 \renewcommand{\theHsubsection}{SM.\Roman{section}.\Alph{subsection}}
 \renewcommand{\theHequation}{SM.\arabic{equation}}
 \renewcommand{\theHfigure}{SM.\arabic{figure}}
 \renewcommand{\theHtable}{SM.\arabic{table}}
+\renewcommand{\theHtheorem}{SM.\arabic{theorem}}
 
 \renewcommand\floatpagefraction{0.9}
 \renewcommand\textfraction{0.1}
@@ -1023,15 +1026,12 @@ It is illuminating to contrast Theorem~\ref{thm:trs} with the TRS classification
 
 We note that when additional symmetries are present, positivity can also be read off directly at a fixed convergent configuration without invoking the zero-field path~\eqref{eq:trs_path}. Two notable examples occur in our models below: (i) in a particle-number-conserving system with a Kramers TRS ($\Theta^2=-I$), every real eigenvalue is Kramers-degenerate, so $W(\phi)=\prod_{\rm pairs}|1-\lambda|^{-2}>0$ directly~\cite{wu2005prb}; and (ii) when a conserved unitary symmetry $P$ ($P^2=I$) splits the system into two decoupled bosonic sectors exchanged by an anticommuting TRS $\Theta_1$ ($P\Theta_1=-\Theta_1P$, realized by two anticommuting TRSs with $\Theta_1^2=+I,\ \Theta_2^2=-I$ and $P=\Theta_1\Theta_2$), the two sector weights satisfy $W_-=\overline{W_+}$, yielding $W(\phi)=W_+W_-=|W_+|^2>0$ directly~\cite{li2016prl}. Theorem~\ref{thm:trs} unifies and generalizes these cases by showing that, under trace convergence, a shared TRS of either sign ($\Theta^2=\pm I$) already suffices even when pairing couples the modes without leaving a decoupled sector or Kramers degeneracy.
 
-\section{Unified contraction-semigroup formulation}
+\section{Contraction-semigroup perspective}
 \label{app:semigroup}
 
-The trace-convergence condition (Theorem~\ref{thm:convergence}) and the time-reversal sign-problem-free condition (Theorem~\ref{thm:trs}) admit a compact unified formulation in the language of contraction semigroups~\cite{wei2024prb}. In this section we show that requiring the slice propagators to lie inside a TRS-invariant bosonic contraction semigroup furnishes a single sufficient condition guaranteeing both finite bosonic traces and strictly positive weights.
+In the main text, trace convergence (Theorem~\ref{thm:convergence}) and sign-problem-free positivity (Theorem~\ref{thm:trs}) are established directly for the Hubbard-Stratonovich decomposition of Eq.~\eqref{eq:H_general}. Here we present an alternative, unified perspective in the language of contraction semigroups~\cite{wei2024prb}: both finite bosonic traces and strictly positive configuration weights follow from a single contraction and time-reversal condition on the Nambu slice propagators.
 
-\subsection{Physical metric and contraction semigroup}
-\label{app:semigroup_def}
-
-In the Nambu basis $\hat\chi=(\hat{\bb a},\hat{\bb a}^+)^\trans$ of Sec.~\ref{app:algebra}, the commutators between $\hat\chi$ and its Hermitian conjugate define the Hermitian \emph{physical metric}
+In the Nambu basis $\hat\chi=(\hat{\bb a},\hat{\bb a}^+)^\trans$ of Sec.~\ref{app:algebra}, the commutators between $\hat\chi$ and its Hermitian conjugate define the diagonal Hermitian metric
 \begin{equation}
     [\hat\chi_\mu,\hat\chi_\nu^\hc]=\eta_{\mu\nu},
     \qquad
@@ -1040,76 +1040,71 @@ In the Nambu basis $\hat\chi=(\hat{\bb a},\hat{\bb a}^+)^\trans$ of Sec.~\ref{ap
     \eta^\hc=\eta,\quad \eta^2=I_{2N}.
     \label{eq:sg_metric}
 \end{equation}
-Using $\Omega=\left(\begin{smallmatrix}0&I_N\\-I_N&0\end{smallmatrix}\right)$ and the conjugation matrix $C=\left(\begin{smallmatrix}0&I_N\\I_N&0\end{smallmatrix}\right)$ satisfying $(\hat\chi_\mu)^\hc=(C\hat\chi)_\mu$, direct multiplication gives $\Omega C=\eta$ and $C\Omega=-\eta$.
-
-A $2N\times2N$ symplectic propagation matrix $M$ ($M^\trans\Omega M=\Omega$) belongs to the \emph{contraction semigroup} of $\eta$ if
-\begin{equation}
-    M^\hc\eta M\preceq\eta,
-    \label{eq:sg_contraction}
-\end{equation}
-and is \emph{strictly contracting} if $M^\hc\eta M\prec\eta$. This condition is closed under matrix multiplication: for any two matrices $M_1,M_2$ satisfying Eq.~\eqref{eq:sg_contraction},
+With $\Omega=\left(\begin{smallmatrix}0&I_N\\-I_N&0\end{smallmatrix}\right)$ and the conjugation matrix $C=\left(\begin{smallmatrix}0&I_N\\I_N&0\end{smallmatrix}\right)$ satisfying $(\hat\chi_\mu)^\hc=(C\hat\chi)_\mu$, direct multiplication gives $\Omega C=\eta$ and $C\Omega=-\eta$. A $2N\times2N$ symplectic propagation matrix $M$ ($M^\trans\Omega M=\Omega$) is \emph{contracting} with respect to $\eta$ if $M^\hc\eta M\preceq\eta$, and \emph{strictly contracting} if $M^\hc\eta M\prec\eta$. This condition is closed under matrix multiplication: for any two contracting matrices $M_1$ and $M_2$,
 \begin{equation}
     (M_1M_2)^\hc\eta(M_1M_2)-\eta
-    =M_2^\hc(M_1^\hc\eta M_1-\eta)M_2+(M_2^\hc\eta M_2-\eta)\preceq0.
+    =M_2^\hc(M_1^\hc\eta M_1-\eta)M_2+(M_2^\hc\eta M_2-\eta)\preceq0,
     \label{eq:sg_closure}
 \end{equation}
-Because every symplectic matrix is invertible, if all slice factors satisfy $M_\ell^\hc\eta M_\ell\preceq\eta$ and at least one slice is strictly contracting ($M_\ell^\hc\eta M_\ell\prec\eta$), the full ordered product $\mc M(\phi)=\ee^{A_1(\phi_1)}\cdots\ee^{A_L(\phi_L)}$ is strictly contracting, $\mc M(\phi)^\hc\eta\mc M(\phi)\prec\eta$. At the generator level, differentiating $\ee^{tA^\hc}\eta\ee^{tA}$ with respect to $t\ge0$ gives $\frac{\dd}{\dd t}(\ee^{tA^\hc}\eta\ee^{tA})=\ee^{tA^\hc}(A^\hc\eta+\eta A)\ee^{tA}$, so a sufficient condition for $\ee^A$ to be contracting (or strictly contracting) is
+and the inequality is strict whenever either factor is strictly contracting (since symplectic matrices are invertible). Combining contraction with a fixed antiunitary time-reversal symmetry $\Theta=U\mc K$ ($\Theta\hat\chi\Theta^{-1}=U\hat\chi$, $\overline UU=\pm I_{2N}$) defines the TRS-invariant contraction semigroup
 \begin{equation}
-    A^\hc\eta+\eta A\preceq0
-    \qquad
-    (\text{strictly contracting if } A^\hc\eta+\eta A\prec0).
-    \label{eq:sg_generator}
+    \mc S_\Theta
+    =\bigl\{M\in\mathrm{Sp}(2N,\mathbb C)\;\big|\; M^\hc\eta M\preceq\eta,\; U^{-1}\overline MU=M\bigr\}.
+    \label{eq:sg_def}
 \end{equation}
+Because $\Theta^2=+I$ and $\Theta^2=-I$ are inequivalent antiunitary symmetries, they define two distinct symmetry classes of contraction semigroups, one for each sign of $\Theta^2=\pm I$. At the generator level, differentiating $\ee^{tA^\hc}\eta\ee^{tA}$ gives $\frac{\dd}{\dd t}(\ee^{tA^\hc}\eta\ee^{tA})=\ee^{tA^\hc}(A^\hc\eta+\eta A)\ee^{tA}$, so a slice propagator $\ee^{A_\ell}$ lies in $\mc S_\Theta$ whenever its symplectic generator $A_\ell$ obeys $A_\ell^\hc\eta+\eta A_\ell\preceq0$ and $U^{-1}\overline{A_\ell}U=A_\ell$ (strictly contracting if $A_\ell^\hc\eta+\eta A_\ell\prec0$). In particular, for the main-text HS decomposition with $g_\gamma>0$, every free thermal slice $\ee^{-\Delta\tau\hat H_0}$ is strictly contracting ($A_0^\hc\eta+\eta A_0\prec0$), while every unitary HS factor preserves $\eta$ ($A_\ell^\hc\eta+\eta A_\ell=0$).
 
-\subsection{Strict contraction implies a finite trace}
-\label{app:semigroup_trace}
+\begin{theorem}[Contraction-semigroup criterion]
+\label{thm:semigroup}
+Fix an antiunitary time-reversal symmetry $\Theta=U\mc K$ ($\Theta^2=\pm I$). Suppose that for every auxiliary-field configuration $\phi$, each slice $\hat h_\ell(\phi_\ell)=\hat h(A_\ell(\phi_\ell),\xi_\ell(\phi_\ell))$ is invariant under $\Theta$ and satisfies $A_\ell(\phi_\ell)^\hc\eta+\eta A_\ell(\phi_\ell)\preceq0$ (so every slice propagator $\ee^{A_\ell(\phi_\ell)}$ lies in $\mc S_\Theta$), with at least one slice strictly contracting ($A_\ell^\hc\eta+\eta A_\ell\prec0$). Then the bosonic trace $W(\phi)=\Tr\prod_{\ell=1}^{L}\ee^{\hat h_\ell(\phi_\ell)}$ is finite and strictly positive for every $\phi$, so the simulation is sign-problem-free.
+\end{theorem}
 
-We now show that any fixed-field Gaussian propagator $\hat U$ whose Nambu matrix $\mc M$ ($\hat\chi\hat U=\hat U\mc M\hat\chi$) is strictly contracting, $\mc M^\hc\eta\mc M\prec\eta$, has a finite bosonic trace ($\Tr|\hat U|<\infty$, hence $|\Tr\,\hat U|\le\Tr|\hat U|<\infty$).
+In the particle-number-conserving case $\mc M=\diag(\mc B,(\mc B^{-1})^\trans)$, strict contraction $\mc M^\hc\eta\mc M\prec\eta$ reduces directly to $\mc B^\hc\mc B\prec I_N$, meaning that every singular value of $\mc B$ is strictly less than unity.
 
-Although $\hat U$ is non-Hermitian in general, $\hat\rho=\hat U^\hc\hat U$ is a positive Hermitian Gaussian operator. Taking the Hermitian conjugate of $\hat\chi\hat U=\hat U\mc M\hat\chi$ yields $\hat U^\hc(C\hat\chi)=\overline{\mc M}(C\hat\chi)\hat U^\hc$, or $\hat\chi\hat U^\hc=\hat U^\hc(C\overline{\mc M}^{-1}C)\hat\chi$. From $\mc M^\trans\Omega\mc M=\Omega$ and $\Omega^2=-I_{2N}$ we have $\mc M^{-1}=-\Omega\mc M^\trans\Omega$, so $\overline{\mc M}^{-1}=-\Omega\mc M^\hc\Omega$ and
-\begin{equation}
-    C\overline{\mc M}^{-1}C=-C\Omega\mc M^\hc\Omega C=\eta\mc M^\hc\eta.
-\end{equation}
-Passing $\hat\chi$ through $\hat U^\hc\hat U$ therefore gives
+\emph{Proof of Theorem~\ref{thm:semigroup}.} We establish finiteness and positivity in two steps.
+
+\emph{Step 1: Strict contraction implies a finite trace.} By Eq.~\eqref{eq:sg_closure}, the full Nambu propagator $\mc M=\ee^{A_1}\cdots\ee^{A_L}$ of $\hat U=\prod_{\ell=1}^{L}\ee^{\hat h_\ell}$ is strictly contracting, $\mc M^\hc\eta\mc M\prec\eta$. Although $\hat U$ is non-Hermitian in general, $\hat\rho=\hat U^\hc\hat U$ is a positive Hermitian Gaussian operator. Taking the Hermitian conjugate of $\hat\chi\hat U=\hat U\mc M\hat\chi$ and using $(\hat\chi_\mu)^\hc=(C\hat\chi)_\mu$ yields $\hat\chi\hat U^\hc=\hat U^\hc(C\overline{\mc M}^{-1}C)\hat\chi$. From $\mc M^\trans\Omega\mc M=\Omega$ and $\Omega^2=-I_{2N}$ we have $\mc M^{-1}=-\Omega\mc M^\trans\Omega$, hence $C\overline{\mc M}^{-1}C=-C\Omega\mc M^\hc\Omega C=\eta\mc M^\hc\eta$, and passing $\hat\chi$ through $\hat U^\hc\hat U$ gives
 \begin{equation}
     \hat\chi(\hat U^\hc\hat U)=(\hat U^\hc\hat U)K\hat\chi,
     \qquad
-    K=\eta\mc M^\hc\eta\mc M.
+    K=\eta\mc M^\hc\eta\mc M,
     \label{eq:sg_rho_prop}
 \end{equation}
-Since $\hat\rho=\hat\rho^\hc$, the same conjugation relation implies $C\overline KC=K^{-1}$.
+with $C\overline KC=K^{-1}$ because $\hat\rho=\hat\rho^\hc$.
 
-Set $P=\eta-\mc M^\hc\eta\mc M\succ0$. Because $P$ is strictly positive definite, $S=P^{-1/2}$ is well defined and Hermitian, so $S\eta S$ is Hermitian and diagonalized by a unitary matrix $V$: $V^\hc(S\eta S)V=D=\diag(d_1,\ldots,d_{2N})$. Since the congruence $S\eta S$ preserves the numbers of positive and negative eigenvalues, $D$ has $N$ positive entries $d_1,\ldots,d_N>0$ and $N$ negative entries $d_{N+1},\ldots,d_{2N}<0$. Defining $T=SV|D|^{-1/2}$ gives simultaneously $T^\hc\eta T=\eta$ and $T^\hc PT=|D|^{-1}$, whence
+Now set $P=\eta-\mc M^\hc\eta\mc M\succ0$. Because $P$ is strictly positive definite, $S=P^{-1/2}$ is well defined and Hermitian, so $S\eta S$ is Hermitian and diagonalized by a unitary matrix $V$: $V^\hc(S\eta S)V=D=\diag(d_1,\ldots,d_{2N})$. By Sylvester's law of inertia, $S\eta S$ has the same numbers of positive and negative eigenvalues as $\eta$, so we may order $d_1,\ldots,d_N>0$ and $d_{N+1},\ldots,d_{2N}<0$. Defining $T=SV|D|^{-1/2}$ gives simultaneously $T^\hc\eta T=\eta$ and $T^\hc PT=|D|^{-1}$, whence
 \begin{equation}
     T^\hc(\mc M^\hc\eta\mc M)T
     =\eta-|D|^{-1}
     =\diag\!\left(1-d_1^{-1},\ldots,1-d_N^{-1},\ -(1+|d_{N+1}|^{-1}),\ldots,-(1+|d_{2N}|^{-1})\right).
     \label{eq:sg_inertia}
 \end{equation}
-Because $\mc M$ is invertible, $\mc M^\hc\eta\mc M$ also has $N$ positive and $N$ negative eigenvalues. The last $N$ diagonal entries of Eq.~\eqref{eq:sg_inertia} are strictly negative ($<-1$), so all first $N$ entries must satisfy $0<\kappa_j\equiv1-d_j^{-1}<1$ ($j=1,\ldots,N$). Left-multiplying Eq.~\eqref{eq:sg_inertia} by $\eta$ and using $\eta T^\hc=T^{-1}\eta$ shows that the first $N$ columns $v_1,\ldots,v_N$ of $T$ are eigenvectors of $K=\eta\mc M^\hc\eta\mc M$ with eigenvalues $\kappa_j\in(0,1)$ and norms $v_i^\hc\eta v_j=\delta_{ij}$. Applying $C\overline{(\cdot)}$ produces $w_j=C\overline{v_j}$ with $Kw_j=\kappa_j^{-1}w_j$ ($\kappa_j^{-1}>1$), $w_i^\hc\eta w_j=-\delta_{ij}$, and $v_i^\hc\eta w_j=0$ (since $\kappa_i<1<\kappa_j^{-1}$). Hence $T_{\rm Bog}=(v_1,\ldots,v_N,w_1,\ldots,w_N)$ satisfies $T_{\rm Bog}^\hc\eta T_{\rm Bog}=\eta$, $C\overline{T_{\rm Bog}}C=T_{\rm Bog}$, and $T_{\rm Bog}^\trans\Omega T_{\rm Bog}=\Omega$, defining a canonical Bogoliubov transformation to normal modes $\hat\beta_j$ with strictly positive excitation energies $E_j=-\frac12\ln\kappa_j>0$. In this basis, $|\hat U|=(\hat U^\hc\hat U)^{1/2}=c_0\,\ee^{-\sum_{j=1}^{N}E_j(\hat\beta_j^+\hat\beta_j+1/2)}$ ($c_0>0$), which has a finite trace:
+Since $\mc M$ is invertible, $\mc M^\hc\eta\mc M$ also has $N$ positive and $N$ negative eigenvalues; as the last $N$ diagonal entries of Eq.~\eqref{eq:sg_inertia} are strictly negative ($<-1$), all first $N$ entries must satisfy $0<\kappa_j\equiv1-d_j^{-1}<1$ ($j=1,\ldots,N$). Left-multiplying Eq.~\eqref{eq:sg_inertia} by $\eta$ and using $\eta T^\hc=T^{-1}\eta$ shows that the first $N$ columns $v_1,\ldots,v_N$ of $T$ obey $Kv_j=\kappa_jv_j$ and $v_i^\hc\eta v_j=\delta_{ij}$. Defining $w_j=C\overline{v_j}$ gives $Kw_j=\kappa_j^{-1}w_j$ ($\kappa_j^{-1}>1$), $w_i^\hc\eta w_j=-\delta_{ij}$, and $v_i^\hc\eta w_j=0$ (since $\kappa_i<1<\kappa_j^{-1}$). Hence $T_{\rm Bog}=(v_1,\ldots,v_N,w_1,\ldots,w_N)$ satisfies $T_{\rm Bog}^\hc\eta T_{\rm Bog}=\eta$, $C\overline{T_{\rm Bog}}C=T_{\rm Bog}$, and $T_{\rm Bog}^\trans\Omega T_{\rm Bog}=\Omega$, defining a canonical Bogoliubov transformation to normal modes $\hat\beta_j$ with strictly positive excitation energies $E_j=-\frac12\ln\kappa_j>0$. In this basis, $|\hat U|=(\hat U^\hc\hat U)^{1/2}=c_0\,\ee^{-\sum_{j=1}^{N}E_j(\hat\beta_j^+\hat\beta_j+1/2)}$ ($c_0>0$), yielding a finite trace:
 \begin{equation}
-    \Tr|\hat U|=c_0\prod_{j=1}^{N}\frac{\ee^{-E_j/2}}{1-\ee^{-E_j}}<\infty.
+    |\Tr\,\hat U|
+    \le\Tr|\hat U|
+    =c_0\prod_{j=1}^{N}\frac{\ee^{-E_j/2}}{1-\ee^{-E_j}}<\infty.
     \label{eq:sg_trace_class}
 \end{equation}
-In the particle-number-conserving case $\mc M=\diag(\mc B,(\mc B^{-1})^\trans)$, the strict contraction condition $\mc M^\hc\eta\mc M\prec\eta$ reduces directly to $\mc B^\hc\mc B\prec I_N$, meaning that every singular value of $\mc B$ is strictly less than unity.
 
-\subsection{Unified sufficient condition for trace convergence and positivity}
-\label{app:semigroup_unified}
+\emph{Step 2: Positivity via interpolation inside $\mc S_\Theta$.} Because a physical TRS $\Theta=U\mc K$ preserves both the bosonic commutators ($U^\trans\Omega U=\Omega$) and Hermitian conjugation ($C\overline UC=U$, so $U^\hc=CU^\trans C$), we have $U^\hc\eta U=(CU^\trans C)\eta U=-C(U^\trans\Omega U)=-C\Omega=\eta$, and thus $U^{-1}=\eta U^\hc\eta$. Together with $\overline UU=\pm I_{2N}$ (and its Hermitian conjugate $U^\hc U^\trans=\pm I_{2N}$), the reference generator
+\begin{equation}
+    A_{\rm ref}=-\eta(I_{2N}+U^\hc U),
+    \qquad
+    \xi_{\rm ref}=0
+    \label{eq:sg_ref}
+\end{equation}
+satisfies $\Omega A_{\rm ref}+A_{\rm ref}^\trans\Omega=0$, $A_{\rm ref}^\hc\eta+\eta A_{\rm ref}=-2(I_{2N}+U^\hc U)\prec0$, and $U^{-1}\overline{A_{\rm ref}}U=A_{\rm ref}$ (for any unitary TRS, $A_{\rm ref}$ reduces simply to $-2\eta$). Moreover, $\hat h_{\rm ref}=\hat h(A_{\rm ref},0)=-\frac12\hat\chi^\hc(I_{2N}+U^\hc U)\hat\chi$ is the negative of a strictly positive Hermitian quadratic Hamiltonian, so the reference trace $W_{\rm ref}=\Tr\,\ee^{L\hat h_{\rm ref}}$ is finite and strictly positive.
 
-Now combine the contraction semigroup with a shared antiunitary TRS $\Theta=U\mc K$ ($\Theta\hat\chi\Theta^{-1}=U\hat\chi$). Because a physical TRS preserves both the bosonic commutators ($U^\trans\Omega U=\Omega$) and Hermitian conjugation ($C\overline U C=U$, so $U^\hc=CU^\trans C$), $U$ automatically preserves the physical metric,
+Now connect this reference to any target configuration $\phi$ by linear interpolation,
 \begin{equation}
-    U^\hc\eta U=(CU^\trans C)\eta U=-C(U^\trans\Omega U)=-C\Omega=\eta.
-\end{equation}
-Suppose that for every auxiliary-field configuration $\phi$, each slice generator $(A_\ell(\phi_\ell),\xi_\ell(\phi_\ell))$ obeys
-\begin{equation}
-    A_\ell(\phi_\ell)^\hc\eta+\eta A_\ell(\phi_\ell)\preceq0,
+    A_\ell(s)=(1-s)A_{\rm ref}+sA_\ell(\phi_\ell),
     \qquad
-    U^{-1}\overline{A_\ell(\phi_\ell)}U=A_\ell(\phi_\ell),
-    \qquad
-    \xi_\ell(\phi_\ell)\in\mathbb R,
-    \label{eq:sg_unified_cond}
+    \xi_\ell(s)=s\xi_\ell(\phi_\ell)
+    \qquad (0\le s\le1).
+    \label{eq:sg_interp}
 \end{equation}
-with at least one slice strictly contracting ($A_\ell^\hc\eta+\eta A_\ell\prec0$), and that a positive thermal reference slice generator $A_0$ ($A_0^\hc\eta+\eta A_0\prec0$, $U^{-1}\overline{A_0}U=A_0$, $W_{\rm ref}>0$, such as the zero-field free propagator $\ee^{-\beta\hat H_0}$) satisfies the same conditions. Because the inequalities and symmetry relations in Eq.~\eqref{eq:sg_unified_cond} are preserved under nonnegative linear combinations, the straight-line interpolation $A_\ell(s)=(1-s)A_0+sA_\ell(\phi_\ell)$ ($0\le s\le1$), which for standard HS decompositions reduces to scaling $\phi\mapsto s\phi$, keeps $\mc M(s)$ strictly contracting and TRS-invariant for every $s\in[0,1]$. By Sec.~\ref{app:semigroup_trace}, the trace stays finite throughout $0\le s\le1$, and the continuity argument of Sec.~\ref{app:trs_paired} immediately establishes $W(\phi)=W(1)>0$ for both $\Theta^2=+I$ and $\Theta^2=-I$.
+Because the generator inequalities $A^\hc\eta+\eta A\preceq0$ and the TRS relations $U^{-1}\overline AU=A$, $\xi\in\mathbb R$ are preserved under nonnegative linear combinations, every slice propagator $\ee^{A_\ell(s)}$ stays in $\mc S_\Theta$ for all $s\in[0,1]$, with at least one slice strictly contracting (all slices for $s<1$, and at least one by hypothesis at $s=1$). By Step~1, $W(s)$ remains finite throughout $0\le s\le1$. Repeating the reality, zero-exclusion, and continuity argument of Sec.~\ref{app:trs_paired} starting from $W(0)=W_{\rm ref}>0$ therefore locks $W(s)$ onto the positive square-root branch and establishes $W(\phi)=W(1)>0$. This completes the proof of Theorem~\ref{thm:semigroup}.
 
 \section{Benchmark models and numerical details}
 \label{app:benchmark_details}

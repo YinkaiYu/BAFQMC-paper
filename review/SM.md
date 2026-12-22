@@ -4,7 +4,7 @@
 
 **Authors:** Yin-Kai Yu, Zhong-Chao Wei, and Zi-Xiang Li
 
-**Diff highlight vs `main` (`2415e76`):** blue box = changed (180 blocks), plain text = unchanged (197 blocks).
+**Diff highlight vs `main` (`2415e76`):** blue box = changed (178 blocks), plain text = unchanged (197 blocks).
 
 ---
 
@@ -29,10 +29,7 @@
   - V.A. Number-conserving case $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
   - V.B. General paired (Nambu) case $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
   - V.C. Comparison with fermionic AFQMC and special cases $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
-- VI. Unified contraction-semigroup formulation $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
-  - VI.A. Physical metric and contraction semigroup $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
-  - VI.B. Strict contraction implies a finite trace $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
-  - VI.C. Unified sufficient condition for trace convergence and positivity $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
+- VI. Contraction-semigroup perspective $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
 - VII. Benchmark models and numerical details $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
 - VIII. More sign-problem-free models as examples and applications $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
   - VIII.A. Opposite-flux Hofstadter–Bose–Hubbard model $\colorbox{#DBEAFE}{\textcolor{#1E40AF}{\textsf{\small CHANGED}}}$
@@ -1184,15 +1181,12 @@ $$
 
 ---
 
-## VI. Unified contraction-semigroup formulation
+## VI. Contraction-semigroup perspective
 
 > [!NOTE]
-> The trace-convergence condition (Theorem 1) and the time-reversal sign-problem-free condition (Theorem 2) admit a compact unified formulation in the language of contraction semigroups [90]. In this section we show that requiring the slice propagators to lie inside a TRS-invariant bosonic contraction semigroup furnishes a single sufficient condition guaranteeing both finite bosonic traces and strictly positive weights.
-
-### VI.A. Physical metric and contraction semigroup
-
-> [!NOTE]
-> In the Nambu basis $\hat\chi=(\hat{\boldsymbol{a}},\hat{\boldsymbol{a}}^+)^\mathsf{T}$ of Sec. III A, the commutators between $\hat\chi$ and its Hermitian conjugate define the Hermitian *physical metric*
+> In the main text, trace convergence (Theorem 1) and sign-problem-free positivity (Theorem 2) are established directly for the Hubbard-Stratonovich decomposition of Eq. (1). Here we present an alternative, unified perspective in the language of contraction semigroups [90]: both finite bosonic traces and strictly positive configuration weights follow from a single contraction and time-reversal condition on the Nambu slice propagators.
+>
+> In the Nambu basis $\hat\chi=(\hat{\boldsymbol{a}},\hat{\boldsymbol{a}}^+)^\mathsf{T}$ of Sec. III A, the commutators between $\hat\chi$ and its Hermitian conjugate define the diagonal Hermitian metric
 >
 > $$
 > [\hat\chi_\mu,\hat\chi_\nu^\dagger]=\eta_{\mu\nu},
@@ -1202,86 +1196,74 @@ $$
 >     \eta^\dagger=\eta,\quad \eta^2=I_{2N}. \tag{S119}
 > $$
 >
-> Using $\Omega=\left(\begin{smallmatrix}0&I_N\\-I_N&0\end{smallmatrix}\right)$ and the conjugation matrix $C=\left(\begin{smallmatrix}0&I_N\\I_N&0\end{smallmatrix}\right)$ satisfying $(\hat\chi_\mu)^\dagger=(C\hat\chi)_\mu$, direct multiplication gives $\Omega C=\eta$ and $C\Omega=-\eta$.
->
-> A $2N\times2N$ symplectic propagation matrix $M$ ($M^\mathsf{T}\Omega M=\Omega$) belongs to the *contraction semigroup* of $\eta$ if
->
-> $$
-> M^\dagger\eta M\preceq\eta, \tag{S120}
-> $$
->
-> and is *strictly contracting* if $M^\dagger\eta M\prec\eta$. This condition is closed under matrix multiplication: for any two matrices $M_1,M_2$ satisfying Eq. (S120),
+> With $\Omega=\left(\begin{smallmatrix}0&I_N\\-I_N&0\end{smallmatrix}\right)$ and the conjugation matrix $C=\left(\begin{smallmatrix}0&I_N\\I_N&0\end{smallmatrix}\right)$ satisfying $(\hat\chi_\mu)^\dagger=(C\hat\chi)_\mu$, direct multiplication gives $\Omega C=\eta$ and $C\Omega=-\eta$. A $2N\times2N$ symplectic propagation matrix $M$ ($M^\mathsf{T}\Omega M=\Omega$) is *contracting* with respect to $\eta$ if $M^\dagger\eta M\preceq\eta$, and *strictly contracting* if $M^\dagger\eta M\prec\eta$. This condition is closed under matrix multiplication: for any two contracting matrices $M_1$ and $M_2$,
 >
 > $$
 > (M_1M_2)^\dagger\eta(M_1M_2)-\eta
->     =M_2^\dagger(M_1^\dagger\eta M_1-\eta)M_2+(M_2^\dagger\eta M_2-\eta)\preceq0. \tag{S121}
+>     =M_2^\dagger(M_1^\dagger\eta M_1-\eta)M_2+(M_2^\dagger\eta M_2-\eta)\preceq0, \tag{S120}
 > $$
 >
-> Because every symplectic matrix is invertible, if all slice factors satisfy $M_\ell^\dagger\eta M_\ell\preceq\eta$ and at least one slice is strictly contracting ($M_\ell^\dagger\eta M_\ell\prec\eta$), the full ordered product $\mathcal{M}(\phi)=\mathrm{e}^{A_1(\phi_1)}\cdots\mathrm{e}^{A_L(\phi_L)}$ is strictly contracting, $\mathcal{M}(\phi)^\dagger\eta\mathcal{M}(\phi)\prec\eta$. At the generator level, differentiating $\mathrm{e}^{tA^\dagger}\eta\mathrm{e}^{tA}$ with respect to $t\ge0$ gives $\frac{\mathrm{d}}{\mathrm{d} t}(\mathrm{e}^{tA^\dagger}\eta\mathrm{e}^{tA})=\mathrm{e}^{tA^\dagger}(A^\dagger\eta+\eta A)\mathrm{e}^{tA}$, so a sufficient condition for $\mathrm{e}^A$ to be contracting (or strictly contracting) is
+> and the inequality is strict whenever either factor is strictly contracting (since symplectic matrices are invertible). Combining contraction with a fixed antiunitary time-reversal symmetry $\Theta=U\mathcal{K}$ ($\Theta\hat\chi\Theta^{-1}=U\hat\chi$, $\overline UU=\pm I_{2N}$) defines the TRS-invariant contraction semigroup
 >
 > $$
-> A^\dagger\eta+\eta A\preceq0
->     \qquad
->     (\text{strictly contracting if } A^\dagger\eta+\eta A\prec0). \tag{S122}
-> $$
-
-### VI.B. Strict contraction implies a finite trace
-
-> [!NOTE]
-> We now show that any fixed-field Gaussian propagator $\hat U$ whose Nambu matrix $\mathcal{M}$ ($\hat\chi\hat U=\hat U\mathcal{M}\hat\chi$) is strictly contracting, $\mathcal{M}^\dagger\eta\mathcal{M}\prec\eta$, has a finite bosonic trace ($\operatorname{Tr}|\hat U|<\infty$, hence $|\operatorname{Tr}\,\hat U|\le\operatorname{Tr}|\hat U|<\infty$).
->
-> Although $\hat U$ is non-Hermitian in general, $\hat\rho=\hat U^\dagger\hat U$ is a positive Hermitian Gaussian operator. Taking the Hermitian conjugate of $\hat\chi\hat U=\hat U\mathcal{M}\hat\chi$ yields $\hat U^\dagger(C\hat\chi)=\overline{\mathcal{M}}(C\hat\chi)\hat U^\dagger$, or $\hat\chi\hat U^\dagger=\hat U^\dagger(C\overline{\mathcal{M}}^{-1}C)\hat\chi$. From $\mathcal{M}^\mathsf{T}\Omega\mathcal{M}=\Omega$ and $\Omega^2=-I_{2N}$ we have $\mathcal{M}^{-1}=-\Omega\mathcal{M}^\mathsf{T}\Omega$, so $\overline{\mathcal{M}}^{-1}=-\Omega\mathcal{M}^\dagger\Omega$ and
->
-> $$
-> C\overline{\mathcal{M}}^{-1}C=-C\Omega\mathcal{M}^\dagger\Omega C=\eta\mathcal{M}^\dagger\eta. \tag{S123}
+> \mathcal{S}_\Theta
+>     =\bigl\{M\in\mathrm{Sp}(2N,\mathbb{C})\;\big|\; M^\dagger\eta M\preceq\eta,\; U^{-1}\overline MU=M\bigr\}. \tag{S121}
 > $$
 >
-> Passing $\hat\chi$ through $\hat U^\dagger\hat U$ therefore gives
+> Because $\Theta^2=+I$ and $\Theta^2=-I$ are inequivalent antiunitary symmetries, they define two distinct symmetry classes of contraction semigroups, one for each sign of $\Theta^2=\pm I$. At the generator level, differentiating $\mathrm{e}^{tA^\dagger}\eta\mathrm{e}^{tA}$ gives $\frac{\mathrm{d}}{\mathrm{d} t}(\mathrm{e}^{tA^\dagger}\eta\mathrm{e}^{tA})=\mathrm{e}^{tA^\dagger}(A^\dagger\eta+\eta A)\mathrm{e}^{tA}$, so a slice propagator $\mathrm{e}^{A_\ell}$ lies in $\mathcal{S}_\Theta$ whenever its symplectic generator $A_\ell$ obeys $A_\ell^\dagger\eta+\eta A_\ell\preceq0$ and $U^{-1}\overline{A_\ell}U=A_\ell$ (strictly contracting if $A_\ell^\dagger\eta+\eta A_\ell\prec0$). In particular, for the main-text HS decomposition with $g_\gamma>0$, every free thermal slice $\mathrm{e}^{-\Delta\tau\hat H_0}$ is strictly contracting ($A_0^\dagger\eta+\eta A_0\prec0$), while every unitary HS factor preserves $\eta$ ($A_\ell^\dagger\eta+\eta A_\ell=0$).
+>
+> **Theorem S1 (Contraction-semigroup criterion).** *Fix an antiunitary time-reversal symmetry $\Theta=U\mathcal{K}$ ($\Theta^2=\pm I$). Suppose that for every auxiliary-field configuration $\phi$, each slice $\hat h_\ell(\phi_\ell)=\hat h(A_\ell(\phi_\ell),\xi_\ell(\phi_\ell))$ is invariant under $\Theta$ and satisfies $A_\ell(\phi_\ell)^\dagger\eta+\eta A_\ell(\phi_\ell)\preceq0$ (so every slice propagator $\mathrm{e}^{A_\ell(\phi_\ell)}$ lies in $\mathcal{S}_\Theta$), with at least one slice strictly contracting ($A_\ell^\dagger\eta+\eta A_\ell\prec0$). Then the bosonic trace $W(\phi)=\operatorname{Tr}\prod_{\ell=1}^{L}\mathrm{e}^{\hat h_\ell(\phi_\ell)}$ is finite and strictly positive for every $\phi$, so the simulation is sign-problem-free.*
+>
+> In the particle-number-conserving case $\mathcal{M}=\operatorname{diag}(\mathcal{B},(\mathcal{B}^{-1})^\mathsf{T})$, strict contraction $\mathcal{M}^\dagger\eta\mathcal{M}\prec\eta$ reduces directly to $\mathcal{B}^\dagger\mathcal{B}\prec I_N$, meaning that every singular value of $\mathcal{B}$ is strictly less than unity.
+>
+> *Proof of Theorem S1.* We establish finiteness and positivity in two steps.
+>
+> *Step 1: Strict contraction implies a finite trace.* By Eq. (S120), the full Nambu propagator $\mathcal{M}=\mathrm{e}^{A_1}\cdots\mathrm{e}^{A_L}$ of $\hat U=\prod_{\ell=1}^{L}\mathrm{e}^{\hat h_\ell}$ is strictly contracting, $\mathcal{M}^\dagger\eta\mathcal{M}\prec\eta$. Although $\hat U$ is non-Hermitian in general, $\hat\rho=\hat U^\dagger\hat U$ is a positive Hermitian Gaussian operator. Taking the Hermitian conjugate of $\hat\chi\hat U=\hat U\mathcal{M}\hat\chi$ and using $(\hat\chi_\mu)^\dagger=(C\hat\chi)_\mu$ yields $\hat\chi\hat U^\dagger=\hat U^\dagger(C\overline{\mathcal{M}}^{-1}C)\hat\chi$. From $\mathcal{M}^\mathsf{T}\Omega\mathcal{M}=\Omega$ and $\Omega^2=-I_{2N}$ we have $\mathcal{M}^{-1}=-\Omega\mathcal{M}^\mathsf{T}\Omega$, hence $C\overline{\mathcal{M}}^{-1}C=-C\Omega\mathcal{M}^\dagger\Omega C=\eta\mathcal{M}^\dagger\eta$, and passing $\hat\chi$ through $\hat U^\dagger\hat U$ gives
 >
 > $$
 > \hat\chi(\hat U^\dagger\hat U)=(\hat U^\dagger\hat U)K\hat\chi,
 >     \qquad
->     K=\eta\mathcal{M}^\dagger\eta\mathcal{M}. \tag{S124}
+>     K=\eta\mathcal{M}^\dagger\eta\mathcal{M}, \tag{S122}
 > $$
 >
-> Since $\hat\rho=\hat\rho^\dagger$, the same conjugation relation implies $C\overline KC=K^{-1}$.
+> with $C\overline KC=K^{-1}$ because $\hat\rho=\hat\rho^\dagger$.
 >
-> Set $P=\eta-\mathcal{M}^\dagger\eta\mathcal{M}\succ0$. Because $P$ is strictly positive definite, $S=P^{-1/2}$ is well defined and Hermitian, so $S\eta S$ is Hermitian and diagonalized by a unitary matrix $V$: $V^\dagger(S\eta S)V=D=\operatorname{diag}(d_1,\ldots,d_{2N})$. Since the congruence $S\eta S$ preserves the numbers of positive and negative eigenvalues, $D$ has $N$ positive entries $d_1,\ldots,d_N>0$ and $N$ negative entries $d_{N+1},\ldots,d_{2N}<0$. Defining $T=SV|D|^{-1/2}$ gives simultaneously $T^\dagger\eta T=\eta$ and $T^\dagger PT=|D|^{-1}$, whence
+> Now set $P=\eta-\mathcal{M}^\dagger\eta\mathcal{M}\succ0$. Because $P$ is strictly positive definite, $S=P^{-1/2}$ is well defined and Hermitian, so $S\eta S$ is Hermitian and diagonalized by a unitary matrix $V$: $V^\dagger(S\eta S)V=D=\operatorname{diag}(d_1,\ldots,d_{2N})$. By Sylvester's law of inertia, $S\eta S$ has the same numbers of positive and negative eigenvalues as $\eta$, so we may order $d_1,\ldots,d_N>0$ and $d_{N+1},\ldots,d_{2N}<0$. Defining $T=SV|D|^{-1/2}$ gives simultaneously $T^\dagger\eta T=\eta$ and $T^\dagger PT=|D|^{-1}$, whence
 >
 > $$
 > T^\dagger(\mathcal{M}^\dagger\eta\mathcal{M})T
 >     =\eta-|D|^{-1}
->     =\operatorname{diag}\!\left(1-d_1^{-1},\ldots,1-d_N^{-1},\ -(1+|d_{N+1}|^{-1}),\ldots,-(1+|d_{2N}|^{-1})\right). \tag{S125}
+>     =\operatorname{diag}\!\left(1-d_1^{-1},\ldots,1-d_N^{-1},\ -(1+|d_{N+1}|^{-1}),\ldots,-(1+|d_{2N}|^{-1})\right). \tag{S123}
 > $$
 >
-> Because $\mathcal{M}$ is invertible, $\mathcal{M}^\dagger\eta\mathcal{M}$ also has $N$ positive and $N$ negative eigenvalues. The last $N$ diagonal entries of Eq. (S125) are strictly negative ($<-1$), so all first $N$ entries must satisfy $0<\kappa_j\equiv1-d_j^{-1}<1$ ($j=1,\ldots,N$). Left-multiplying Eq. (S125) by $\eta$ and using $\eta T^\dagger=T^{-1}\eta$ shows that the first $N$ columns $v_1,\ldots,v_N$ of $T$ are eigenvectors of $K=\eta\mathcal{M}^\dagger\eta\mathcal{M}$ with eigenvalues $\kappa_j\in(0,1)$ and norms $v_i^\dagger\eta v_j=\delta_{ij}$. Applying $C\overline{(\cdot)}$ produces $w_j=C\overline{v_j}$ with $Kw_j=\kappa_j^{-1}w_j$ ($\kappa_j^{-1}>1$), $w_i^\dagger\eta w_j=-\delta_{ij}$, and $v_i^\dagger\eta w_j=0$ (since $\kappa_i<1<\kappa_j^{-1}$). Hence $T_{\mathrm{Bog}}=(v_1,\ldots,v_N,w_1,\ldots,w_N)$ satisfies $T_{\mathrm{Bog}}^\dagger\eta T_{\mathrm{Bog}}=\eta$, $C\overline{T_{\mathrm{Bog}}}C=T_{\mathrm{Bog}}$, and $T_{\mathrm{Bog}}^\mathsf{T}\Omega T_{\mathrm{Bog}}=\Omega$, defining a canonical Bogoliubov transformation to normal modes $\hat\beta_j$ with strictly positive excitation energies $E_j=-\frac{1}{2}\ln\kappa_j>0$. In this basis, $|\hat U|=(\hat U^\dagger\hat U)^{1/2}=c_0\,\mathrm{e}^{-\sum_{j=1}^{N}E_j(\hat\beta_j^+\hat\beta_j+1/2)}$ ($c_0>0$), which has a finite trace:
+> Since $\mathcal{M}$ is invertible, $\mathcal{M}^\dagger\eta\mathcal{M}$ also has $N$ positive and $N$ negative eigenvalues; as the last $N$ diagonal entries of Eq. (S123) are strictly negative ($<-1$), all first $N$ entries must satisfy $0<\kappa_j\equiv1-d_j^{-1}<1$ ($j=1,\ldots,N$). Left-multiplying Eq. (S123) by $\eta$ and using $\eta T^\dagger=T^{-1}\eta$ shows that the first $N$ columns $v_1,\ldots,v_N$ of $T$ obey $Kv_j=\kappa_jv_j$ and $v_i^\dagger\eta v_j=\delta_{ij}$. Defining $w_j=C\overline{v_j}$ gives $Kw_j=\kappa_j^{-1}w_j$ ($\kappa_j^{-1}>1$), $w_i^\dagger\eta w_j=-\delta_{ij}$, and $v_i^\dagger\eta w_j=0$ (since $\kappa_i<1<\kappa_j^{-1}$). Hence $T_{\mathrm{Bog}}=(v_1,\ldots,v_N,w_1,\ldots,w_N)$ satisfies $T_{\mathrm{Bog}}^\dagger\eta T_{\mathrm{Bog}}=\eta$, $C\overline{T_{\mathrm{Bog}}}C=T_{\mathrm{Bog}}$, and $T_{\mathrm{Bog}}^\mathsf{T}\Omega T_{\mathrm{Bog}}=\Omega$, defining a canonical Bogoliubov transformation to normal modes $\hat\beta_j$ with strictly positive excitation energies $E_j=-\frac{1}{2}\ln\kappa_j>0$. In this basis, $|\hat U|=(\hat U^\dagger\hat U)^{1/2}=c_0\,\mathrm{e}^{-\sum_{j=1}^{N}E_j(\hat\beta_j^+\hat\beta_j+1/2)}$ ($c_0>0$), yielding a finite trace:
 >
 > $$
-> \operatorname{Tr}|\hat U|=c_0\prod_{j=1}^{N}\frac{\mathrm{e}^{-E_j/2}}{1-\mathrm{e}^{-E_j}}<\infty. \tag{S126}
+> |\operatorname{Tr}\,\hat U|
+>     \le\operatorname{Tr}|\hat U|
+>     =c_0\prod_{j=1}^{N}\frac{\mathrm{e}^{-E_j/2}}{1-\mathrm{e}^{-E_j}}<\infty. \tag{S124}
 > $$
 >
-> In the particle-number-conserving case $\mathcal{M}=\operatorname{diag}(\mathcal{B},(\mathcal{B}^{-1})^\mathsf{T})$, the strict contraction condition $\mathcal{M}^\dagger\eta\mathcal{M}\prec\eta$ reduces directly to $\mathcal{B}^\dagger\mathcal{B}\prec I_N$, meaning that every singular value of $\mathcal{B}$ is strictly less than unity.
-
-### VI.C. Unified sufficient condition for trace convergence and positivity
-
-> [!NOTE]
-> Now combine the contraction semigroup with a shared antiunitary TRS $\Theta=U\mathcal{K}$ ($\Theta\hat\chi\Theta^{-1}=U\hat\chi$). Because a physical TRS preserves both the bosonic commutators ($U^\mathsf{T}\Omega U=\Omega$) and Hermitian conjugation ($C\overline U C=U$, so $U^\dagger=CU^\mathsf{T} C$), $U$ automatically preserves the physical metric,
+> *Step 2: Positivity via interpolation inside $\mathcal{S}_\Theta$.* Because a physical TRS $\Theta=U\mathcal{K}$ preserves both the bosonic commutators ($U^\mathsf{T}\Omega U=\Omega$) and Hermitian conjugation ($C\overline UC=U$, so $U^\dagger=CU^\mathsf{T} C$), we have $U^\dagger\eta U=(CU^\mathsf{T} C)\eta U=-C(U^\mathsf{T}\Omega U)=-C\Omega=\eta$, and thus $U^{-1}=\eta U^\dagger\eta$. Together with $\overline UU=\pm I_{2N}$ (and its Hermitian conjugate $U^\dagger U^\mathsf{T}=\pm I_{2N}$), the reference generator
 >
 > $$
-> U^\dagger\eta U=(CU^\mathsf{T} C)\eta U=-C(U^\mathsf{T}\Omega U)=-C\Omega=\eta. \tag{S127}
-> $$
->
-> Suppose that for every auxiliary-field configuration $\phi$, each slice generator $(A_\ell(\phi_\ell),\xi_\ell(\phi_\ell))$ obeys
->
-> $$
-> A_\ell(\phi_\ell)^\dagger\eta+\eta A_\ell(\phi_\ell)\preceq0,
+> A_{\mathrm{ref}}=-\eta(I_{2N}+U^\dagger U),
 >     \qquad
->     U^{-1}\overline{A_\ell(\phi_\ell)}U=A_\ell(\phi_\ell),
->     \qquad
->     \xi_\ell(\phi_\ell)\in\mathbb{R}, \tag{S128}
+>     \xi_{\mathrm{ref}}=0 \tag{S125}
 > $$
 >
-> with at least one slice strictly contracting ($A_\ell^\dagger\eta+\eta A_\ell\prec0$), and that a positive thermal reference slice generator $A_0$ ($A_0^\dagger\eta+\eta A_0\prec0$, $U^{-1}\overline{A_0}U=A_0$, $W_{\mathrm{ref}}>0$, such as the zero-field free propagator $\mathrm{e}^{-\beta\hat H_0}$) satisfies the same conditions. Because the inequalities and symmetry relations in Eq. (S128) are preserved under nonnegative linear combinations, the straight-line interpolation $A_\ell(s)=(1-s)A_0+sA_\ell(\phi_\ell)$ ($0\le s\le1$), which for standard HS decompositions reduces to scaling $\phi\mapsto s\phi$, keeps $\mathcal{M}(s)$ strictly contracting and TRS-invariant for every $s\in[0,1]$. By Sec. VI B, the trace stays finite throughout $0\le s\le1$, and the continuity argument of Sec. V B immediately establishes $W(\phi)=W(1)>0$ for both $\Theta^2=+I$ and $\Theta^2=-I$.
+> satisfies $\Omega A_{\mathrm{ref}}+A_{\mathrm{ref}}^\mathsf{T}\Omega=0$, $A_{\mathrm{ref}}^\dagger\eta+\eta A_{\mathrm{ref}}=-2(I_{2N}+U^\dagger U)\prec0$, and $U^{-1}\overline{A_{\mathrm{ref}}}U=A_{\mathrm{ref}}$ (for any unitary TRS, $A_{\mathrm{ref}}$ reduces simply to $-2\eta$). Moreover, $\hat h_{\mathrm{ref}}=\hat h(A_{\mathrm{ref}},0)=-\frac{1}{2}\hat\chi^\dagger(I_{2N}+U^\dagger U)\hat\chi$ is the negative of a strictly positive Hermitian quadratic Hamiltonian, so the reference trace $W_{\mathrm{ref}}=\operatorname{Tr}\,\mathrm{e}^{L\hat h_{\mathrm{ref}}}$ is finite and strictly positive.
+>
+> Now connect this reference to any target configuration $\phi$ by linear interpolation,
+>
+> $$
+> A_\ell(s)=(1-s)A_{\mathrm{ref}}+sA_\ell(\phi_\ell),
+>     \qquad
+>     \xi_\ell(s)=s\xi_\ell(\phi_\ell)
+>     \qquad (0\le s\le1). \tag{S126}
+> $$
+>
+> Because the generator inequalities $A^\dagger\eta+\eta A\preceq0$ and the TRS relations $U^{-1}\overline AU=A$, $\xi\in\mathbb{R}$ are preserved under nonnegative linear combinations, every slice propagator $\mathrm{e}^{A_\ell(s)}$ stays in $\mathcal{S}_\Theta$ for all $s\in[0,1]$, with at least one slice strictly contracting (all slices for $s<1$, and at least one by hypothesis at $s=1$). By Step 1, $W(s)$ remains finite throughout $0\le s\le1$. Repeating the reality, zero-exclusion, and continuity argument of Sec. V B starting from $W(0)=W_{\mathrm{ref}}>0$ therefore locks $W(s)$ onto the positive square-root branch and establishes $W(\phi)=W(1)>0$. This completes the proof of Theorem S1.
 
 ---
 
@@ -1297,7 +1279,7 @@ $$
 >     +\hat c_i^+\hat c_j+\hat c_j^+\hat c_i\right)
 >     -\sum_i\left(\Delta\hat b_i^+\hat c_i^+ +\Delta^*\hat b_i\hat c_i\right)\\
 >     &+U\sum_i(\hat n_{b,i}-\hat n_{c,i})^2,
-> \end{aligned} \tag{S129}
+> \end{aligned} \tag{S127}
 > $$
 >
 > where $t>0$, $\hat n_{b,i}=\hat b_i^+\hat b_i$, and $\hat n_{c,i}=\hat c_i^+\hat c_i$. We sample $\hat H-\mu\hat N$ in the grand-canonical ensemble, with $\hat N=\sum_i(\hat n_{b,i}+\hat n_{c,i})$. The interaction $U(\hat n_{b,i}-\hat n_{c,i})^2$ is decoupled by Eq. (S5).
@@ -1306,12 +1288,12 @@ For all benchmarks, we measure the density $\rho=\langle\hat N\rangle/N_s$, the 
 
 $$
 S_{\mathrm{SF}}(K)=N_s^{-2}\sum_{ij}\mathrm{e}^{\mathrm{i} K\cdot(r_i-r_j)}
-    \langle\hat b_i^+\hat b_j+\hat c_i^+\hat c_j\rangle, \tag{S130}
+    \langle\hat b_i^+\hat b_j+\hat c_i^+\hat c_j\rangle, \tag{S128}
 $$
 
 $$
 S_{\mathrm{DW}}(K)=N_s^{-2}\sum_{ij}\mathrm{e}^{\mathrm{i} K\cdot(r_i-r_j)}
-    \langle(\hat n_{b,i}+\hat n_{c,i})(\hat n_{b,j}+\hat n_{c,j})\rangle. \tag{S131}
+    \langle(\hat n_{b,i}+\hat n_{c,i})(\hat n_{b,j}+\hat n_{c,j})\rangle. \tag{S129}
 $$
 
 Here $r_i$ is the position of site $i$.
@@ -1326,7 +1308,7 @@ Here $r_i$ is the position of site $i$.
 > $$
 > \operatorname{Tr}\,\mathrm{e}^{-\Delta\tau\hat H_0}
 >     =\prod_{\boldsymbol{k}}\frac{\mathrm{e}^{\Delta\tau(\epsilon_{\boldsymbol{k}}-\mu-\omega_{\boldsymbol{k}})}}
->     {(1-\mathrm{e}^{-\Delta\tau\omega_{\boldsymbol{k}}})^2}<\infty. \tag{S132}
+>     {(1-\mathrm{e}^{-\Delta\tau\omega_{\boldsymbol{k}}})^2}<\infty. \tag{S130}
 > $$
 >
 > Because $U\ge0$, the imaginary HS coupling in Eq. (S5) produces unitary slice factors. Theorem 1 (Eq. (S95)) therefore guarantees a finite trace for every auxiliary-field configuration, with a bound independent of the fields at fixed $\Delta\tau$ and $L_\tau$. Both scans satisfy $\mu<-3t-|\Delta|$: the number-conserving scan uses $\mu=-3.5t$, and the paired scan uses $\mu=-5t$ with $0\le|\Delta|\le0.3t$. Together with Theorem 2, this establishes finite, strictly positive configuration weights for the reported benchmarks.
@@ -1359,7 +1341,7 @@ Here $r_i$ is the position of site $i$.
 >        +\hat n_{c,i}(\hat n_{c,i}-1)\right]
 >        +V\sum_i\hat n_{b,i}\hat n_{c,i}\\
 >     &-\mu\sum_i(\hat n_{b,i}+\hat n_{c,i}),
-> \end{aligned} \tag{S133}
+> \end{aligned} \tag{S131}
 > $$
 >
 > where $t,U>0$, $V\ge0$, and $A_{ij}=-A_{ji}$ is the real Peierls phase acquired by a $b$ boson hopping from $j$ to $i$. Each bond is counted once. Choosing $A_{(x+1,y),(x,y)}=0$ and $A_{(x,y+1),(x,y)}=\Phi x$ gives opposite uniform fluxes $\Phi$ and $-\Phi$ per plaquette for the two flavors, while $V$ couples their densities. This model has a direct cold-atom realization in which two atomic internal states act as synthetic layers: opposite-flux Hofstadter hopping has been implemented experimentally [134], bosonic fractional quantum Hall states have been realized with single-atom control [67], and the $V=0$ limit underlies proposed measurements of hidden topological order [135].
@@ -1371,7 +1353,7 @@ Here $r_i$ is the position of site $i$.
 > $$
 > \hat H_{I,i}=(U+V)\bigl[(\hat S_i^x)^2+(\hat S_i^y)^2\bigr]
 >       +2U(\hat S_i^z)^2
->       -(U+V/2)(\hat n_{b,i}+\hat n_{c,i}). \tag{S134}
+>       -(U+V/2)(\hat n_{b,i}+\hat n_{c,i}). \tag{S132}
 > $$
 >
 > The linear term shifts the chemical potential to $\mu+U+V/2$. After Trotter decomposition into sites and pseudospin components, each positive square is decoupled as
@@ -1381,7 +1363,7 @@ Here $r_i$ is the position of site $i$.
 >       =\int\frac{\mathrm{d}\phi_{ia}}{\sqrt{2\pi}}\,
 >         \mathrm{e}^{-\phi_{ia}^2/2}
 >         \mathrm{e}^{\mathrm{i}\sqrt{2\Delta\tau g_a}\,\phi_{ia}\hat S_i^a},
->     \quad g_x=g_y=U+V,\quad g_z=2U, \tag{S135}
+>     \quad g_x=g_y=U+V,\quad g_z=2U, \tag{S133}
 > $$
 >
 > where the $\phi_{ia}$ are independent real Gaussian fields. On the flavor doublet, $\Theta=\mathrm{i}\sigma_y\mathcal{K}$ obeys $\Theta^2=-I$ and reverses every $\hat S_i^a$. Antiunitarity reverses the accompanying $\mathrm{i}$, so every HS factor preserves $\Theta$, as do the opposite-flux hopping and shifted chemical potential.
@@ -1389,10 +1371,10 @@ Here $r_i$ is the position of site $i$.
 > Let $\epsilon_{\min}$ be the lowest eigenvalue of the single-flavor hopping matrix. Choosing
 >
 > $$
-> \mu+U+V/2<\epsilon_{\min} \tag{S136}
+> \mu+U+V/2<\epsilon_{\min} \tag{S134}
 > $$
 >
-> ensures strictly positive single-particle excitation energies for the shifted hopping Hamiltonian, while every channel in Eq. (S135) satisfies $g_a>0$. Theorems 1 and 2 therefore guarantee finite traces and strictly positive weights for every auxiliary-field configuration, independently of the magnetic flux $\Phi$. Since $\epsilon_{\min}\ge-4t$ on the square lattice, $\mu+U+V/2<-4t$ is a simple sufficient choice for any flux.
+> ensures strictly positive single-particle excitation energies for the shifted hopping Hamiltonian, while every channel in Eq. (S133) satisfies $g_a>0$. Theorems 1 and 2 therefore guarantee finite traces and strictly positive weights for every auxiliary-field configuration, independently of the magnetic flux $\Phi$. Since $\epsilon_{\min}\ge-4t$ on the square lattice, $\mu+U+V/2<-4t$ is a simple sufficient choice for any flux.
 >
 > This construction brings the distinction between local stoquasticity and sign-problem-free auxiliary-field QMC into sharp focus. Whereas existing SSE realizations of double-semion physics rely on specially engineered twisted quantum-double Hamiltonians [46], BAFQMC applies a general symmetry principle directly to the conventional complex hopping and onsite repulsion of the Hofstadter–Bose–Hubbard model. Within the convergent regime, BAFQMC provides unbiased, sign-problem-free access to the finite-temperature thermodynamics, intercomponent density correlations, and equilibrium current responses of this non-stoquastic lattice Hamiltonian, pointing toward systematic auxiliary-field routes for bosonic topological matter in synthetic gauge fields.
 
@@ -1413,12 +1395,12 @@ $$
         +\mathrm{e}^{-\mathrm{i}\varphi_i}(\hat c_i^+)^2
         +\mathrm{e}^{-\mathrm{i}\varphi_i}\hat b_i^2
         +\mathrm{e}^{\mathrm{i}\varphi_i}\hat c_i^2\right],
-\end{aligned} \tag{S137}
+\end{aligned} \tag{S135}
 $$
 
 $$
 \hat H_I=U\sum_i(\hat n_{b,i}-\hat n_{c,i})^2,
-    \qquad U>0, \tag{S138}
+    \qquad U>0, \tag{S136}
 $$
 
 Here $\omega_0>0$ is the onsite energy, $t>0$ is the hopping amplitude, and $\Delta_{\mathrm{s}}>0$ is the pair-creation amplitude. Each nearest-neighbor bond is counted once. The onsite pairing creates two bosons of the same flavor, with a phase that winds in opposite directions for $b$ and $c$ around a triangle. At $U=0$, each flavor realizes the kagome squeezing model of Ref. [127] with onsite pair creation. The phase pattern opens gaps and produces Bogoliubov bands with nonzero Chern numbers. Complex conjugation reverses those Chern numbers, so the two flavors carry oppositely propagating edge modes. Chirality is thus resolved by flavor in this time-reversal-invariant two-component system.
@@ -1433,7 +1415,7 @@ $$
     =\frac{1}{\sqrt{2\pi}}
     \int_{-\infty}^{\infty}d\phi_i\,\mathrm{e}^{-\phi_i^2/2}
     \mathrm{e}^{\mathrm{i}\sqrt{2\Delta\tau U}\,\phi_i
-      (\hat n_{b,i}-\hat n_{c,i})} \tag{S139}
+      (\hat n_{b,i}-\hat n_{c,i})} \tag{S137}
 $$
 
 > [!NOTE]
@@ -1441,7 +1423,7 @@ $$
 
 $$
 W(\phi)=W_b(\phi)\overline{W_b(\phi)}
-    =|W_b(\phi)|^2>0. \tag{S140}
+    =|W_b(\phi)|^2>0. \tag{S138}
 $$
 
 > [!NOTE]
@@ -1455,15 +1437,15 @@ $$
 > $$
 > \hat P_{ij}^+=\hat b_i^+\hat c_j^+-\hat b_j^+\hat c_i^+,
 >     \qquad
->     \hat P_{ij}=\hat c_j\hat b_i-\hat c_i\hat b_j, \tag{S141}
+>     \hat P_{ij}=\hat c_j\hat b_i-\hat c_i\hat b_j, \tag{S139}
 > $$
 >
 > which obeys $\hat P_{ji}^+=-\hat P_{ij}^+$ while respecting bosonic commutation relations.
 >
-> A concrete interacting realization uses two bosonic flavors on the frustrated triangular lattice. Broad interspecies $p$-wave resonances have been observed in Rb mixtures [151], and ultracold heteronuclear $p$-wave molecules have been created from Na and Rb atoms [152], where a coherent molecular field supplies an atomic pair field with the structure in Eq. (S141). For real $t>0$ and $\Delta_{\mathrm{p}}>0$, consider
+> A concrete interacting realization uses two bosonic flavors on the frustrated triangular lattice. Broad interspecies $p$-wave resonances have been observed in Rb mixtures [151], and ultracold heteronuclear $p$-wave molecules have been created from Na and Rb atoms [152], where a coherent molecular field supplies an atomic pair field with the structure in Eq. (S139). For real $t>0$ and $\Delta_{\mathrm{p}}>0$, consider
 
 $$
-\hat H=\hat H_0+\hat H_I, \tag{S142}
+\hat H=\hat H_0+\hat H_I, \tag{S140}
 $$
 
 $$
@@ -1471,19 +1453,19 @@ $$
       +t\sum_{\langle i,j\rangle}
        (\hat b_i^+\hat b_j+\hat b_j^+\hat b_i
         +\hat c_i^+\hat c_j+\hat c_j^+\hat c_i)
-      -\Delta_{\mathrm{p}}\sum_{\langle i,j\rangle}(\hat P_{ij}^++\hat P_{ij}), \tag{S143}
+      -\Delta_{\mathrm{p}}\sum_{\langle i,j\rangle}(\hat P_{ij}^++\hat P_{ij}), \tag{S141}
 $$
 
 $$
 \hat H_I=g_1\sum_{\langle i,j\rangle}\hat J_{ij}^2
        +g_2\sum_{\langle i,j\rangle}
           [-\mathrm{i}(\hat P_{ij}^+-\hat P_{ij})]^2,
-    \qquad g_1,g_2>0, \tag{S144}
+    \qquad g_1,g_2>0, \tag{S142}
 $$
 
 $$
 \hat J_{ij}=-\mathrm{i}(\hat b_i^+\hat b_j-\hat b_j^+\hat b_i
-                       +\hat c_i^+\hat c_j-\hat c_j^+\hat c_i). \tag{S145}
+                       +\hat c_i^+\hat c_j-\hat c_j^+\hat c_i). \tag{S143}
 $$
 
 > [!NOTE]
@@ -1502,7 +1484,7 @@ $$
 >       \mathrm{e}^{-\varphi_{ij}^2/2}
 >       \mathrm{e}^{\mathrm{i}\sqrt{2\Delta\tau g_2}\,\varphi_{ij}
 >         [-\mathrm{i}(\hat P_{ij}^+-\hat P_{ij})]},
-> \end{aligned} \tag{S146}
+> \end{aligned} \tag{S144}
 > $$
 >
 > where $\phi_{ij}$ and $\varphi_{ij}$ are independent real Gaussian fields. Choosing $\mu$ so that all free Bogoliubov excitation energies $E_{\boldsymbol{k}}=\sqrt{\xi_{\boldsymbol{k}}^2-|\Delta_{\boldsymbol{k}}|^2}$ are strictly positive, where
@@ -1510,7 +1492,7 @@ $$
 $$
 \xi_{\boldsymbol{k}}=-\mu+2t\bigl[\cos(\boldsymbol{k}\cdot\boldsymbol{a}_1)
        +\cos(\boldsymbol{k}\cdot\boldsymbol{a}_2)
-       +\cos(\boldsymbol{k}\cdot(\boldsymbol{a}_2-\boldsymbol{a}_1))\bigr], \tag{S147}
+       +\cos(\boldsymbol{k}\cdot(\boldsymbol{a}_2-\boldsymbol{a}_1))\bigr], \tag{S145}
 $$
 
 > [!NOTE]
@@ -1518,10 +1500,10 @@ $$
 > \Delta_{\boldsymbol{k}}=-2\mathrm{i}\Delta_{\mathrm{p}}\bigl[\sin(\boldsymbol{k}\cdot\boldsymbol{a}_1)
 >        +\sin(\boldsymbol{k}\cdot\boldsymbol{a}_2)
 >        +\sin(\boldsymbol{k}\cdot(\boldsymbol{a}_2-\boldsymbol{a}_1))\bigr],
->     \qquad \xi_{\boldsymbol{k}}>|\Delta_{\boldsymbol{k}}|, \tag{S148}
+>     \qquad \xi_{\boldsymbol{k}}>|\Delta_{\boldsymbol{k}}|, \tag{S146}
 > $$
 >
-> ensures $\operatorname{Tr}\,\mathrm{e}^{-\beta\hat H_0}<\infty$, so Theorem 1 guarantees a finite trace for every auxiliary-field configuration. Meanwhile, simple complex conjugation $\Theta=\mathcal{K}$ ($\Theta^2=+I$, leaving $\hat b_i$ and $\hat c_i$ unchanged) preserves $\hat H_0$ while reversing the explicit factors of $-\mathrm{i}$ in both $\hat J_{ij}$ and $-\mathrm{i}(\hat P_{ij}^+-\hat P_{ij})$. Antiunitarity reverses the accompanying $\mathrm{i}$ in Eq. (S146), so every slice preserves $\Theta=\mathcal{K}$ and Theorem 2 guarantees strictly positive configuration weights despite frustrated hopping and odd-parity pairing. (The Kramers symmetry $\Theta'=\mathrm{i}\sigma_y\mathcal{K}$ with $\Theta'^2=-I$ also preserves $\hat H_0$ and Eq. (S146), allowing additional repulsive terms such as $U\sum_i(\hat n_{b,i}-\hat n_{c,i})^2$ while keeping the simulation sign-problem-free.)
+> ensures $\operatorname{Tr}\,\mathrm{e}^{-\beta\hat H_0}<\infty$, so Theorem 1 guarantees a finite trace for every auxiliary-field configuration. Meanwhile, simple complex conjugation $\Theta=\mathcal{K}$ ($\Theta^2=+I$, leaving $\hat b_i$ and $\hat c_i$ unchanged) preserves $\hat H_0$ while reversing the explicit factors of $-\mathrm{i}$ in both $\hat J_{ij}$ and $-\mathrm{i}(\hat P_{ij}^+-\hat P_{ij})$. Antiunitarity reverses the accompanying $\mathrm{i}$ in Eq. (S144), so every slice preserves $\Theta=\mathcal{K}$ and Theorem 2 guarantees strictly positive configuration weights despite frustrated hopping and odd-parity pairing. (The Kramers symmetry $\Theta'=\mathrm{i}\sigma_y\mathcal{K}$ with $\Theta'^2=-I$ also preserves $\hat H_0$ and Eq. (S144), allowing additional repulsive terms such as $U\sum_i(\hat n_{b,i}-\hat n_{c,i})^2$ while keeping the simulation sign-problem-free.)
 >
 > At zero temperature, the model poses a direct competition between pair correlations and single-boson condensation. In the absence of interactions, the odd-parity field pairs $b$ bosons near one valley with $c$ bosons near the other without producing a single-boson condensate. The triangular-lattice hopping has two minima at $\pm\boldsymbol{K}=\pm(4\pi/3,0)$. In the stable noninteracting ground state, $\langle\hat b_{\boldsymbol{K}}\rangle=\langle\hat c_{-\boldsymbol{K}}\rangle=0$, whereas $\langle\hat b_{\boldsymbol{K}}\hat c_{-\boldsymbol{K}}\rangle\ne0$: the atoms are correlated in pairs before acquiring individual phase coherence. A central zero-temperature question is whether interactions drive a transition to a single-boson condensate with both $\langle\hat b_{\boldsymbol{K}}\rangle\ne0$ and $\langle\hat c_{-\boldsymbol{K}}\rangle\ne0$, spontaneously breaking the global flavor $SU(2)$ symmetry.
 >
@@ -1530,11 +1512,11 @@ $$
 $$
 \langle\hat b_i\rangle=\sqrt{\rho/2}\,\mathrm{e}^{\mathrm{i}\boldsymbol{K}\cdot\boldsymbol{r}_i},
     \qquad
-    \langle\hat c_i\rangle=-\mathrm{i}\sqrt{\rho/2}\,\mathrm{e}^{-\mathrm{i}\boldsymbol{K}\cdot\boldsymbol{r}_i}. \tag{S149}
+    \langle\hat c_i\rangle=-\mathrm{i}\sqrt{\rho/2}\,\mathrm{e}^{-\mathrm{i}\boldsymbol{K}\cdot\boldsymbol{r}_i}. \tag{S147}
 $$
 
 > [!NOTE]
-> On a bond $j=i+\boldsymbol{\delta}$, the two flavor currents are $\rho\sin(\boldsymbol{K}\cdot\boldsymbol{\delta})$ and $-\rho\sin(\boldsymbol{K}\cdot\boldsymbol{\delta})$. Their sum vanishes, and the singlet amplitude $\langle\hat P_{ij}\rangle=-\rho\sin(\boldsymbol{K}\cdot\boldsymbol{\delta})$ is real. By contrast, placing both flavors in the same valley gives a nonzero total current and zero singlet amplitude. Relative to that same-valley state, Eq. (S149) lowers the coherent-state energy per site by $9g_1\rho^2+\sqrt{3}\Delta_{\mathrm{p}}\rho$. Both the current-square interaction and the odd-parity pair field therefore favor opposite flavor currents in this fixed-density comparison.
+> On a bond $j=i+\boldsymbol{\delta}$, the two flavor currents are $\rho\sin(\boldsymbol{K}\cdot\boldsymbol{\delta})$ and $-\rho\sin(\boldsymbol{K}\cdot\boldsymbol{\delta})$. Their sum vanishes, and the singlet amplitude $\langle\hat P_{ij}\rangle=-\rho\sin(\boldsymbol{K}\cdot\boldsymbol{\delta})$ is real. By contrast, placing both flavors in the same valley gives a nonzero total current and zero singlet amplitude. Relative to that same-valley state, Eq. (S147) lowers the coherent-state energy per site by $9g_1\rho^2+\sqrt{3}\Delta_{\mathrm{p}}\rho$. Both the current-square interaction and the odd-parity pair field therefore favor opposite flavor currents in this fixed-density comparison.
 >
 > These opposite currents have a direct connection to frustrated magnetic order. In this coherent state, $\langle\hat b_i^+\hat c_i\rangle=-\mathrm{i}(\rho/2)\mathrm{e}^{-2\mathrm{i}\boldsymbol{K}\cdot\boldsymbol{r}_i}$, whose phase rotates by $120^\circ$ between the three triangular sublattices. Interpreting $b,c$ as two spin states, this forms a coplanar $120^\circ$ spin texture; opposite-valley occupation and flavor counterflow also underlie the chiral spin superfluid studied in Ref. [153]. Pairing further shifts the low-energy momenta through $E_{\boldsymbol{k}}=\sqrt{\xi_{\boldsymbol{k}}^2-|\Delta_{\boldsymbol{k}}|^2}$, opening the possibility of incommensurate spin textures, while spiral order with a continuously tunable wave vector has been realized in triangular optical-lattice simulators [154].
 >
