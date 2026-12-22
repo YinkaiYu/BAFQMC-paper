@@ -29,6 +29,6 @@ cp main.tex SM.tex references.bib .build/diff-work/new/
 
 (cd .build/diff-work/old && latexpand main.tex > ../old.tex)
 (cd .build/diff-work/new && latexpand main.tex > ../new.tex)
-latexdiff --math-markup=0 .build/diff-work/old.tex .build/diff-work/new.tex \
+latexdiff --math-markup=0 --exclude-textcmd="section,subsection,subsubsection" .build/diff-work/old.tex .build/diff-work/new.tex \
   > ".build/diff-work/${output_name}.tex"
 latexmk ".build/diff-work/${output_name}.tex"
