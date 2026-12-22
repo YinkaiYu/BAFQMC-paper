@@ -1228,12 +1228,14 @@ Finite-temperature ED provides the reference values in Fig.~\ref{fig:benchmark}.
 \section{More sign-problem-free models as examples and applications}
 \label{app:trs_models}
 
-In this section, we present three additional bosonic models of physical interest that admit sign-problem-free BAFQMC under Theorems~\ref{thm:convergence} and~\ref{thm:trs}: interacting bosons in opposite magnetic fluxes, pairing-induced chiral bands on the kagome lattice, and flavor-singlet odd-parity pairing on the triangular lattice. Each example verifies both the trace-convergence condition of Theorem~\ref{thm:convergence} and a shared physical time-reversal symmetry for Theorem~\ref{thm:trs}.
+In this section, we explore three further physical applications of sign-problem-free BAFQMC under Theorems~\ref{thm:convergence} and~\ref{thm:trs}: the opposite-flux Hofstadter--Bose--Hubbard model associated with double-semion topological order and the intrinsic sign problem, pairing-induced chiral Bogoliubov bands on the kagome lattice, and flavor-singlet odd-parity pairing on the frustrated triangular lattice. Each construction verifies both the trace-convergence condition of Theorem~\ref{thm:convergence} and a shared physical time-reversal symmetry for Theorem~\ref{thm:trs}.
 
-\subsection{Interacting bosons in opposite magnetic fluxes}
+\subsection{Opposite-flux Hofstadter--Bose--Hubbard model}
 \label{app:trs_hofstadter}
 
-Synthetic magnetic fields provide a controllable source of frustration for lattice bosons. Two atomic internal states can experience opposite fluxes, as realized in optical-lattice implementations of the Hofstadter Hamiltonian~\cite{aidelsburger2013}. This setting combines complex hopping with time-reversal symmetry and allows interactions to couple the two components. Consider bosons $b,c$ on a square lattice with
+Fractional quantum Hall states show how interacting bosons in synthetic magnetic fields can form topological quantum matter whose quasiparticles carry fractional particle number and obey exchange statistics intermediate between bosons and fermions. A fundamental obstacle to simulating such matter is that fractional statistics can enforce an \emph{intrinsic sign problem}: no local change of basis can make all off-diagonal Hamiltonian matrix elements real and nonpositive~\cite{hastings2016,smithGolanRingel2020,seo2025}. A canonical example is \emph{double-semion topological order}, formed by combining two bosonic Laughlin states with opposite chirality. Time reversal exchanges the two components, so their Hall responses cancel while their fractional statistics survive~\cite{repellin2014}. This coexistence of time-reversal symmetry and non-stoquasticity makes the opposite-flux Hofstadter--Bose--Hubbard model a particularly illuminating application of our framework.
+
+Consider two bosonic components $b,c$ on a square lattice with nearest-neighbor hopping and onsite repulsion,
 \begin{equation}
 \begin{aligned}
     \hat H={}&-t\sum_{\langle ij\rangle}\left(
@@ -1247,32 +1249,36 @@ Synthetic magnetic fields provide a controllable source of frustration for latti
 \end{aligned}
 \label{eq:trs_hofstadter_H}
 \end{equation}
-where $t,U>0$, $V\ge0$, and $A_{ij}=-A_{ji}$ is the Peierls phase for hopping from $j$ to $i$. Each bond is counted once. Choosing $A_{(x+1,y),(x,y)}=0$ and $A_{(x,y+1),(x,y)}=\Phi x$ gives fluxes $\Phi$ and $-\Phi$ through each plaquette for the two flavors. Their world lines can enclose different areas, so the opposite fluxes do not cancel the phase of each world-line configuration.
+where $t,U>0$, $V\ge0$, and $A_{ij}=-A_{ji}$ is the real Peierls phase acquired by a $b$ boson hopping from $j$ to $i$. Each bond is counted once. Choosing $A_{(x+1,y),(x,y)}=0$ and $A_{(x,y+1),(x,y)}=\Phi x$ gives opposite uniform fluxes $\Phi$ and $-\Phi$ per plaquette for the two flavors, while $V$ couples their densities. This model has a direct cold-atom realization in which two atomic internal states act as synthetic layers: opposite-flux Hofstadter hopping has been implemented experimentally~\cite{aidelsburger2013}, bosonic fractional quantum Hall states have been realized with single-atom control~\cite{leonard2023}, and the $V=0$ limit underlies proposed measurements of hidden topological order~\cite{Pauw2024PRR}.
 
-To obtain a TRS-preserving HS decomposition, define the onsite pseudospin $\hat S_i^a=\frac12(\hat b_i^+,\hat c_i^+)\sigma_a(\hat b_i,\hat c_i)^\trans$, with $a=x,y,z$. The density interaction has the exact form
+At $V=0$, the two components decouple, and at filling $\nu_b=\nu_c=1/2$ (one boson per two magnetic flux quanta in each layer) tensor-network and exact-diagonalization studies establish opposite-chirality bosonic Laughlin states~\cite{gerster2017,weerda2024,Pauw2024PRR,furukawa2014,repellin2014}. Their elementary quasiholes behave as a semion and an antisemion, which together with their bosonic composite and the vacuum constitute double-semion topological order. In a world-line expansion, the two components can follow different loops enclosing different areas, so opposite fluxes do not cancel the phase of each configuration. More fundamentally, no local basis transformation can render a Hamiltonian hosting double-semion order stoquastic~\cite{hastings2016,smithGolanRingel2020}. On a torus, the two Laughlin layers produce four topologically degenerate ground states~\cite{repellin2014}, and a Dehn twist acts on this manifold with topological-spin eigenvalues $\{1,1,\ii,-\ii\}$. By contrast, for a local stoquastic Hamiltonian the same twist must be represented in a nonnegative ground-state basis by a permutation matrix~\cite{smithGolanRingel2020}; any four-state permutation with eigenvalue $\ii$ must have spectrum $\{1,\ii,-1,-\ii\}$, contradicting the absence of $-1$ and ruling out local stoquasticity.
+
+To obtain a TRS-preserving HS decomposition, define the onsite pseudospin $\hat S_i^a=\frac12(\hat b_i^+,\hat c_i^+)\sigma_a(\hat b_i,\hat c_i)^\trans$, with $a=x,y,z$. The density interaction obeys the exact identity
 \begin{equation}
     \hat H_{I,i}=(U+V)\bigl[(\hat S_i^x)^2+(\hat S_i^y)^2\bigr]
       +2U(\hat S_i^z)^2
       -(U+V/2)(\hat n_{b,i}+\hat n_{c,i}).
     \label{eq:trs_hofstadter_interaction}
 \end{equation}
-The linear term shifts the chemical potential to $\mu+U+V/2$. After Trotter decomposition into the three pseudospin components, each positive square is decoupled as
+The linear term shifts the chemical potential to $\mu+U+V/2$. After Trotter decomposition into sites and pseudospin components, each positive square is decoupled as
 \begin{equation}
     \ee^{-\Delta\tau g_a(\hat S_i^a)^2}
       =\int\frac{\dd\phi_{ia}}{\sqrt{2\pi}}\,
         \ee^{-\phi_{ia}^2/2}
         \ee^{\ii\sqrt{2\Delta\tau g_a}\,\phi_{ia}\hat S_i^a},
-    \quad g_x=g_y=U+V,\quad g_z=2U.
+    \quad g_x=g_y=U+V,\quad g_z=2U,
     \label{eq:trs_hofstadter_HS}
 \end{equation}
-Here the $\phi_{ia}$ are independent real Gaussian fields. On the flavor doublet, $\Theta=\ii\sigma_y\mc K$ obeys $\Theta^2=-I$ and reverses every $\hat S_i^a$. Antiunitarity reverses the accompanying $\ii$, so each HS factor preserves $\Theta$. The opposite-flux hopping and shifted chemical potential preserve the same symmetry.
+where the $\phi_{ia}$ are independent real Gaussian fields. On the flavor doublet, $\Theta=\ii\sigma_y\mc K$ obeys $\Theta^2=-I$ and reverses every $\hat S_i^a$. Antiunitarity reverses the accompanying $\ii$, so every HS factor preserves $\Theta$, as do the opposite-flux hopping and shifted chemical potential.
 
-Let $\epsilon_{\min}$ be the lowest eigenvalue of the single-flavor hopping matrix. We choose
+Let $\epsilon_{\min}$ be the lowest eigenvalue of the single-flavor hopping matrix. Choosing
 \begin{equation}
-    \mu+U+V/2<\epsilon_{\min}.
+    \mu+U+V/2<\epsilon_{\min}
     \label{eq:trs_hofstadter_trace_condition}
 \end{equation}
-The hopping with this shifted chemical potential has strictly positive one-particle energies, and all HS couplings in Eq.~\eqref{eq:trs_hofstadter_HS} are anti-Hermitian ($g_a>0$). Theorem~\ref{thm:convergence} then guarantees absolute trace convergence for every field configuration, and Theorem~\ref{thm:trs} ensures a strictly positive weight. Since $\epsilon_{\min}\ge-4t$ on the square lattice, $\mu+U+V/2<-4t$ is a simple sufficient choice for any flux. In this regime, BAFQMC provides access to the finite-temperature equation of state, intercomponent density correlations, and equilibrium current correlations of repulsive bosons in synthetic magnetic fields.
+ensures strictly positive single-particle excitation energies for the shifted hopping Hamiltonian, while all HS couplings in Eq.~\eqref{eq:trs_hofstadter_HS} are anti-Hermitian ($g_a>0$). Theorems~\ref{thm:convergence} and~\ref{thm:trs} therefore guarantee absolute trace convergence and strictly positive weights for every auxiliary-field configuration, independently of the magnetic flux $\Phi$. Since $\epsilon_{\min}\ge-4t$ on the square lattice, $\mu+U+V/2<-4t$ is a simple sufficient choice for any flux.
+
+This construction brings the distinction between local stoquasticity and sign-problem-free auxiliary-field QMC into sharp focus. Whereas existing SSE realizations of double-semion physics rely on specially engineered twisted quantum-double Hamiltonians~\cite{Shackleton2026PRL}, BAFQMC applies a general symmetry principle directly to the conventional complex hopping and onsite repulsion of the Hofstadter--Bose--Hubbard model. Within the convergent regime, BAFQMC provides unbiased, sign-problem-free access to the finite-temperature thermodynamics, intercomponent density correlations, and equilibrium current responses of this non-stoquastic lattice Hamiltonian, pointing toward systematic auxiliary-field routes for bosonic topological matter in synthetic gauge fields.
 
 \subsection{Pairing-induced chiral bands}
 
@@ -1379,4 +1385,17 @@ where $\phi_{ij}$ and $\varphi_{ij}$ are independent real Gaussian fields. Choos
 \end{align}
 ensures $\Tr\,\ee^{-\beta\hat H_0}<\infty$, so Theorem~\ref{thm:convergence} guarantees absolute trace convergence for every auxiliary-field configuration. Meanwhile, simple complex conjugation $\Theta=\mc K$ ($\Theta^2=+I$, leaving $\hat b_i$ and $\hat c_i$ unchanged) preserves $\hat H_0$ while reversing the explicit factors of $-\ii$ in both $\hat J_{ij}$ and $-\ii(\hat P_{ij}^+-\hat P_{ij})$. Antiunitarity reverses the accompanying $\ii$ in Eq.~\eqref{eq:trs_odd_HS}, so every slice preserves $\Theta=\mc K$ and Theorem~\ref{thm:trs} guarantees strictly positive configuration weights despite frustrated hopping and odd-parity pairing. (The Kramers symmetry $\Theta'=\ii\sigma_y\mc K$ with $\Theta'^2=-I$ also preserves $\hat H_0$ and Eq.~\eqref{eq:trs_odd_HS}, allowing additional repulsive terms such as $U\sum_i(\hat n_{b,i}-\hat n_{c,i})^2$ while keeping the simulation sign-problem-free.)
 
-Physically, this model captures a direct competition between pair correlations, single-boson condensation, and frustrated magnetic order. On the triangular lattice, the hopping minima lie at $\pm\bb K=\pm(4\pi/3,0)$, so the odd-parity pair field correlates $b$ bosons near $+\bb K$ with $c$ bosons near $-\bb K$, creating opposite flavor currents and $120^\circ$ coplanar pseudospin textures~\cite{liNatuParamekanti2014chiral,struck2011frustrated}. At finite temperature, it further provides an unbiased platform to resolve competing thermal melting scenarios between single-boson superfluidity and composite chiral or paired vestigial order~\cite{liParamekantiHemmerich2014chiral,yuWuZhang2025vestigial}.
+At zero temperature, the model poses a direct competition between pair correlations and single-boson condensation. In the absence of interactions, the odd-parity field pairs $b$ bosons near one valley with $c$ bosons near the other without producing a single-boson condensate. The triangular-lattice hopping has two minima at $\pm\bb K=\pm(4\pi/3,0)$. In the stable noninteracting ground state, $\langle\hat b_{\bb K}\rangle=\langle\hat c_{-\bb K}\rangle=0$, whereas $\langle\hat b_{\bb K}\hat c_{-\bb K}\rangle\ne0$: the atoms are correlated in pairs before acquiring individual phase coherence. A central zero-temperature question is whether interactions drive a transition to a single-boson condensate with both $\langle\hat b_{\bb K}\rangle\ne0$ and $\langle\hat c_{-\bb K}\rangle\ne0$, spontaneously breaking the global flavor $SU(2)$ symmetry.
+
+The same valley structure also determines the spatial pattern that emerges if both components condense. At a fixed total density $\rho$, shared equally by the two flavors, consider the coherent-state amplitudes
+\begin{equation}
+    \langle\hat b_i\rangle=\sqrt{\rho/2}\,\ee^{\ii\bb K\cdot\bb r_i},
+    \qquad
+    \langle\hat c_i\rangle=-\ii\sqrt{\rho/2}\,\ee^{-\ii\bb K\cdot\bb r_i}.
+    \label{eq:trs_odd_pair_counterflow}
+\end{equation}
+On a bond $j=i+\bb\delta$, the two flavor currents are $\rho\sin(\bb K\cdot\bb\delta)$ and $-\rho\sin(\bb K\cdot\bb\delta)$. Their sum vanishes, and the singlet amplitude $\langle\hat P_{ij}\rangle=-\rho\sin(\bb K\cdot\bb\delta)$ is real. By contrast, placing both flavors in the same valley gives a nonzero total current and zero singlet amplitude. Relative to that same-valley state, Eq.~\eqref{eq:trs_odd_pair_counterflow} lowers the coherent-state energy per site by $9g_1\rho^2+\sqrt3\Delta_{\rm p}\rho$. Both the current-square interaction and the odd-parity pair field therefore favor opposite flavor currents in this fixed-density comparison.
+
+These opposite currents have a direct connection to frustrated magnetic order. In this coherent state, $\langle\hat b_i^+\hat c_i\rangle=-\ii(\rho/2)\ee^{-2\ii\bb K\cdot\bb r_i}$, whose phase rotates by $120^\circ$ between the three triangular sublattices. Interpreting $b,c$ as two spin states, this forms a coplanar $120^\circ$ spin texture; opposite-valley occupation and flavor counterflow also underlie the chiral spin superfluid studied in Ref.~\cite{liNatuParamekanti2014chiral}. Pairing further shifts the low-energy momenta through $E_{\bb k}=\sqrt{\xi_{\bb k}^2-|\Delta_{\bb k}|^2}$, opening the possibility of incommensurate spin textures, while spiral order with a continuously tunable wave vector has been realized in triangular optical-lattice simulators~\cite{struck2011frustrated}.
+
+Beyond these zero-temperature properties, the model provides a setting to study the thermal melting of single-boson coherence and composite order. Theory predicts a chiral normal fluid between the superfluid and fully disordered phases in an orbital lattice model~\cite{liParamekantiHemmerich2014chiral}, whereas recent double-valley atomic experiments report the opposite sequence, with a time-reversal-symmetric superfluid as the intermediate phase~\cite{yuWuZhang2025vestigial}. These contrasting sequences expose a long-standing question: which order melts first, and when does an intermediate phase appear? This frustrated two-component model brings singlet pairing, single-boson coherence, and spin order into one sign-problem-free setting, where unbiased BAFQMC can determine their zero-temperature ordering and thermal evolution, resolve competing melting scenarios, and identify intermediate phases.

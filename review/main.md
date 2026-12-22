@@ -119,7 +119,7 @@ Here $\langle ij\rangle$ denotes nearest-neighbor bonds, $t$ is the hopping ampl
 
 Figure 2 compares BAFQMC with finite-temperature exact diagonalization (ED) on a $3\times3$ triangular lattice with periodic boundary conditions. We scan $U$ at $\Delta=0$, then scan $\Delta$ at $U=1$. The BAFQMC results coincide with ED within statistical errors for the density, energy, and both structure factors. These benchmarks establish the reliability of BAFQMC.
 
-We reveal more sign-problem-free models in the SM, including bosons in opposite magnetic fluxes, pairing-induced chiral bands on the kagome lattice, and flavor-singlet odd-parity pairing relevant to $p$-wave Bose gases and Schwinger-boson theories of quantum spin liquids. Together, these examples demonstrate that our framework opens unbiased, numerically exact access to artificial gauge fields, frustrated superfluidity, unconventional bosonic pairing, and interacting topological bosonic matter.
+We reveal more sign-problem-free models in the SM. Among these, pairing-induced chiral bands and flavor-singlet odd-parity pairing provide unbiased theoretical platforms for studying interacting topological bosonic matter, unconventional superfluidity in $p$-wave Bose gases, and singlet-bond physics relevant to Schwinger-boson theories of quantum spin liquids. In the opposite-flux Hofstadter-Bose-Hubbard model, our construction further yields a sign-problem-free auxiliary-field formulation for a canonical non-stoquastic lattice Hamiltonian associated with double-semion topological order and the intrinsic sign problem. Together, these applications highlight the broad reach of BAFQMC across synthetic gauge fields, frustrated superfluidity, and strongly correlated bosonic topology.
 
 ---
 
