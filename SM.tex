@@ -1061,32 +1061,14 @@ If, for every auxiliary-field configuration $\phi$, all Nambu slice matrices $A_
 
 In particular, for the main-text HS decomposition with $g_\gamma>0$, every free thermal slice $\ee^{-\Delta\tau\hat H_0}$ is strictly contracting ($A_0^\hc\eta+\eta A_0\prec0$) while every unitary HS factor preserves $\eta$ ($A_\ell^\hc\eta+\eta A_\ell=0$). In the particle-number-conserving case $\mc M=\diag(\mc B,(\mc B^{-1})^\trans)$, strict contraction $\mc M^\hc\eta\mc M\prec\eta$ reduces directly to $\mc B^\hc\mc B\prec I_N$, meaning that every singular value of $\mc B$ is strictly less than unity.
 
-\emph{Proof of Theorem~\ref{thm:semigroup}.} We establish trace convergence and positivity in two short steps.
-
-\emph{Step 1: Trace convergence.} Using $\hat\chi^\trans\Omega=(\hat\chi^\hc C)\Omega=-\hat\chi^\hc\eta$, every slice operator $\hat h_\ell=-\frac12\hat\chi^\trans\Omega A_\ell\hat\chi+\xi_\ell$ can be written as $\hat h_\ell=\frac12\hat\chi^\hc\eta A_\ell\hat\chi+\xi_\ell$. Splitting $\hat h_\ell=\hat H_\ell^{\mathrm{re}}+\ii\hat H_\ell^{\mathrm{im}}$ into Hermitian and anti-Hermitian parts (with $\xi_\ell\in\mathbb R$), the Hermitian part is controlled directly by the contraction condition:
-\begin{equation}
-    \hat H_\ell^{\mathrm{re}}
-    \equiv\frac{\hat h_\ell+\hat h_\ell^\hc}{2}
-    =\frac14\hat\chi^\hc\bigl(A_\ell^\hc\eta+\eta A_\ell\bigr)\hat\chi+\xi_\ell.
-    \label{eq:sg_herm_part}
-\end{equation}
-Whenever $A_\ell^\hc\eta+\eta A_\ell\preceq0$, we have $\hat H_\ell^{\mathrm{re}}\le\xi_\ell$ on Fock space. For any state $\ket{\psi(t)}=\ee^{t\hat h_\ell}\ket{\psi}$, differentiating its norm squared gives $\frac{\dd}{\dd t}\langle\psi(t)|\psi(t)\rangle=2\langle\psi(t)|\hat H_\ell^{\mathrm{re}}|\psi(t)\rangle\le2\xi_\ell\langle\psi(t)|\psi(t)\rangle$, so every slice propagator is bounded in operator norm by $\|\ee^{\hat h_\ell}\|\le\ee^{\xi_\ell}$. On a strictly contracting slice $\ell_0$ ($A_{\ell_0}^\hc\eta+\eta A_{\ell_0}\prec0$), $-\hat H_{\ell_0}^{\mathrm{re}}$ is a thermally stable Hermitian quadratic Hamiltonian with strictly positive Bogoliubov excitation energies, so $\Tr\,\ee^{\hat H_{\ell_0}^{\mathrm{re}}}<\infty$. Writing $\ee^{\hat h_{\ell_0}}=\lim_{m\to\infty}X_m^m$ with $X_m=\ee^{\hat H_{\ell_0}^{\mathrm{re}}/m}\ee^{\ii\hat H_{\ell_0}^{\mathrm{im}}/m}$ (where $\ee^{\ii\hat H_{\ell_0}^{\mathrm{im}}/m}$ is unitary, so $\Tr|X_m|^m=\Tr\,\ee^{\hat H_{\ell_0}^{\mathrm{re}}}$) and applying the trace-norm inequality $\Tr|X_m^m|\le\Tr|X_m|^m$ gives $\Tr|\ee^{\hat h_{\ell_0}}|\le\Tr\,\ee^{\hat H_{\ell_0}^{\mathrm{re}}}<\infty$. Combining this with $\|\ee^{\hat h_\ell}\|\le\ee^{\xi_\ell}$ for all $\ell\ne\ell_0$ yields
-\begin{equation}
-    |W(\phi)|
-    \le\Tr|\hat U(\phi)|
-    \le\Bigl(\prod_{\ell\ne\ell_0}\ee^{\xi_\ell}\Bigr)\Tr\,\ee^{\hat H_{\ell_0}^{\mathrm{re}}}<\infty,
-    \label{eq:sg_trace_bound}
-\end{equation}
-establishing that the bosonic trace is finite for every $\phi$.
-
-\emph{Step 2: Exclusion of zeros and positivity.} By Eq.~\eqref{eq:sg_closure}, the full Nambu propagator $\mc M=\ee^{A_1}\cdots\ee^{A_L}$ is strictly contracting, $\mc M^\hc\eta\mc M\prec\eta$. For any eigenpair $\mc M v=\lambda v$ ($v\ne0$),
+\emph{Proof of Theorem~\ref{thm:semigroup}.} By Eq.~\eqref{eq:sg_closure}, the full Nambu propagator $\mc M=\ee^{A_1}\cdots\ee^{A_L}$ is strictly contracting, $\mc M^\hc\eta\mc M\prec\eta$. For any eigenpair $\mc M v=\lambda v$ ($v\ne0$),
 \begin{equation}
     v^\hc(\mc M^\hc\eta\mc M-\eta)v=(|\lambda|^2-1)\,v^\hc\eta v<0.
     \label{eq:sg_eig_bound}
 \end{equation}
-Hence no eigenvalue of $\mc M$ can lie on the unit circle $|\lambda|=1$; in particular $\lambda=1$ is forbidden, so $\det(I_{2N}-\mc M)\ne0$. (When particle number is conserved, $\mc M=\diag(\mc B,(\mc B^{-1})^\trans)$, every upper-block eigenvector has $v^\hc\eta v>0$, directly forcing $|\lambda|<1$.)
+Hence no eigenvalue of $\mc M$ can lie on the unit circle $|\lambda|=1$; in particular $\lambda=1$ is forbidden, so $\det(I_{2N}-\mc M)\ne0$. (In the particle-number-conserving case $\mc M=\diag(\mc B,(\mc B^{-1})^\trans)$, every upper-block eigenvector obeys $v^\hc\eta v>0$, forcing $|\lambda|<1$ directly and ensuring that the trace converges.) More generally, strict contraction $\mc M^\hc\eta\mc M\prec\eta$ defines the interior of the complex symplectic (oscillator) contraction semigroup, whose bosonic Gaussian propagators have finite traces on Fock space~\cite{brunetKramer1980,howe1988} (proved directly by Theorem~\ref{thm:convergence} for the main-text HS decomposition), so Eq.~\eqref{eq:trs_paired_weight_sm} applies.
 
-Meanwhile, $U^{-1}\overline{A_\ell}U=A_\ell$ implies $U^{-1}\overline{\mc M}U=\mc M$, so $(-1)^N\det(I_{2N}-\mc M)$ is real while $\ee^{\sum_\ell\xi_\ell}>0$. To fix the sign, take the strictly contracting, TRS-invariant reference generator $A_{\rm ref}=-\eta(I_{2N}+U^\hc U)$ with $\xi_{\rm ref}=0$ (which reduces simply to $-2\eta$ for any unitary TRS, and corresponds to the positive thermal Hamiltonian $-\hat h_{\rm ref}=\frac12\hat\chi^\hc(I_{2N}+U^\hc U)\hat\chi$, so $W_{\rm ref}=\Tr\,\ee^{L\hat h_{\rm ref}}>0$). Along the linear interpolation
+Meanwhile, $U^{-1}\overline{A_\ell}U=A_\ell$ implies $U^{-1}\overline{\mc M}U=\mc M$, so $(-1)^N\det(I_{2N}-\mc M)$ is real while $\ee^{\sum_\ell\xi_\ell}>0$. To fix the sign, take the strictly contracting, TRS-invariant reference generator $A_{\rm ref}=-\eta(I_{2N}+U^\hc U)$ with $\xi_{\rm ref}=0$ (which reduces simply to $-2\eta$ for any unitary TRS, corresponding to the positive thermal Hamiltonian $-\hat h_{\rm ref}=\frac12\hat\chi^\hc(I_{2N}+U^\hc U)\hat\chi$ with $W_{\rm ref}=\Tr\,\ee^{L\hat h_{\rm ref}}>0$). Along the linear interpolation
 \begin{equation}
     A_\ell(s)=(1-s)A_{\rm ref}+sA_\ell(\phi_\ell),
     \qquad
@@ -1094,7 +1076,7 @@ Meanwhile, $U^{-1}\overline{A_\ell}U=A_\ell$ implies $U^{-1}\overline{\mc M}U=\m
     \qquad (0\le s\le1),
     \label{eq:sg_interp}
 \end{equation}
-both $A_\ell^\hc\eta+\eta A_\ell\preceq0$ (strictly on slice $\ell_0$, and on all slices for $s<1$) and $U^{-1}\overline{A_\ell}U=A_\ell$, $\xi_\ell\in\mathbb R$ hold throughout $0\le s\le1$. Consequently, the real determinant $(-1)^N\det[I_{2N}-\mc M(s)]$ never crosses zero by Eq.~\eqref{eq:sg_eig_bound}, while the trace $W(s)$ stays uniformly finite and continuous by Eq.~\eqref{eq:sg_trace_bound}. Starting from $W(0)=W_{\rm ref}>0$, continuity locks $W(s)$ onto the positive square-root branch of Eq.~\eqref{eq:trs_paired_weight_sm}, establishing $W(\phi)=W(1)>0$. This completes the proof of Theorem~\ref{thm:semigroup}.
+both $A_\ell^\hc\eta+\eta A_\ell\preceq0$ (strictly on at least one slice, and on all slices for $s<1$) and $U^{-1}\overline{A_\ell}U=A_\ell$, $\xi_\ell\in\mathbb R$ hold throughout $0\le s\le1$. Consequently, the real determinant $(-1)^N\det[I_{2N}-\mc M(s)]$ never crosses zero by Eq.~\eqref{eq:sg_eig_bound}, while $W(s)$ remains finite and continuous along the path. Starting from $W(0)=W_{\rm ref}>0$, continuity locks $W(s)$ onto the positive square-root branch of Eq.~\eqref{eq:trs_paired_weight_sm}, establishing $W(\phi)=W(1)>0$. This completes the proof of Theorem~\ref{thm:semigroup}.
 
 \section{Benchmark models and numerical details}
 \label{app:benchmark_details}
