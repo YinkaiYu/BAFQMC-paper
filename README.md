@@ -9,8 +9,9 @@
 
 Geometrical frustration makes many interacting bosonic systems difficult to study
 with conventional quantum Monte Carlo. This work develops bosonic auxiliary-field
-quantum Monte Carlo (BAFQMC) and establishes time-reversal symmetry and reflection
-positivity as sufficient conditions for sign-problem-free simulations. These
+quantum Monte Carlo (BAFQMC), establishes the necessary and sufficient condition
+for finite bosonic configuration weights, and proves that time-reversal symmetry
+provides a general sufficient condition for sign-problem-free simulations. These
 principles open a broad class of frustrated bosonic models to unbiased, numerically
 exact calculations. Benchmarks on a two-flavor Bose-Hubbard model on the triangular
 lattice demonstrate agreement with finite-temperature exact diagonalization.
@@ -29,6 +30,7 @@ For using and extending the algorithm, visit the dedicated
 | Bibliography | [references.bib](references.bib) |
 | Publication figures | [figures/](figures/) |
 | Repository documentation | [docs/](docs/README.md) |
+| Interactive Markdown review mirrors | [review/](review/README.md) |
 | Benchmark data, inputs, analysis, and plotting | [reproducibility/](reproducibility/README.md) |
 | Number-conserving BAFQMC and reference calculations | [software/number_conserving/](software/number_conserving/README.md) |
 | Paired/Nambu BAFQMC and reference calculations | [software/pairing/](software/pairing/README.md) |

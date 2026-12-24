@@ -1,10 +1,10 @@
 # Sign-problem-free Bosonic Auxiliary Field Quantum Monte Carlo
 
-*Synchronized KaTeX review mirror of [`main.tex`](../main.tex) with diff highlights against `main` (`2415e76`). Highlight any sentence or formula to leave inline comments; canonical edits are applied to `main.tex`, compiled to `pdf/main.pdf`, `pdf/main-diff-round.pdf`, and `pdf/main-diff-main.pdf`, and refreshed via `scripts/sync-review.py` (see [`review/README.md`](README.md)).*
+*Synchronized KaTeX review mirror of [`main.tex`](../main.tex) with diff highlights against `arxiv-v1` (`b62491e`). Highlight any sentence or formula to leave inline comments; canonical edits are applied to `main.tex`, compiled to `pdf/main.pdf`, `pdf/main-diff-round.pdf`, and `pdf/main-diff-main.pdf`, and refreshed via `scripts/sync-review.py` (see [`review/README.md`](README.md)).*
 
 **Authors:** Yin-Kai Yu, Zhong-Chao Wei, and Zi-Xiang Li
 
-**Diff highlight vs `main` (`2415e76`):** blue box = changed (30 blocks), plain text = unchanged (12 blocks).
+**Diff highlight vs `arxiv-v1` (`b62491e`):** blue box = changed (30 blocks), plain text = unchanged (12 blocks).
 
 ---
 

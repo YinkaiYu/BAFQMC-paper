@@ -1,10 +1,10 @@
 # Supplemental Material: Sign-problem-free Bosonic Auxiliary Field Quantum Monte Carlo
 
-*Synchronized KaTeX review mirror of [`SM.tex`](../SM.tex) with diff highlights against `main` (`2415e76`). Highlight any sentence or formula to leave inline comments; canonical edits are applied to `SM.tex`, compiled to `pdf/main.pdf`, `pdf/main-diff-round.pdf`, and `pdf/main-diff-main.pdf`, and refreshed via `scripts/sync-review.py` (see [`review/README.md`](README.md)).*
+*Synchronized KaTeX review mirror of [`SM.tex`](../SM.tex) with diff highlights against `arxiv-v1` (`b62491e`). Highlight any sentence or formula to leave inline comments; canonical edits are applied to `SM.tex`, compiled to `pdf/main.pdf`, `pdf/main-diff-round.pdf`, and `pdf/main-diff-main.pdf`, and refreshed via `scripts/sync-review.py` (see [`review/README.md`](README.md)).*
 
 **Authors:** Yin-Kai Yu, Zhong-Chao Wei, and Zi-Xiang Li
 
-**Diff highlight vs `main` (`2415e76`):** blue box = changed (170 blocks), plain text = unchanged (197 blocks).
+**Diff highlight vs `arxiv-v1` (`b62491e`):** blue box = changed (171 blocks), plain text = unchanged (196 blocks).
 
 ---
 
@@ -492,7 +492,8 @@ $$
     \mathcal{M}=\mathrm{e}^{A_1}\cdots\mathrm{e}^{A_L}. \tag{S47}
 $$
 
-First consider one stable quasiparticle mode $\hat\beta$, including its zero-point contribution, with generator $\hat h=\varepsilon(\hat\beta^+\hat\beta+\frac{1}{2})$. The dimensionless exponent $\varepsilon$ is the change in the Boltzmann exponent on adding one quasiparticle, so occupation $n$ contributes $\mathrm{e}^{(n+1/2)\varepsilon}$. For an oscillator of excitation energy $E>0$, $\varepsilon=-\beta E$. The occupation sum converges for $\operatorname{Re}\varepsilon<0$ and gives
+> [!NOTE]
+> First consider one stable quasiparticle mode $\hat\beta$, including its zero-point contribution, with generator $\hat h=\varepsilon(\hat\beta^+\hat\beta+\frac{1}{2})$. The dimensionless exponent $\varepsilon$ is the change in the Boltzmann exponent on adding one quasiparticle, so occupation $n$ contributes $\mathrm{e}^{(n+1/2)\varepsilon}$. For an oscillator of excitation energy $E>0$, $\varepsilon=-\beta E$. The occupation sum converges for $\operatorname{Re}\varepsilon<0$ and gives
 
 $$
 \operatorname{Tr}\,\mathrm{e}^{\hat h}
