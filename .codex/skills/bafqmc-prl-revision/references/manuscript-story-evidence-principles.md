@@ -28,9 +28,10 @@ State established contributions directly and confidently, matching the calm,
 measured scientific voice of the manuscript rather than adding hyped adjectives
 (such as "striking" or "remarkably broad"). Avoid unnecessary defensive
 weakening that obscures importance, and calibrate scope honestly: distinguish
-between solving a problem universally and delineating a sharp regime boundary,
-and state genuine physical constraints (such as grand-canonical stability bounds)
-constructively as motivation for future directions. Preserve assumptions and
+between solving a problem universally and delineating a sharp regime boundary.
+Treat off-the-record author background (such as unpublished limitations or
+follow-up projects) strictly as editorial guidance rather than transcribing it
+into the manuscript in ways that undercut the work. Preserve assumptions and
 limitations where they actually affect the result or its interpretation.
 
 During research, complete the necessary derivations and checks. Decide what to

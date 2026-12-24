@@ -22,9 +22,10 @@ commits. Run build, word-count, and diff scripts sequentially because they share
 refresh both `pdf/main-diff-round.pdf` (current round vs. previous substantive
 manuscript revision) and `pdf/main-diff-main.pdf` (cumulative changes vs.
 `main`, or `pdf/main-diff-arxiv.pdf` when on `main`), unless the user requests
-another comparison. Keep `review/main.md` synchronized verbatim with `main.tex`
-(using standard KaTeX and exact compiled equation numbers) in the same editing
-round.
+another comparison. Regenerate both `review/main.md` and `review/SM.md`
+verbatim from `main.tex` and `SM.tex` in the same editing round via
+`python scripts/sync-review.py` (using standard KaTeX, exact compiled equation
+numbers from `.build/main.aux`, and binary blue-box diff highlights).
 
 Check relevant warnings, citations, labels, figures, and surrounding text after
 manuscript changes. For documentation-only changes, validate the documentation
